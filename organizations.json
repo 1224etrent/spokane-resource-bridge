@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-14",
   "_comment": "Public directory. Edit this file and publish the site folder. Phones download it over HTTPS. schemaVersion must stay 2.",
   "call211": {
     "phone": "211",
@@ -2132,7 +2132,7 @@
       "email": "help@sequoiadetoxcenters.com",
       "website": "https://sequoiadetoxcenters.com",
       "services": "Medically supervised detox in a private boutique facility. Private suites, catered meals, 24/7 pharmacist access, co-occurring mental health support, arranged aftercare planning.",
-      "hours": "24/7 admissions",
+      "hours": "Admissions coordinated daily 7am–7pm; no weekend admissions or discharges",
       "notes": "Joint Commission Accredited. Works with most major insurance providers. Private and discreet billing available.",
       "tags": [
         "Medical Detox",
@@ -2148,8 +2148,8 @@
       "category": "detox",
       "lastVerified": null,
       "sourceUrl": null,
-      "lat": 47.661,
-      "lng": -117.231
+      "lat": 47.6806,
+      "lng": -117.2654
     },
     {
       "id": "detox4",
@@ -5840,6 +5840,67 @@
       "insurance": [
         "Free"
       ]
+    },
+    {
+      "id": "ip8",
+      "callFirst": true,
+      "name": "Sequoia Detox Centers – Residential Inpatient",
+      "address": "10305 E. Montgomery Dr., Spokane Valley, WA 99206",
+      "phone": "1-866-824-0709",
+      "email": "help@sequoiadetoxcenters.com",
+      "website": "https://sequoiadetoxcenters.com/inpatient/",
+      "services": "Residential inpatient rehab for drug and alcohol addiction. Clients live at the facility with 24/7 support; most stays last about 30 days. Private rooms, catered meals, daily individual and group therapy, CBT/DBT, dual diagnosis care, medication management, and step-down to PHP, IOP, or outpatient.",
+      "hours": "Admissions coordinated daily 7am–7pm; no weekend admissions or discharges",
+      "notes": "Also known as Sequoia Recovery Centers. Many clients move straight from Sequoia's medical detox into inpatient care. Local number: (509) 418-2108. Wellpoint Medicaid does not cover inpatient at Sequoia.",
+      "tags": [
+        "Residential",
+        "Inpatient",
+        "Dual Diagnosis",
+        "Private"
+      ],
+      "insurance": [
+        "Most Major Insurance",
+        "Kaiser",
+        "LifeWise",
+        "Private Pay",
+        "Call to Verify"
+      ],
+      "category": "inpatient",
+      "lastVerified": "2026-12-14",
+      "sourceUrl": "https://sequoiadetoxcenters.com/inpatient/",
+      "lat": 47.6806,
+      "lng": -117.2654
+    },
+    {
+      "id": "sud15",
+      "callFirst": true,
+      "name": "Sequoia Detox Centers – Outpatient",
+      "address": "10305 E. Montgomery Dr., Spokane Valley, WA 99206",
+      "phone": "1-866-824-0709",
+      "email": "help@sequoiadetoxcenters.com",
+      "website": "https://sequoiadetoxcenters.com/outpatient/",
+      "services": "Partial Hospitalization (PHP): 4–6 hours a day, 5–6 days a week. Intensive Outpatient (IOP): 3 days a week, 2–4 hours a day. Outpatient: 1–2 days a week, 1–2 hours per session. Individual and group therapy, CBT/DBT, relapse prevention, dual diagnosis care, medication management.",
+      "hours": "Admissions coordinated daily 7am–7pm",
+      "notes": "Also known as Sequoia Recovery Centers. Outpatient care lets clients live at home or in sober living while attending scheduled sessions. Local number: (509) 418-2108. Within Medicaid, only Wellpoint Apple Health is accepted, and only for outpatient treatment.",
+      "tags": [
+        "Outpatient",
+        "PHP",
+        "IOP",
+        "Dual Diagnosis"
+      ],
+      "insurance": [
+        "Wellpoint Apple Health (Medicaid)",
+        "Kaiser",
+        "LifeWise",
+        "Most Major Insurance",
+        "Private Pay",
+        "Call to Verify"
+      ],
+      "category": "sud",
+      "lastVerified": "2026-12-14",
+      "sourceUrl": "https://sequoiadetoxcenters.com/outpatient/",
+      "lat": 47.6806,
+      "lng": -117.2654
     }
   ],
   "crisis_resources": [
