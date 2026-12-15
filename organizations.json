@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "_comment": "Public directory. Edit this file and publish the site folder. Phones download it over HTTPS. schemaVersion must stay 2.",
   "call211": {
     "phone": "211",
@@ -5193,24 +5193,26 @@
     {
       "id": "d4",
       "name": "EWU Dental Hygiene Clinic",
-      "address": "310 N Riverpoint Blvd, Health Sciences Bldg, Spokane, WA 99202 (moving to the SIERR Building in Dec 2026)",
+      "address": "850 E Spokane Falls Blvd., Ste. 120, Spokane, WA 99202 (SIERR Building)",
       "phone": "(509) 828-1300",
       "website": "https://www.ewu.edu/chsph/dental-hygiene/clinic/",
       "services": "Low-cost cleanings, X-rays and simple fillings by supervised students; adults and children 6+",
-      "hours": "Appointment only",
-      "notes": "Check the new location before your visit.",
+      "hours": "Mon, Wed & Fri. Appointments are 3 hours, starting at 8:00am or 1:00pm. Spring semester clinic starts January 11, 2027.",
+      "notes": "Phones likely won't be answered until January 4, 2027 because of the move. A cleaning may take 3–6 appointments, each 3 hours. A new patient who cancels with less than 48 business hours' notice can't be rebooked. Three late cancellations or no-shows may lead to dismissal.",
       "tags": [
         "Low Cost",
         "Students",
         "Appointment"
       ],
       "category": "dental",
-      "lastVerified": "2026-12-10",
+      "lastVerified": "2026-12-15",
       "sourceUrl": "https://www.ewu.edu/chsph/dental-hygiene/clinic/",
       "insurance": [
         "Low cost"
       ],
-      "callFirst": true
+      "callFirst": true,
+      "lat": 47.6602,
+      "lng": -117.3971
     },
     {
       "id": "d5",
