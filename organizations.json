@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "_comment": "Public directory. Edit this file and publish the site folder. Phones download it over HTTPS. schemaVersion must stay 2.",
   "call211": {
     "phone": "211",
@@ -294,7 +294,7 @@
     {
       "id": "sud2",
       "name": "STARS – Spokane Treatment and Recovery Services",
-      "address": "4324 Jefferson St, Spokane, WA 99205\n105 W. 3rd Ave, Spokane, WA 99201",
+      "address": "Assessments/Outpatient: 105 W. 3rd Ave, Spokane, WA 99201\nSobering & Withdrawal Management: 628 S Cowley St, Spokane, WA",
       "phone": "(509) 570-7250",
       "website": "https://spokanerecovery.org",
       "services": "Subacute Withdrawal Management, Mental Health Outpatient, Co-Occurring Outpatient, Sobering Services, ADIS, DUI Assessments",
@@ -314,9 +314,7 @@
       ],
       "category": "sud",
       "lastVerified": null,
-      "sourceUrl": null,
-      "lat": 47.6977,
-      "lng": -117.4284
+      "sourceUrl": null
     },
     {
       "id": "sud3",
@@ -849,11 +847,11 @@
     {
       "id": "housing2",
       "name": "Catholic Charities – Rapid Rehousing",
-      "address": "19 W. Pacific Ave, Spokane, WA 99201",
-      "phone": "(509) 340-9329",
+      "address": "101 E. Hartson Ave (use the Pine St. entrance), Spokane, WA 99202",
+      "phone": "(509) 325-5005",
       "website": "https://www.cceasternwa.org",
       "services": "Rapid Rehousing, Short-term Financial Support, Housing Case Management, Placement into Private Apartments & Public Housing",
-      "hours": "Mon–Fri 8am–5pm",
+      "hours": "Mon–Thu 7:30am–4pm",
       "tags": [
         "Rapid Rehousing",
         "Housing",
@@ -862,8 +860,7 @@
       "category": "housing",
       "lastVerified": null,
       "sourceUrl": null,
-      "lat": 47.6558,
-      "lng": -117.4195
+      "notes": "Rapid Rehousing is accessed through Catholic Charities' Homeless Families Coordinated Assessment (HFCA) intake at 101 E. Hartson Ave."
     },
     {
       "id": "housing3",
@@ -951,7 +948,7 @@
     {
       "id": "housing7",
       "name": "Clarvida Washington – Employment Assistance",
-      "address": "1050 N. Argonne Rd., Ste. 100, Spokane Valley, WA 99212",
+      "address": "1101 N Argonne Rd, Ste 204, Spokane Valley, WA 99212",
       "phone": "(509) 209-8990",
       "website": "https://www.clarvida.com/washington/location/",
       "services": "Employment Services, Supported Employment, Case Management, Mental Health Services",
@@ -964,9 +961,7 @@
       ],
       "category": "housing",
       "lastVerified": null,
-      "sourceUrl": null,
-      "lat": 47.669,
-      "lng": -117.278
+      "sourceUrl": null
     },
     {
       "id": "housing8",
@@ -1114,26 +1109,6 @@
       "lng": -117.42
     },
     {
-      "id": "shelter3",
-      "name": "VOA Young Adult Shelter",
-      "address": "3104 E. Augusta Ave, Spokane, WA 99207",
-      "phone": "(509) 309-3744",
-      "website": "https://voaspokane.org",
-      "services": "Emergency Shelter for Young Adults 18+, Wrap-around Services",
-      "hours": "Open daily",
-      "notes": "Operated by Volunteers of America",
-      "tags": [
-        "Young Adults",
-        "18+",
-        "Wrap-around"
-      ],
-      "category": "shelter",
-      "sourceUrl": "https://voaspokane.org/11392-2/",
-      "lastVerified": "2026-12-10",
-      "lat": 47.674,
-      "lng": -117.405
-    },
-    {
       "id": "shelter4",
       "callFirst": true,
       "name": "YWCA Spokane – Safe Shelter",
@@ -1201,7 +1176,7 @@
       "name": "Union Gospel Mission – Men's Shelter",
       "address": "1224 E. Trent Ave, Spokane, WA 99202",
       "phone": "(509) 535-8510",
-      "website": "https://ugmspokane.org",
+      "website": "https://www.uniongospelmission.org",
       "services": "Emergency Shelter (men), Meals, Recovery Programs, Case Management",
       "hours": "Open daily; check-in 6pm",
       "notes": "Low-barrier beds available",
@@ -1222,7 +1197,7 @@
       "name": "Union Gospel Mission – Crisis Shelter for Women & Children",
       "address": "2828 W. Mallon Ave (Anna Ogden Hall), Spokane, WA 99201\n1515 E. Illinois Ave, Spokane, WA 99207",
       "phone": "(509) 535-0486",
-      "website": "https://ugmspokane.org",
+      "website": "https://www.uniongospelmission.org",
       "services": "Emergency Shelter for Women and Children, Meals, Case Management, Recovery Support",
       "hours": "Open daily",
       "tags": [
@@ -1280,12 +1255,12 @@
     {
       "id": "shelter11",
       "name": "Jewels Helping Hands",
-      "address": "3909 W. Rowan Ave, Spokane, WA 99205",
+      "address": "Housing Navigation Center, 527 S Cannon St, Spokane, WA 99201",
       "phone": "(509) 723-6201",
       "website": "https://jewelshelpinghandsspokane.org/",
       "services": "Low-barrier Shelter for Adults, Women's Shelter, Inclement Weather Shelter",
       "hours": "Check-in at 6pm daily",
-      "notes": "Multiple shelter options including women-only beds",
+      "notes": "Multiple shelter options including women-only beds. Jewels Helping Hands services are accessed through the Housing Navigation Center at 527 S Cannon St, open 7 days a week 8:30am–5:30pm (Housing Navigation Center: (509) 507-4624).",
       "tags": [
         "Women",
         "Men",
@@ -1294,9 +1269,7 @@
       ],
       "category": "shelter",
       "lastVerified": null,
-      "sourceUrl": null,
-      "lat": 47.694,
-      "lng": -117.461
+      "sourceUrl": null
     },
     {
       "id": "shelter12",
@@ -1818,8 +1791,8 @@
         "North County"
       ],
       "category": "foodbanks",
-      "website": "https://meadfoodbank.org/",
-      "sourceUrl": "https://meadfoodbank.org/",
+      "website": null,
+      "sourceUrl": null,
       "lastVerified": "2026-12-10",
       "lat": 47.758,
       "lng": -117.352
@@ -1864,7 +1837,7 @@
     {
       "id": "fb16",
       "name": "Greenhouse Community Center Food Bank",
-      "address": "211 N. Fir St., Deer Park, WA 99006",
+      "address": "125 N Park Ave, Deer Park, WA 99006",
       "phone": "(509) 272-4189",
       "services": "Food bank serving Deer Park and north Spokane County",
       "hours": "Mon & Fri 1:00–3:30pm",
@@ -1875,9 +1848,7 @@
       "category": "foodbanks",
       "sourceUrl": "https://greenhousedp.com/",
       "lastVerified": "2026-12-10",
-      "website": "https://greenhousedp.com/",
-      "lat": 47.962,
-      "lng": -117.473
+      "website": "https://greenhousedp.com/"
     },
     {
       "id": "ip1",
@@ -1967,7 +1938,7 @@
       "website": "https://pacificskyrecovery.com",
       "services": "Medical Detox, Residential Inpatient Treatment, ACT/DBT/Trauma-Informed Care, Co-occurring Mental Health, 24/7 Clinical & Medical Support",
       "hours": "24/7 admissions",
-      "notes": "Opened October 2025. Complimentary insurance verification available.",
+      "notes": "Opened October 2025. Complimentary insurance verification available. Please call ahead to confirm current operating status — the center's website has shown a notice that it temporarily ceased operations during the 2026 Spokane fires.",
       "tags": [
         "Medical Detox",
         "Residential",
@@ -2185,7 +2156,7 @@
       "id": "detox5",
       "callFirst": true,
       "name": "Royal Life Centers at Spokane Heights",
-      "address": "12629 E. Valleyway Ave., Spokane Valley, WA 99216",
+      "address": "524 E Francis Ave, Spokane, WA 99208",
       "phone": "(888) 907-0898",
       "website": "https://spokaneheightsdetox.com",
       "services": "Inpatient medical detox and residential treatment for drug and alcohol addiction. 24/7 medical supervision, medication-assisted detox, individual and group therapy, aftercare planning.",
@@ -2205,9 +2176,7 @@
       ],
       "category": "detox",
       "lastVerified": null,
-      "sourceUrl": null,
-      "lat": 47.663,
-      "lng": -117.233
+      "sourceUrl": null
     },
     {
       "id": "detox6",
@@ -2287,12 +2256,12 @@
     {
       "id": "meal2",
       "name": "Shalom Ministries – Dining with Dignity",
-      "address": "518 W. 3rd Ave, Spokane, WA 99201",
+      "address": "Outdoor meal sites (no permanent location) — meals prepared at the City Gate kitchen, Spokane, WA",
       "phone": "(509) 455-9019",
       "website": "https://shalommeal.org",
       "services": "Breakfast, Dinner",
-      "hours": "Breakfast: Mon–Thu 7:30–8:30am | Dinner: Mon & Tue 4:30–5:30pm",
-      "notes": "Serves hot meals with dignity in downtown Spokane. Open to all in need.",
+      "hours": "Outdoor meals: Breakfast Fri 9–11am | Dinner Mon 3–5pm",
+      "notes": "Shalom lost its 518 building in August 2026 and has no permanent location yet. Meals are prepared at the City Gate kitchen and served outdoors on a limited schedule: breakfast Fridays 9–11am, dinner Mondays 3–5pm. For donation or drop-off questions, call Peg at (509) 953-1391.",
       "tags": [
         "Downtown",
         "Hot Meals",
@@ -2307,7 +2276,7 @@
       "name": "Union Gospel Mission – Meals Program",
       "address": "1224 E. Trent Ave, Spokane, WA 99202",
       "phone": "(509) 535-8510",
-      "website": "https://ugmspokane.org",
+      "website": "https://www.uniongospelmission.org",
       "services": "Lunch, Dinner (primarily for shelter residents)",
       "hours": "Daily – lunch and dinner served",
       "notes": "Provides meals as part of shelter and recovery services for men, women, and families experiencing homelessness.",
@@ -2481,22 +2450,6 @@
       "lastVerified": "2026-12-10"
     },
     {
-      "id": "meal13",
-      "name": "SPEAR",
-      "address": "Spokane, WA – check current schedule",
-      "phone": "Check current schedule",
-      "services": "Meals for children and families",
-      "hours": "Varies – call or check online for current schedule",
-      "notes": "Program focused on providing meals and support resources to children and families in need.",
-      "tags": [
-        "Children",
-        "Families"
-      ],
-      "category": "meals",
-      "lastVerified": null,
-      "sourceUrl": null
-    },
-    {
       "id": "meal14",
       "name": "Peaceful Valley Community Center",
       "address": "214 N. Cedar St, Spokane, WA 99201",
@@ -2539,7 +2492,7 @@
     {
       "id": "dv-ywca",
       "name": "YWCA Spokane – DV Services",
-      "address": "930 N Monroe St, Spokane, WA 99201",
+      "address": "Spokane, WA (confidential location)",
       "phone": "(509) 326-2255",
       "website": "https://ywcaspokane.org",
       "services": "24-hr crisis helpline, confidential emergency shelter, legal advocacy, housing navigation, safety planning, court accompaniment",
@@ -2564,7 +2517,7 @@
     {
       "id": "dv-fjc",
       "name": "Family Justice Center (Spokane Regional DV Team)",
-      "address": "930 N Monroe St, Spokane, WA 99201",
+      "address": "Spokane, WA (call for location)",
       "phone": "(509) 477-3656",
       "website": "https://my.spokanecity.org/police/get-help/domestic-violence-support/",
       "services": "DV case investigation, victim advocacy, protection order assistance, legal navigation, multi-agency coordination",
@@ -2587,7 +2540,7 @@
     {
       "id": "dv-lcsnw",
       "name": "Lutheran Community Services NW – DV Services",
-      "address": "210 W Sprague Ave, Spokane, WA 99201",
+      "address": "Spokane, WA (confidential location)",
       "phone": "(509) 747-8224",
       "website": "https://www.lcsnw.org",
       "services": "24/7 crisis line, DV advocacy, safety planning, counseling referrals, community education",
@@ -2611,7 +2564,7 @@
     {
       "id": "dv-transitions",
       "name": "Transitions – Transitional Housing for Women",
-      "address": "3128 N Hemlock St, Spokane, WA 99205",
+      "address": "Spokane, WA (confidential location)",
       "phone": "(509) 328-6702",
       "website": "https://transitionsspokane.org",
       "services": "Transitional housing for women fleeing DV, case management, life skills, employment support",
@@ -2634,7 +2587,7 @@
     {
       "id": "dv-mia",
       "name": "Mujeres in Action (MiA)",
-      "address": "318 E Rowan Ave, Suite 208, Spokane, WA 99207",
+      "address": "Spokane, WA (confidential location)",
       "phone": "(509) 869-0876",
       "website": "https://miaspokane.org",
       "services": "Bilingual DV and sexual assault advocacy, safety planning, resource referrals, culturally responsive support for Latine survivors",
@@ -2754,7 +2707,7 @@
     {
       "id": "dv-vanessa-behan",
       "name": "Vanessa Behan Crisis Nursery",
-      "address": "2230 E Sprague Ave, Spokane, WA 99202",
+      "address": "Spokane, WA (call for location)",
       "phone": "(509) 535-3155",
       "website": "https://vanessabehan.org",
       "services": "24/7 emergency child care for children ages 0–6, crisis support for families, DV-related family stabilization",
@@ -2801,7 +2754,7 @@
     {
       "id": "dv-spd",
       "name": "Spokane Police – DV Unit",
-      "address": "930 N Monroe St (Family Justice Center), Spokane, WA 99201",
+      "address": "Spokane, WA (call for location)",
       "phone": "(509) 477-3656",
       "website": "https://my.spokanecity.org/police/get-help/domestic-violence-support/",
       "services": "DV case investigation, victim outreach, offender deterrence, referrals to SRDVT",
@@ -3982,11 +3935,11 @@
       "id": "vd2",
       "name": "Spokane Regional Health District — Vital Records",
       "address": "1101 W College Ave, Spokane, WA 99201",
-      "phone": "(509) 324-1500",
+      "phone": "(509) 324-1601",
       "website": "https://srhd.org",
       "services": "Issues Washington State birth certificates. Runs homeless ID outreach events in partnership with Dept. of Licensing to restore state IDs. Fee waivers available for people experiencing homelessness when requested through a service provider.",
-      "hours": "Mon–Fri 8:00 AM–4:00 PM",
-      "notes": "[VERIFY phone ext for vital records] Fee waivers for homeless individuals — ask your case manager to submit the request on official letterhead.",
+      "hours": "Walk-ins Mon–Thu 7:30am–4:30pm, Fri 7:30am–12:30pm",
+      "notes": "Fee waivers for homeless individuals — ask your case manager to submit the request on official letterhead.",
       "tags": [
         "Birth Certificate",
         "Fee Waiver",
@@ -4026,7 +3979,7 @@
       "website": "https://www.dol.wa.gov",
       "services": "Issues state-issued ID cards and driver licenses. Free state IDs are available to people experiencing homelessness — a DOL supervisor can help connect applicants to qualifying documents.",
       "hours": "Varies by office — check dol.wa.gov",
-      "notes": "[VERIFY nearest Spokane office address] Free state IDs for homeless individuals — ask a supervisor at the counter.",
+      "notes": "Multiple Spokane locations — call or visit dol.wa.gov. Free state IDs for homeless individuals — ask a supervisor at the counter.",
       "tags": [
         "State ID",
         "Driver License",
@@ -4092,8 +4045,8 @@
       "phone": "(509) 481-3152",
       "website": "https://www.chas.org",
       "services": "Mobile medical team meeting people where they are. Basic medical care, wound care, referrals for unsheltered individuals.",
-      "hours": "Hours/locations vary — call to confirm",
-      "notes": "[VERIFY current hours and coverage areas] Also reachable at (509) 710-1471.",
+      "hours": "Mon–Sat (street medicine team operates from the Mobile Med office at Lidgerwood)",
+      "notes": "Also reachable at (509) 710-1471.",
       "tags": [
         "Mobile",
         "Street Outreach",
@@ -4154,8 +4107,8 @@
       "phone": "(509) 326-4343",
       "website": "https://www.yvfwc.com",
       "services": "Federally Qualified Health Center offering medical and dental care on a sliding scale. Accepts Medicaid and uninsured patients.",
-      "hours": "[VERIFY current hours]",
-      "notes": "[VERIFY phone and hours] FQHC — sliding scale fees for uninsured.",
+      "hours": "Call for hours",
+      "notes": "Call for details. FQHC — sliding scale fees for uninsured.",
       "tags": [
         "Medical",
         "Dental",
@@ -4348,7 +4301,7 @@
       "website": "https://www.spokanecounty.org/veterans",
       "services": "Counseling and emergency financial aid (rent, utilities, food, gas, limited prescriptions) for honorably discharged, low-income veterans and their families.",
       "hours": "Mon–Fri business hours",
-      "notes": "[VERIFY suite number and exact hours] County-funded emergency aid — separate from VA benefits.",
+      "notes": "Call for details. County-funded emergency aid — separate from VA benefits.",
       "tags": [
         "Emergency Aid",
         "Rent",
@@ -4370,7 +4323,7 @@
       "website": "https://discovergoodwill.org/",
       "services": "Housing-focused support for veteran families: rapid rehousing, homelessness prevention, and case management. VA-funded SSVF program.",
       "hours": "Mon–Fri business hours",
-      "notes": "[VERIFY current hours] SSVF = Supportive Services for Veteran Families — VA-funded, administered by Goodwill.",
+      "notes": "Call for hours. SSVF = Supportive Services for Veteran Families — VA-funded, administered by Goodwill.",
       "tags": [
         "Housing",
         "Rapid Rehousing",
@@ -4387,11 +4340,11 @@
       "id": "vet4",
       "name": "VA Veterans Outreach Center — Spokane Valley",
       "address": "13109 E Mirabeau Pkwy, Spokane Valley, WA 99216",
-      "phone": "(509) 434-7000",
+      "phone": "(509) 444-8387",
       "website": "https://www.va.gov/spokane-health-care/",
       "services": "Outreach point for housing, employment, and counseling connections for veterans in the Valley.",
-      "hours": "[VERIFY current hours]",
-      "notes": "[VERIFY direct phone and hours] Administered by Mann-Grandstaff VA.",
+      "hours": "Mon–Fri 8am–4:30pm",
+      "notes": "24/7 Vet Center call center: (877) 927-8387. Administered by Mann-Grandstaff VA.",
       "tags": [
         "Outreach",
         "Housing",
@@ -4609,7 +4562,7 @@
       "phone": "(509) 688-1112",
       "website": "https://voaspokane.org",
       "services": "Shelter and services for youth and teens experiencing homelessness. Drop-in support, basic needs, case management, and referrals.",
-      "hours": "[VERIFY current hours]",
+      "hours": "Call for hours",
       "notes": "Volunteers of America-operated youth shelter. Call to confirm current availability.",
       "tags": [
         "Youth",
@@ -4656,7 +4609,7 @@
       "phone": "(509) 747-5487",
       "website": "https://www.familypromiseofspokane.org/",
       "services": "Low-barrier shelter and rehousing support for families with children. Infant House for expectant moms and families with infants up to 1 year. Rent/utility assistance and case management.",
-      "hours": "[VERIFY current hours] — call for shelter space availability",
+      "hours": "Call for hours — call for shelter space availability",
       "notes": "Shelter line: (509) 723-4663. Families with children — including infants and expectant mothers.",
       "tags": [
         "Families",
@@ -4700,7 +4653,7 @@
       "phone": "(509) 279-5809",
       "website": "https://voaspokane.org",
       "services": "Street outreach connecting unsheltered youth to shelter and services. Mobile team.",
-      "hours": "[VERIFY current hours]",
+      "hours": "Call for hours",
       "notes": "Also reachable at (509) 216-3425. Volunteers of America mobile outreach.",
       "tags": [
         "Youth",
@@ -4743,7 +4696,7 @@
       "phone": "(509) 413-2950",
       "website": "https://www.revivespokane.com",
       "services": "Transitional housing, peer support with lived reentry experience, case management, substance use treatment access, job and education resources, and reentry navigation for individuals transitioning from incarceration.",
-      "hours": "[VERIFY current hours]",
+      "hours": "Call for hours",
       "notes": "Staff have lived reentry experience. Connects to recovery and peer support.",
       "tags": [
         "Reentry",
@@ -4765,7 +4718,7 @@
       "phone": "(509) 232-7081",
       "website": "https://www.pioneerhumanservices.org",
       "services": "Recovery-based transitional housing and reentry support for justice-involved individuals. Housing, treatment connections, and career support.",
-      "hours": "[VERIFY current hours]",
+      "hours": "Call for hours",
       "notes": "Not a walk-in for SRRC (BOP/probation referral only) — this is the client-facing housing/employment side.",
       "tags": [
         "Reentry",
@@ -4783,7 +4736,7 @@
       "id": "re4",
       "name": "Goodwill — Reentry & Employment Services",
       "address": "130 E Third Ave, Spokane, WA 99202",
-      "phone": "(509) 462-0513",
+      "phone": "(509) 838-4246",
       "website": "https://discovergoodwill.org/",
       "services": "Employment and reentry support for DSHS aged/blind/disabled clients. Job readiness, placement assistance.",
       "hours": "Mon & Thu 1:30–4:30 PM · Wed 8:30 AM–12:00 PM",
@@ -4806,7 +4759,7 @@
       "phone": "(509) 435-6708",
       "website": "https://www.reclaimprojectnw.org",
       "services": "Transformational recovery program for men transitioning from addiction, homelessness, and criminality. Transitional living, recovery classes, work opportunities, and sober community support.",
-      "hours": "[VERIFY current hours]",
+      "hours": "Call for hours",
       "notes": "Men's program. Combines reentry, recovery, and community.",
       "tags": [
         "Reentry",
@@ -4870,7 +4823,7 @@
       "phone": "(509) 435-6708",
       "website": "https://www.reclaimprojectnw.org",
       "services": "Transitional living as part of men's recovery program. Recovery classes, work opportunities, and sober community support.",
-      "hours": "[VERIFY current hours]",
+      "hours": "Call for hours",
       "notes": "Men's program combining reentry, recovery, and community. Also listed under Reentry.",
       "tags": [
         "Sober Living",
@@ -4891,7 +4844,7 @@
       "phone": "(509) 232-7081",
       "website": "https://www.pioneerhumanservices.org",
       "services": "Recovery-based transitional housing for justice-involved individuals. Structured environment with treatment connections and career support.",
-      "hours": "[VERIFY current hours]",
+      "hours": "Call for hours",
       "notes": "Also listed under Reentry. Recovery-focused housing.",
       "tags": [
         "Sober Living",
@@ -4997,7 +4950,7 @@
       "name": "New Horizon Care Center — Mental Health & SUD Assessments",
       "address": "701 E 3rd Ave, Spokane, WA 99202",
       "phone": "(509) 838-6092 ext. 201",
-      "website": "https://www.nhccspokane.org/assessments",
+      "website": "https://nhccspokane.org/",
       "services": "Mental health and substance use disorder assessments",
       "hours": "Mon, Wed–Fri 8–10am & 1–3pm; Tue 8–10am",
       "notes": "No one turned away for inability to pay.",
@@ -5174,7 +5127,7 @@
       "name": "Lake Spokane Community Dental Clinic",
       "address": "5952 Blackstone Way, #100, Nine Mile Falls, WA 99026",
       "phone": "(509) 464-0002",
-      "website": "https://newhp.org",
+      "website": "https://newhealth.org/",
       "services": "Child and adult dental services",
       "hours": "Call for hours",
       "notes": "FQHC with sliding fee scale if no insurance.",
@@ -5239,7 +5192,7 @@
       "id": "d6",
       "name": "SRHD — Access to Baby & Child Dentistry (ABCD)",
       "address": "1101 W College Ave, Rm 240, Spokane, WA 99201",
-      "phone": "(509) 324-1478",
+      "phone": "(509) 324-1651",
       "website": "https://srhd.org/abcd",
       "services": "Referral to dentists for Medicaid-eligible children 0–5, pregnant people and people with diabetes",
       "hours": "Mon–Fri 8am–5pm",
@@ -5278,7 +5231,7 @@
       "name": "CME Recovering Smiles",
       "address": "25 W Main Ave, Spokane, WA 99201",
       "phone": "(509) 209-2864",
-      "website": "https://community-minded.org/recoverycafe",
+      "website": null,
       "services": "Access to oral health care for adults in recovery",
       "hours": "Call for hours",
       "notes": "",
@@ -5390,26 +5343,6 @@
       ]
     },
     {
-      "id": "p4",
-      "name": "Q Link Wireless — Lifeline free phone",
-      "address": "Phone / online",
-      "phone": "(855) 754-6543",
-      "website": "https://qlinkwireless.com",
-      "services": "Free service on your own compatible phone; unlimited talk/text/data on most plans. One line per household.",
-      "hours": "Call for hours",
-      "notes": "Free if eligible (Medicaid, SNAP, SSI, federal housing aid, veterans pension or income under 135% FPL). Listed in the WA DSHS Reduced Cost Services Guide (Sept 2026).",
-      "tags": [
-        "Free Phone",
-        "Lifeline"
-      ],
-      "category": "freephones",
-      "lastVerified": "2026-12-10",
-      "sourceUrl": "https://www.dshs.wa.gov/sites/default/files/2026-09/22-1841.pdf",
-      "insurance": [
-        "Free if eligible"
-      ]
-    },
-    {
       "id": "p5",
       "name": "Access Wireless — Lifeline free phone",
       "address": "Phone / online",
@@ -5473,7 +5406,7 @@
       "id": "p8",
       "name": "TerraCom Wireless — Lifeline free phone",
       "address": "Phone / online",
-      "phone": "(888) 716-8880",
+      "phone": "(888) 935-8001",
       "website": null,
       "services": "Free monthly minutes and texts on your own phone; unlimited talk/text/data on most plans. One line per household.",
       "hours": "Call for hours",
