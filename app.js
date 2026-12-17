@@ -1,6 +1,7 @@
 /* Spokane Resource Bridge — on-device directory. No analytics, no accounts. */
 (function () {
   const EMAIL = 'spokanerenewalresources@gmail.com';
+  const WEB_URL = 'https://1224etrent.github.io/spokane-resource-bridge/';
   const TOUR_KEY = 'srb-tour-complete';
   const SOBER_KEY = 'srb-sober-start';
   const DAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -474,6 +475,14 @@
       cards + suggestBlock() + '</div>';
   }
 
+  function categoryPill(org) {
+    const name = categoryName(org.category);
+    if (!name) return '';
+    const cat = categoryById(org.category);
+    const color = safeColor(cat && cat.color);
+    return '<p class="cat-label"><span class="cat-pill" style="--cat:' + color + '"><span class="sr-only">Category: </span>' + esc(name) + '</span></p>';
+  }
+
   function cardHtml(org) {
     const policy = addressPolicy(org);
     const tel = telHref(org.phone || '');
@@ -481,7 +490,7 @@
     const where = policy.show ? '<p class="fine">' + esc(policy.text) + '</p>' : '';
     const services = org.services ? '<p class="clamp">' + esc(explainAcronyms(org.services)) + '</p>' : '';
     const hours = org.hours ? '<p class="fine">' + esc(org.hours) + '</p>' : '';
-    return '<article class="card" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><p class="kicker">' + esc(categoryName(org.category)) + '</p><h2><a href="#/org/' + esc(org.id) + '">' + esc(org.name) + '</a></h2>' + badgeHtml(org) + services + hours + where + phone + '</article>';
+    return '<article class="card" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '">' + categoryPill(org) + '<h2><a href="#/org/' + esc(org.id) + '">' + esc(org.name) + '</a></h2>' + badgeHtml(org) + services + hours + where + phone + '</article>';
   }
 
   function mealsView() {
@@ -527,7 +536,7 @@
     const links = GUIDE_LIST.map(function (guide) {
       return '<a class="guide-link" href="#/guides/' + guide[0] + '"><strong>' + esc(guide[1]) + '</strong><span class="fine">' + esc(guide[2]) + '</span></a>';
     }).join('');
-    return '<div data-view="guides"><h1>Help Guides &amp; Info</h1><p class="lead">Seven pages saved in this app. They work offline, collect nothing, and give no medical advice.</p>' + links + soberBlock() + '</div>';
+    return '<div data-view="guides"><h1>Help Guides &amp; Info</h1><p class="lead">Seven pages saved in this app. They work offline, collect nothing, and give no medical advice.</p>' + pdfDownload() + links + soberBlock() + '</div>';
   }
 
   function soberBlock() {
@@ -727,10 +736,20 @@
       '</article>';
   }
 
+  function pdfDownload() {
+    return '<section class="panel"><h2>Printable directory</h2><p>A 67-page PDF for caseworkers, libraries, and anyone who wants a paper copy. Download it here, or print it.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-16.pdf" download>Download Printable PDF Directory (67 pages)</a></div></section>';
+  }
+
+  function shareCard() {
+    return '<section class="panel share-card"><h2>Share with iPhone &amp; Web Users</h2><p>Point an iPhone camera, or another camera, at this code to open the directory in a browser.</p><div class="qr-frame"><img src="./icons/srb-web-qr.svg" width="246" height="246" alt="QR code for ' + esc(WEB_URL) + '"></div><p class="share-url"><a href="' + esc(WEB_URL) + '">' + esc(WEB_URL) + '</a></p><div class="stack"><button type="button" class="btn" data-action="copy-link">Copy Link</button></div></section>';
+  }
+
   function aboutView() {
     const updated = formatDate(state.data.updatedAt);
     return '<div data-view="about"><h1>About</h1><p>Spokane Resource Bridge is a free directory of shelter, food, treatment, and other help in Spokane.</p>' +
       (updated ? '<p class="updated">Directory updated ' + esc(updated) + '</p>' : '') +
+      pdfDownload() +
+      shareCard() +
       '<section class="panel"><h2>No data collection</h2><p>This web app does not use analytics, tracking, cookies, or accounts. It does not ask for your location. The organization list is a public file. Optional notes — the welcome tour and a Sober Days start date — stay in local storage on this device only.</p><p>The only message we can receive is an email you choose to send from your own email app.</p><p><a href="./privacy.html">Privacy policy</a></p></section>' +
       '<section class="panel"><h2>Install on iPhone</h2><p>In Safari, tap Share, then Add to Home Screen.</p><p class="fine">After that, the icon opens like an app and the directory can still be read offline.</p></section>' +
       '<div class="stack"><a class="btn" href="#/guides">Help Guides &amp; Info</a><a class="btn" href="#/guides" data-action="show-sober">Sober Days counter</a><button type="button" class="btn" data-action="tour-replay">Replay welcome tour</button></div>' +
@@ -870,6 +889,7 @@
       area.remove();
     }
     announce(ok ? label : 'Copy did not work. Select the text and copy it.');
+    return ok;
   }
 
   function currentOrg() {
@@ -906,6 +926,15 @@
       render();
     } else if (action === 'copy-email') {
       copyText(EMAIL, 'Email address copied');
+    } else if (action === 'copy-link') {
+      const ok = await copyText(WEB_URL, 'Link copied');
+      const original = 'Copy Link';
+      const stamp = String(Date.now());
+      el.dataset.copied = stamp;
+      el.textContent = ok ? 'Link copied' : 'Select the link and copy it';
+      window.setTimeout(function () {
+        if (el.isConnected && el.dataset.copied === stamp) el.textContent = original;
+      }, 2500);
     } else if (action === 'copy-phone' || action === 'copy-address' || action === 'copy-all' || action === 'share') {
       const org = currentOrg();
       if (!org) return;
