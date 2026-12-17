@@ -1,0 +1,1046 @@
+/* Spokane Resource Bridge — on-device directory. No analytics, no accounts. */
+(function () {
+  const EMAIL = 'spokanerenewalresources@gmail.com';
+  const TOUR_KEY = 'srb-tour-complete';
+  const SOBER_KEY = 'srb-sober-start';
+  const DAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const DAY_WORD = 'sunday|monday|tuesday|wednesday|thursday|friday|saturday|thurs|thur|tues|mon|wed|fri|sat|sun|thu|tue';
+
+  const state = {
+    data: null,
+    error: '',
+    query: '',
+    category: 'all',
+    filters: { lowBarrier: false, allDay: false, families: false, weekends: false },
+    mealDay: new Date().getDay(),
+    tourOpen: false,
+    tourStep: 0,
+    returnTo: '#/directory',
+    scrollTo: ''
+  };
+
+  const TOUR = [
+    {
+      title: 'This app is free and private',
+      body: 'Spokane Resource Bridge is a directory of local help. It stays on your device. There is no account, and we do not track what you open.'
+    },
+    {
+      title: 'Help is at the top',
+      body: 'Call or text 988 any time. If someone is in immediate danger, call 911. Those buttons are always at the top of the screen.'
+    },
+    {
+      title: 'Search, filter, or check meals',
+      body: 'The directory can be searched and filtered. Meals Today groups meal listings by the day written in their hours. It does not guess who is open right now.'
+    },
+    {
+      title: 'Guides, and your home screen',
+      body: 'Help Guides & Info covers Apple Health, IDs, food stamps, and more. To keep this on an iPhone, open it in Safari, tap Share, then Add to Home Screen.'
+    }
+  ];
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (error) { return null; }
+  }
+
+  function storageSet(key, value) {
+    try { localStorage.setItem(key, value); return true; } catch (error) { return false; }
+  }
+
+  function storageRemove(key) {
+    try { localStorage.removeItem(key); } catch (error) { /* private mode */ }
+  }
+
+  function announce(message) {
+    const el = document.getElementById('live');
+    if (!el) return;
+    el.textContent = '';
+    window.setTimeout(function () { el.textContent = message; }, 30);
+  }
+
+  function formatDate(iso) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    if (!match) return '';
+    const date = new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+    }).format(date);
+  }
+
+  function todayISO() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return now.getFullYear() + '-' + month + '-' + day;
+  }
+
+  function soberCount(iso) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!match) return null;
+    const start = new Date(+match[1], +match[2] - 1, +match[3]);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((today - start) / 86400000);
+    if (diff < 0) return null;
+    return diff + 1;
+  }
+
+  function safeHttp(url) {
+    const text = String(url || '').trim();
+    if (!/^https?:\/\//i.test(text)) return '';
+    try {
+      const parsed = new URL(text);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
+    } catch (error) { /* ignore */ }
+    return '';
+  }
+
+  function safeEmail(value) {
+    const email = String(value || '').trim();
+    if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) return '';
+    return email;
+  }
+
+  function telHref(phone) {
+    const raw = String(phone || '').trim();
+    if (!raw || /^n\/?a\b/i.test(raw)) return '';
+    const match = raw.match(/\+?\d[\d\s().-]{1,}\d|\b\d{3}\b/);
+    if (!match) return '';
+    const digits = match[0].replace(/\D/g, '');
+    if (digits.length < 3 || digits.length > 15) return '';
+    return 'tel:' + digits;
+  }
+
+  function safeColor(value) {
+    return /^#[0-9a-fA-F]{6}$/.test(value || '') ? value : '#14532d';
+  }
+
+  function explainAcronyms(text) {
+    if (!text) return '';
+    const rules = [
+      ['MOUD', 'MOUD (medication for opioid use)'],
+      ['SSDI', 'SSDI (Social Security disability insurance)'],
+      ['FQHC', 'FQHC (community health center)'],
+      ['LIHEAP', 'LIHEAP (heating bill help)'],
+      ['TANF', 'TANF (cash assistance for families)'],
+      ['AREN', 'AREN (emergency cash help)'],
+      ['ASAM', 'ASAM (a level-of-care scale)'],
+      ['SOAR', 'SOAR (help applying for disability benefits)'],
+      ['OTP', 'OTP (opioid treatment program)'],
+      ['FCS', 'FCS (Foundational Community Supports)'],
+      ['SUD', 'SUD (substance use disorder)'],
+      ['MAT', 'MAT (medication-assisted treatment)'],
+      ['DSHS', 'DSHS (Washington social services)'],
+      ['SSI', 'SSI (Supplemental Security Income)'],
+      ['HIV', 'HIV (human immunodeficiency virus)'],
+      ['HCV', 'HCV (hepatitis C)'],
+      ['DV', 'DV (domestic violence)'],
+      ['Narcan', 'Narcan (naloxone)']
+    ];
+    return String(text).split(/(https?:\/\/\S+)/g).map(function (part, index) {
+      if (index % 2 === 1) return part;
+      return rules.reduce(function (out, rule) {
+        const re = new RegExp('\\b' + rule[0] + '\\b(?!\\s*\\()', 'g');
+        return out.replace(re, rule[1]);
+      }, part);
+    }).join('');
+  }
+
+  function insuranceList(org) {
+    if (Array.isArray(org.insurance)) return org.insurance.filter(Boolean);
+    if (typeof org.insurance === 'string' && org.insurance.trim()) return [org.insurance.trim()];
+    return [];
+  }
+
+  function streetMatches(text) {
+    if (!text) return [];
+    const re = /\b\d{2,6}\s+(?:[NSEW]\.?\s+)?(?:\d{1,3}(?:st|nd|rd|th)\b|[A-Z][A-Za-z0-9.'-]*)(?:\s+[A-Z][A-Za-z0-9.'-]*){0,3}/g;
+    return text.match(re) || [];
+  }
+
+  function addressPolicy(org) {
+    const text = String(org.address || '').trim();
+    const dv = org.category === 'dv' || (org.alsoIn || []).indexOf('dv') !== -1;
+    if (dv || /confidential/i.test(text)) {
+      return { mode: 'hidden', show: false, copy: false, directions: false, text: '' };
+    }
+    if (org.category === 'freephones') {
+      return { mode: 'nogeo', show: Boolean(text), copy: false, directions: false, text: text };
+    }
+    const matches = streetMatches(text);
+    if (matches.length >= 1) {
+      const blocked = /call for location|call for locations|call for current|no permanent|upon intake|telehealth|p\.?o\.?\s*box|mailing address|\bmobile\b|street outreach|\bonline\b/i.test(text);
+      return {
+        mode: matches.length === 1 ? 'street' : 'multi',
+        show: true,
+        copy: true,
+        directions: matches.length === 1 && !blocked,
+        text: text
+      };
+    }
+    return { mode: 'nogeo', show: Boolean(text), copy: false, directions: false, text: text };
+  }
+
+  function isLowBarrier(org) {
+    const insurance = insuranceList(org).join(' ');
+    const text = []
+      .concat(org.tags || [], org.notes || '', org.services || '', insurance)
+      .join(' ');
+    return /low[\s-]?barrier/i.test(text);
+  }
+
+  function is24(org) {
+    return /\b24\s*\/\s*7\b/i.test([].concat(org.tags || [], org.hours || '').join(' '));
+  }
+
+  function isFamilies(org) {
+    const text = [org.name, org.notes || '', org.services || ''].concat(org.tags || []).join(' ');
+    return /\b(children|kids|child care|childcare)\b|women\s*(?:&|and)\s*children|\bfamilies\b/i.test(text);
+  }
+
+  function openWeekends(hours) {
+    const text = String(hours || '').toLowerCase().replace(/[–—]/g, '-');
+    if (!text.trim()) return false;
+    if (/no weekend|closed[^.]{0,40}weekend|not open[^.]{0,40}weekend/.test(text)) return false;
+    if (/\b24\s*\/\s*7\b|\bevery day\b|\bopen daily\b|\bdaily\b|\b7 days\b/.test(text)) return true;
+    return /\b(sat|sun|saturday|sunday)\b/.test(text);
+  }
+
+  function isWalkIn(org) {
+    const text = [].concat(org.tags || [], org.hours || '', org.notes || '', org.services || '').join(' ');
+    return /walk[\s-]?in|no appointment/i.test(text);
+  }
+
+  function isNoId(org) {
+    const text = [].concat(org.tags || [], org.notes || '', org.services || '').join(' ');
+    return /no id(?:entification)?(?:\s+(?:needed|required))?|without (?:an )?id|id not required/i.test(text);
+  }
+
+  function isFree(org) {
+    if ((org.tags || []).some(function (tag) { return /^free$/i.test(tag) || /no cost/i.test(tag); })) return true;
+    return insuranceList(org).some(function (item) { return /^free\b/i.test(item); });
+  }
+
+  function isSliding(org) {
+    if ((org.tags || []).some(function (tag) { return /sliding/i.test(tag); })) return true;
+    return insuranceList(org).some(function (item) { return /sliding/i.test(item); });
+  }
+
+  function forLovedOnes(org) {
+    const text = [org.name, org.notes || '', org.services || ''].concat(org.tags || []).join(' ');
+    return /family support|loved one|their families|friends and family|for families of/i.test(text);
+  }
+
+  function ageRanges(text) {
+    const found = [];
+    const re = /\bages?\s*(\d{1,2})\s*[–-]\s*(\d{1,2})\b/gi;
+    let match;
+    while ((match = re.exec(text))) {
+      const start = +match[1];
+      const end = +match[2];
+      if (start < end && start <= 25 && end <= 30) found.push('Ages ' + start + '–' + end);
+    }
+    return found.filter(function (label, index) { return found.indexOf(label) === index; });
+  }
+
+  function youthBadges(org) {
+    const fromTags = ageRanges((org.tags || []).join(' · '));
+    if (fromTags.length) return fromTags.slice(0, 2);
+    const rest = [org.notes || '', org.hours || '', org.services || ''].join(' · ');
+    const found = ageRanges(rest);
+    const under = rest.match(/\bunder\s+(\d{1,2})\b/i);
+    if (under && +under[1] <= 25 && /youth|young|teen|child|lgbtq/i.test(rest)) found.push('Under ' + under[1]);
+    return found.filter(function (label, index) { return found.indexOf(label) === index; }).slice(0, 2);
+  }
+
+  function badgesFor(org) {
+    const badges = [];
+    if (isFree(org)) badges.push(['Free', 'good']);
+    if (isSliding(org)) badges.push(['Sliding scale', 'good']);
+    if (isWalkIn(org)) badges.push(['Walk-in', 'warm']);
+    if (isNoId(org)) badges.push(['No ID needed', 'warm']);
+    if (forLovedOnes(org)) badges.push(['For family & loved ones', 'calm']);
+    youthBadges(org).forEach(function (label) { badges.push([label, 'calm']); });
+    if (isLowBarrier(org)) badges.push(['Low-barrier', '']);
+    if (is24(org)) badges.push(['24/7', '']);
+    return badges;
+  }
+
+  function badgeHtml(org) {
+    const badges = badgesFor(org);
+    if (!badges.length) return '';
+    return '<p class="badges">' + badges.map(function (badge) {
+      return '<span class="badge ' + badge[1] + '">' + esc(badge[0]) + '</span>';
+    }).join('') + '</p>';
+  }
+
+  function dayIndex(word) {
+    const value = String(word || '').toLowerCase();
+    if (value.indexOf('sat') === 0) return 6;
+    if (value.indexOf('sun') === 0) return 0;
+    if (value.indexOf('mon') === 0) return 1;
+    if (value.indexOf('tue') === 0) return 2;
+    if (value.indexOf('wed') === 0) return 3;
+    if (value.indexOf('thu') === 0) return 4;
+    if (value.indexOf('fri') === 0) return 5;
+    return -1;
+  }
+
+  function parseMealDays(hours) {
+    const text = String(hours || '').toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
+    const call = /call to confirm|select days|periodic|may vary|hours vary|check local|varies/.test(text);
+    if (!text) return { days: [], call: true };
+    if (/\b24\s*\/\s*7\b|\bevery day\b|\bopen daily\b|\bdaily\b|\b7 days\b|\beach day\b/.test(text) && !/no weekend/.test(text)) {
+      return { days: [0, 1, 2, 3, 4, 5, 6], call: call };
+    }
+    const days = [];
+    function add(day) {
+      if (day >= 0 && days.indexOf(day) === -1) days.push(day);
+    }
+    const rangeRe = new RegExp('\\b(' + DAY_WORD + ')\\b\\s*(?:-|to)\\s*\\b(' + DAY_WORD + ')\\b', 'g');
+    let match;
+    while ((match = rangeRe.exec(text))) {
+      const start = dayIndex(match[1]);
+      const end = dayIndex(match[2]);
+      if (start < 0 || end < 0) continue;
+      if (start <= end) {
+        for (let i = start; i <= end; i += 1) add(i);
+      } else {
+        for (let i = start; i <= 6; i += 1) add(i);
+        for (let i = 0; i <= end; i += 1) add(i);
+      }
+    }
+    const wordRe = new RegExp('\\b(' + DAY_WORD + ')\\b', 'g');
+    while ((match = wordRe.exec(text))) add(dayIndex(match[1]));
+    return { days: days, call: call || days.length === 0 };
+  }
+
+  function categoryById(id) {
+    return (state.data.categories || []).filter(function (cat) { return cat.id === id; })[0] || null;
+  }
+
+  function categoryName(id) {
+    const cat = categoryById(id);
+    return cat ? cat.name : '';
+  }
+
+  function orgById(id) {
+    return (state.data.organizations || []).filter(function (org) { return org.id === id; })[0] || null;
+  }
+
+  function haystack(org) {
+    const policy = addressPolicy(org);
+    const parts = [org.name, org.services, org.notes, org.hours, org.phone, categoryName(org.category)].concat(org.tags || []);
+    if (policy.show) parts.push(policy.text);
+    return parts.filter(Boolean).join(' ').toLowerCase();
+  }
+
+  function matches(org) {
+    if (state.category !== 'all' && org.category !== state.category && (org.alsoIn || []).indexOf(state.category) === -1) return false;
+    if (state.filters.lowBarrier && !isLowBarrier(org)) return false;
+    if (state.filters.allDay && !is24(org)) return false;
+    if (state.filters.families && !isFamilies(org)) return false;
+    if (state.filters.weekends && !openWeekends(org.hours)) return false;
+    const query = state.query.trim().toLowerCase();
+    if (!query) return true;
+    const hay = haystack(org);
+    return query.split(/\s+/).every(function (token) { return hay.indexOf(token) !== -1; });
+  }
+
+  function visibleOrgs() {
+    return (state.data.organizations || [])
+      .filter(matches)
+      .sort(function (a, b) { return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }); });
+  }
+
+  function route() {
+    const raw = (location.hash || '').replace(/^#/, '');
+    const path = raw.charAt(0) === '/' ? raw : (raw ? '/' + raw : '/');
+    const seg = path.split('/').filter(Boolean);
+    if (!seg.length) return { name: 'home' };
+    if (seg[0] === 'directory') return { name: 'directory' };
+    if (seg[0] === 'meals') return { name: 'meals' };
+    if (seg[0] === 'about') return { name: 'about' };
+    if (seg[0] === 'guides' && seg[1]) return { name: 'guide', id: decodeURIComponent(seg[1]) };
+    if (seg[0] === 'guides') return { name: 'guides' };
+    if (seg[0] === 'org' && seg[1]) return { name: 'org', id: decodeURIComponent(seg[1]) };
+    return { name: 'home' };
+  }
+
+  function go(hash) {
+    if ((location.hash || '#/') === hash) {
+      render();
+      return;
+    }
+    location.hash = hash;
+  }
+
+  function mailHref(subject, body) {
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  function emailBlock() {
+    return '<div class="email-fallback"><p>If email does not open, copy this address and write from your own email app. Nothing is sent until you send it.</p><p class="email-address">' + esc(EMAIL) + '</p><button type="button" class="btn" data-action="copy-email">Copy Email</button></div>';
+  }
+
+  function suggestBlock() {
+    const body = [
+      'Organization name:',
+      '',
+      'What they offer:',
+      '',
+      'Phone:',
+      '',
+      'Neighborhood or city (leave the street blank for domestic violence programs):',
+      '',
+      'Website:',
+      '',
+      'Anything else:',
+      ''
+    ].join('\n');
+    return '<section class="panel"><h2>Suggest a missing organization</h2><p>If a Spokane service is missing, you can send a note. Do not include a street address for a domestic violence program.</p><div class="stack"><a class="btn primary" href="' + esc(mailHref('Suggest a missing organization', body)) + '">Suggest a missing organization</a></div>' + emailBlock() + '</section>';
+  }
+
+  function searchForm() {
+    return '<form class="search" id="search-form" role="search"><label for="q">Search organizations</label><div class="search-row"><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Name or service" value="' + esc(state.query) + '"><button class="btn slim" type="submit">Search</button></div></form>';
+  }
+
+  function extLink(url, label) {
+    const href = safeHttp(url);
+    if (!href) return esc(label || '');
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(label || href) + '</a>';
+  }
+
+  function orgLinkCard(id, blurb) {
+    const org = orgById(id);
+    if (!org) return '';
+    return '<a class="guide-org" href="#/org/' + esc(id) + '"><span class="kicker">In the directory</span><span class="name">' + esc(org.name) + '</span><span class="blurb fine">' + esc(blurb) + '</span></a>';
+  }
+
+  function homeView() {
+    const updated = formatDate(state.data.updatedAt);
+    const cats = (state.data.categories || []).filter(function (cat) { return cat.id !== 'crisis_resources'; });
+    const cards = cats.map(function (cat) {
+      const count = (state.data.organizations || []).filter(function (org) {
+        return org.category === cat.id || (org.alsoIn || []).indexOf(cat.id) !== -1;
+      }).length;
+      return '<button type="button" class="cat-card" data-action="category" data-id="' + esc(cat.id) + '"><span class="cat-mark" style="background:' + safeColor(cat.color) + '">' + esc((cat.name || '?').charAt(0)) + '</span><strong>' + esc(cat.name) + '</strong><small>' + esc(cat.description || '') + '</small><span class="fine">' + count + (count === 1 ? ' place' : ' places') + '</span></button>';
+    }).join('');
+    const info = state.data.call211 || {};
+    const smsDigits = String(info.smsNumber || '').replace(/\D/g, '');
+    const sms = smsDigits ? 'sms:' + smsDigits + (info.smsBody ? '?body=' + encodeURIComponent(info.smsBody) : '') : '';
+    const call211 = '<section class="info-card"><h2>Not sure where to start?</h2><p>' + esc(info.detail || 'Call 211 for local resource navigation.') + '</p><div class="stack"><a class="btn primary" href="' + esc(telHref(info.phone || '211')) + '">' + esc(info.label || 'Call 211') + '</a>' + (sms ? '<a class="btn" href="' + esc(sms) + '">Text ' + esc(info.smsBody || '211') + '</a>' : '') + '</div></section>';
+    return '<div data-view="home"><h1>Find help in Spokane</h1>' +
+      (updated ? '<p class="updated">Directory updated ' + esc(updated) + '</p>' : '') +
+      '<p class="lead">Shelter, food, treatment, and other local help. Free. No account. Nothing you do here is tracked.</p>' +
+      searchForm() +
+      '<div class="jumps"><a class="jump" href="#/meals"><strong>Meals Today</strong><span>Meal listings by day</span></a><a class="jump" href="#/directory" data-action="show-all"><strong>Resource Directory</strong><span>' + state.data.organizations.length + ' places</span></a></div>' +
+      '<h2>Categories</h2><div class="grid">' + cards + '</div>' + call211 + '</div>';
+  }
+
+  function directoryView() {
+    const list = visibleOrgs();
+    const total = (state.data.organizations || []).length;
+    const cats = (state.data.categories || []).filter(function (cat) { return cat.id !== 'crisis_resources'; });
+    const options = '<option value="all">All categories</option>' + cats.map(function (cat) {
+      return '<option value="' + esc(cat.id) + '"' + (state.category === cat.id ? ' selected' : '') + '>' + esc(cat.name) + '</option>';
+    }).join('');
+    const chips = [
+      ['lowBarrier', 'Low-barrier'],
+      ['allDay', '24/7'],
+      ['families', 'Families with kids'],
+      ['weekends', 'Open weekends']
+    ].map(function (chip) {
+      const on = state.filters[chip[0]];
+      return '<button type="button" class="chip" data-action="filter" data-filter="' + chip[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + chip[1] + '</button>';
+    }).join('');
+    const active = state.query || state.category !== 'all' || state.filters.lowBarrier || state.filters.allDay || state.filters.families || state.filters.weekends;
+    const cards = list.map(cardHtml).join('') || '<p class="panel">No listings match. Clear a filter or try a different word.</p>';
+    return '<div data-view="directory"><h1>Resource Directory</h1><a class="btn primary guide-entry" href="#/guides">Help Guides &amp; Info</a><p class="fine">Apple Health, ID, food stamps, Narcan, treatment overview, legal info, and support for family. On this device. No tracking.</p>' +
+      searchForm() +
+      '<label class="select-label" for="category">Category</label><select id="category">' + options + '</select>' +
+      '<div class="filters"><div class="chips" role="group" aria-label="Filters">' + chips + '</div></div>' +
+      (active ? '<p><button type="button" class="btn slim" data-action="clear-filters">Clear filters</button></p>' : '') +
+      '<p id="results-count" data-count="' + list.length + '" tabindex="-1">Showing ' + list.length + ' of ' + total + '</p>' +
+      cards + suggestBlock() + '</div>';
+  }
+
+  function cardHtml(org) {
+    const policy = addressPolicy(org);
+    const tel = telHref(org.phone || '');
+    const phone = tel ? '<p><a href="' + esc(tel) + '">' + esc(org.phone) + '</a></p>' : '';
+    const where = policy.show ? '<p class="fine">' + esc(policy.text) + '</p>' : '';
+    const services = org.services ? '<p class="clamp">' + esc(explainAcronyms(org.services)) + '</p>' : '';
+    const hours = org.hours ? '<p class="fine">' + esc(org.hours) + '</p>' : '';
+    return '<article class="card" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><p class="kicker">' + esc(categoryName(org.category)) + '</p><h2><a href="#/org/' + esc(org.id) + '">' + esc(org.name) + '</a></h2>' + badgeHtml(org) + services + hours + where + phone + '</article>';
+  }
+
+  function mealsView() {
+    const meals = (state.data.organizations || []).filter(function (org) { return org.category === 'meals'; });
+    const parsed = meals.map(function (org) { return { org: org, when: parseMealDays(org.hours) }; });
+    const selected = state.mealDay;
+    const pills = ['all'].concat(DAY_SHORT.map(function (_, index) { return String(index); }), ['call']).map(function (id) {
+      const label = id === 'all' ? 'All' : (id === 'call' ? 'Call to confirm' : DAY_SHORT[+id]);
+      const pressed = String(selected) === String(id);
+      return '<button type="button" class="pill" data-action="meal-day" data-day="' + id + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' + label + '</button>';
+    }).join('');
+    const shown = parsed.filter(function (item) {
+      if (selected === 'all') return true;
+      if (selected === 'call') return item.when.call;
+      return item.when.days.indexOf(+selected) !== -1;
+    });
+    const heading = selected === 'all'
+      ? 'All meal listings'
+      : (selected === 'call' ? 'Call to confirm the day' : 'Meals listed for ' + DAY_LONG[+selected]);
+    const cards = shown.map(function (item) {
+      const parts = ['Breakfast', 'Lunch', 'Dinner'].filter(function (part) {
+        return new RegExp(part, 'i').test((item.org.services || '') + ' ' + (item.org.hours || ''));
+      });
+      const note = item.when.call ? '<p class="fine">The hours say to call and confirm.</p>' : '';
+      return cardHtml(item.org).replace('</article>', (parts.length ? '<p class="badges">' + parts.map(function (part) {
+        return '<span class="badge">' + part + '</span>';
+      }).join('') + '</p>' : '') + note + '</article>');
+    }).join('') || '<p class="panel">No meal listing mentions this day. Try All, or call 211 if you need food help.</p>';
+    return '<div data-view="meals"><h1>Meals Today</h1><p class="lead">' + esc(heading) + '. Days come from the hours text in the directory. This is not a live open or closed check. Call before you go.</p><div class="pills" role="group" aria-label="Day of week">' + pills + '</div>' + cards + '</div>';
+  }
+
+  const GUIDE_LIST = [
+    ['apple-health', 'How to Get Apple Health', 'Washington Medicaid, and local places that can help you start.'],
+    ['replace-id', 'How to Replace an ID or Birth Certificate', 'Local offices that help with ID and vital records.'],
+    ['snap', 'How to Apply for Food Stamps / SNAP', 'Basic Food in Washington, and who can help with the application.'],
+    ['narcan', 'Where to Get Free Narcan', 'Directory listings that say they offer Narcan at no cost. No medical advice.'],
+    ['mat', 'Suboxone & Methadone (MAT) Overview', 'Plain-language information. Not a recommendation or a dose.'],
+    ['rights', 'Official Rights & Legal Info', 'Legal aid and official help. Not legal advice.'],
+    ['family', 'Guide for Family & Loved Ones', 'Support for people who care about someone using drugs or alcohol.']
+  ];
+
+  function guidesView() {
+    const links = GUIDE_LIST.map(function (guide) {
+      return '<a class="guide-link" href="#/guides/' + guide[0] + '"><strong>' + esc(guide[1]) + '</strong><span class="fine">' + esc(guide[2]) + '</span></a>';
+    }).join('');
+    return '<div data-view="guides"><h1>Help Guides &amp; Info</h1><p class="lead">Seven pages saved in this app. They work offline, collect nothing, and give no medical advice.</p>' + links + soberBlock() + '</div>';
+  }
+
+  function soberBlock() {
+    const saved = storageGet(SOBER_KEY) || '';
+    const count = soberCount(saved);
+    const number = count == null
+      ? '<p class="sober-count" id="sober-number">—</p><p>No start date on this device.</p>'
+      : '<p class="sober-count" id="sober-number">' + count + '</p><p>' + (count === 1 ? 'day, counting the start date.' : 'days, counting the start date.') + ' Started ' + esc(formatDate(saved)) + '.</p>';
+    return '<section class="tool-card" id="sober-days"><p class="kicker">On this device only</p><h2>Sober Days</h2><p>Optional. The start date is saved in this browser only. We never receive it. Clearing site data, or using another phone, removes it. This is not treatment and not medical advice.</p>' + number +
+      '<label class="select-label" for="sober-date">Start date</label><input id="sober-date" type="date" value="' + esc(saved) + '" max="' + esc(todayISO()) + '"><div class="row-actions"><button type="button" class="btn primary" data-action="save-sober">Save on this device</button><button type="button" class="btn" data-action="clear-sober">Clear</button></div></section>';
+  }
+
+  function guideView(id) {
+    const found = GUIDE_LIST.filter(function (guide) { return guide[0] === id; })[0];
+    if (!found) {
+      return '<div data-view="guide"><a class="back" href="#/guides">Back to guides</a><h1>Guide not found</h1><p><a href="#/guides">Return to Help Guides &amp; Info</a></p></div>';
+    }
+    const bodies = {
+      'apple-health': appleHealth,
+      'replace-id': idGuide,
+      snap: snapGuide,
+      narcan: narcanGuide,
+      mat: matGuide,
+      rights: rightsGuide,
+      family: familyGuide
+    };
+    return '<div data-view="guide" data-guide="' + esc(id) + '"><a class="back" href="#/guides">Back to guides</a><h1>' + esc(found[1]) + '</h1>' + bodies[id]() + '</div>';
+  }
+
+  function appleHealth() {
+    return '<p>Apple Health is Washington’s Medicaid program. It can help pay for doctor visits, mental health care, and treatment for substance use.</p><p>This page is general information. It is not an application. Nothing you read or tap here is sent to us.</p><h2>People in Spokane who can help you start</h2>' +
+      orgLinkCard('cat-sud', 'Compassionate Addiction Treatment can help you get Apple Health started. Tap for the phone number and hours.') +
+      orgLinkCard('hc1', 'CHAS Health sees people with Apple Health, other insurance, or no insurance. Ask them about sliding-scale fees.') +
+      orgLinkCard('fa4', 'DSHS (Washington social services) takes applications for Apple Health and other benefits.') +
+      '<h2>Official places to apply or ask</h2><ul class="plain"><li>Call <a href="tel:18559234633">1-855-923-4633</a></li><li>Website: ' + extLink('https://www.wahealthplanfinder.org', 'wahealthplanfinder.org') + '</li></ul><p>Only a health plan or a state agency can say if you qualify. This app cannot.</p>';
+  }
+
+  function idGuide() {
+    return '<p>Replacing an ID or a birth certificate usually means more than one office. You do not have to sort that out alone.</p><p>This list comes from the directory. It does not collect your documents or your name.</p><h2>Start here</h2>' +
+      orgLinkCard('cat-sud', 'Compassionate Addiction Treatment can help with an ID or a birth certificate if you sign up for services.') +
+      orgLinkCard('cat-housing', 'The same organization’s housing team lists help with an ID, a birth certificate, and a Social Security card for people who are unhoused in Spokane County and sign up.') +
+      '<h2>Other local offices in the directory</h2>' +
+      orgLinkCard('vd1', 'Spokane Resource Center brings several kinds of document help into one place.') +
+      orgLinkCard('vd2', 'Spokane Regional Health District vital records issues Washington birth certificates. The listing describes fee waivers when a provider requests them.') +
+      orgLinkCard('vd5', 'Washington Department of Health fee-waived birth certificates. The listing says a provider sends the request. It is not a walk-in counter.') +
+      orgLinkCard('vd4', 'Washington Department of Licensing for a state ID or driver license. The listing says to use dol.wa.gov for the nearest office.') +
+      orgLinkCard('vd3', 'Social Security Administration for a replacement Social Security card. The listing says an appointment is required.') +
+      '<p>Call before you go. Fees and rules change. This app cannot tell you which papers an office will ask for.</p>';
+  }
+
+  function snapGuide() {
+    return '<p>Basic Food is Washington’s name for SNAP (food stamps). It helps a household buy groceries.</p><p>This page tells you where to apply. It is not the application, and it does not ask for your income.</p><h2>Where to apply or get help</h2>' +
+      orgLinkCard('u4', 'Washington Connection is the official online application for Basic Food and other benefits.') +
+      orgLinkCard('u3', 'DSHS Spokane Community Services Office offers in-person help with Basic Food (SNAP).') +
+      orgLinkCard('fa4', 'DSHS also lists SNAP food benefits along with cash assistance and Apple Health.') +
+      orgLinkCard('u5', 'Second Harvest Basic Food Outreach can help you find out if you may qualify. The listing says food is not handed out at the warehouse.') +
+      '<p>Official site: ' + extLink('https://www.washingtonconnection.org', 'washingtonconnection.org') + '</p><p>A case worker decides eligibility. This app cannot.</p>';
+  }
+
+  function narcanGuide() {
+    const ids = ['narc1', 'cat-sud', 'narc2', 'narc3', 'narc4', 'narc5'];
+    const blurbs = {
+      narc1: 'The directory lists free Narcan kits on this CAT Spokane listing. Call to confirm hours.',
+      'cat-sud': 'The main Compassionate Addiction Treatment listing also says free Narcan is available.',
+      narc2: 'The Spokane Regional Health District listing says free Narcan is available at syringe services.',
+      narc3: 'Street outreach. The listing says to call for current locations. No street address is shown.',
+      narc4: 'Mail order for Washington residents, from the directory listing. No street address is shown.',
+      narc5: 'The listing says Apple Health can cover Narcan at participating pharmacies. There is no single street address.'
+    };
+    return '<div class="disclaimer"><p><strong>No medical advice.</strong> This app does not explain how to use Narcan (naloxone), what dose to take, or what to do in an overdose. It only lists places from the Spokane directory that say they offer it at no cost.</p></div><p>Hours change. Open the listing and call before you go. If someone is in immediate danger, call <a href="tel:911">911</a>.</p>' +
+      ids.map(function (id) { return orgLinkCard(id, blurbs[id]); }).join('');
+  }
+
+  function matGuide() {
+    const others = (state.data.organizations || [])
+      .filter(function (org) { return org.category === 'mat' && org.id !== 'cat-mat'; })
+      .sort(function (a, b) { return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }); });
+    return '<div class="disclaimer"><p><strong>No medical advice.</strong> This page does not recommend a medicine, a dose, or a program. Only a medical provider can do that.</p></div><p>MAT (medication-assisted treatment) means a clinic uses medicine together with counseling and other support for opioid addiction. Two names people in Spokane often hear are Suboxone (a brand of buprenorphine) and methadone. Hearing a name is not a reason to start, stop, or change a medicine.</p><h2>Compassionate Addiction Treatment</h2>' +
+      orgLinkCard('cat-sud', 'The main listing includes a walk-in MAT program. Tap for the phone number and the hours they published.') +
+      orgLinkCard('cat-mat', 'A second listing for that same organization’s MAT walk-in clinic.') +
+      '<h2>Other MAT listings</h2><p>These directory listings say they offer this kind of care. This app does not rank them or tell you which one to choose.</p>' +
+      others.map(function (org) {
+        return orgLinkCard(org.id, 'Open the listing for the phone number, hours, and services they published.');
+      }).join('');
+  }
+
+  function rightsGuide() {
+    const blurbs = {
+      la2: 'Statewide phone line for civil legal questions. The listing says this is the best first call.',
+      la1: 'Northwest Justice Project office in Spokane. The listing says to start with the CLEAR hotline before a visit.',
+      la3: 'A phone line for eviction defense screening.',
+      la4: 'Tenant clinics in the Spokane area. The listing says the schedule can change.',
+      la5: 'Mediation when people are in a dispute and want a path besides court.',
+      la6: 'More mediation help. The listing says to ask what it costs.',
+      la7: 'Help with vacating or sealing some criminal records. The listing says intake is online.'
+    };
+    return '<div class="disclaimer"><p><strong>Not legal advice.</strong> Laws change. These links point you to legal aid or an official page. This app cannot tell you what the law means for your case.</p></div>' +
+      ['la2', 'la1', 'la3', 'la4', 'la5', 'la6', 'la7'].map(function (id) { return orgLinkCard(id, blurbs[id]); }).join('') +
+      '<p>Domestic violence listings are in the directory under Domestic Violence. Those listings do not show street addresses.</p>';
+  }
+
+  function familyGuide() {
+    const meetings = (state.data.meetings || []).filter(function (meeting) {
+      return /famil|loved|codepend|friend/i.test((meeting.name || '') + ' ' + (meeting.description || ''));
+    });
+    const items = meetings.map(function (meeting) {
+      const phone = telHref(meeting.phone || '');
+      const phoneHtml = phone ? ' · <a href="' + esc(phone) + '">' + esc(meeting.phone) + '</a>' : '';
+      return '<li><p><strong>' + extLink(meeting.url, meeting.name) + '</strong>' + phoneHtml + '</p><p>' + esc(meeting.description || '') + '</p></li>';
+    }).join('');
+    return '<p>If someone you love is using drugs or alcohol, you deserve support too. You did not cause their addiction, and you do not have to figure this out by yourself.</p><p>This page is information and links. It is not counseling and it is not medical advice.</p><p>If you are in danger, call <a href="tel:911">911</a>. If you need someone to talk with right now, call or text 988 at the top of this app.</p><h2>Local listings</h2>' +
+      orgLinkCard('sud14', 'Passages Family Support includes family support along with their other services.') +
+      orgLinkCard('peer3', 'Passages peer support. The listing includes family support.') +
+      orgLinkCard('mh6', 'NAMI Spokane offers information and groups for people with mental health conditions and their families. The listing says it is free.') +
+      '<h2>Meetings for family and loved ones</h2><p>These schedules belong to the groups, not to this app. A link opens their website. Al-Anon is for friends and family. It is separate from Alcoholics Anonymous.</p><ul class="meetings">' + items + '</ul>';
+  }
+
+  function detailsText(org) {
+    const policy = addressPolicy(org);
+    return [
+      org.name,
+      categoryName(org.category),
+      org.phone ? 'Phone: ' + org.phone : '',
+      policy.show ? 'Address: ' + policy.text : '',
+      org.hours ? 'Hours: ' + org.hours : '',
+      org.services ? 'Services: ' + org.services : '',
+      safeHttp(org.website || '') ? 'Website: ' + safeHttp(org.website) : '',
+      org.notes ? 'Notes: ' + org.notes : '',
+      'From Spokane Resource Bridge'
+    ].filter(Boolean).join('\n');
+  }
+
+  function reportPanel(org) {
+    const kinds = [
+      ['Report wrong info', 'What looks wrong:'],
+      ['Add more info', 'Information to add:'],
+      ['Request listing removal', 'Why this listing should be removed:']
+    ];
+    const links = kinds.map(function (kind) {
+      const subject = kind[0] + ': ' + org.name;
+      const body = ['Listing: ' + org.name, 'Listing id: ' + org.id, '', kind[1], '', '', 'Your name and a way to reach you are optional. Do not include someone else’s private information.'].join('\n');
+      return '<a class="btn" href="' + esc(mailHref(subject, body)) + '">' + esc(kind[0]) + '</a>';
+    }).join('');
+    return '<section class="panel"><h2>Report or update this listing</h2><p>Choose one. Your email app opens a draft to ' + esc(EMAIL) + '. We only see it if you send it.</p><div class="stack">' + links + '</div>' + emailBlock() + '</section>';
+  }
+
+  function orgView(id) {
+    const org = orgById(id);
+    if (!org) {
+      return '<div data-view="org"><a class="back" href="#/directory">Back to directory</a><h1>Listing not found</h1></div>';
+    }
+    const policy = addressPolicy(org);
+    const backHref = state.returnTo && state.returnTo.indexOf('#/org/') !== 0 ? state.returnTo : '#/directory';
+    const backLabel = backHref.indexOf('#/guides') === 0 ? 'Back' : 'Back to directory';
+    const tel = telHref(org.phone || '');
+    const buttons = [];
+    if (tel) buttons.push('<a class="btn primary" href="' + esc(tel) + '">Call</a>');
+    const web = safeHttp(org.website || '');
+    if (web) buttons.push('<a class="btn" href="' + esc(web) + '" target="_blank" rel="noopener noreferrer">Website</a>');
+    const email = safeEmail(org.email || '');
+    if (email) buttons.push('<a class="btn" href="mailto:' + esc(email) + '">Email</a>');
+    if (tel) buttons.push('<button type="button" class="btn" data-action="copy-phone">Copy phone</button>');
+    if (policy.copy) buttons.push('<button type="button" class="btn" data-action="copy-address">Copy address</button>');
+    buttons.push('<button type="button" class="btn" data-action="copy-all">Copy all details</button>');
+    buttons.push('<button type="button" class="btn" data-action="share">Share</button>');
+    if (policy.directions) {
+      buttons.push('<a class="btn" data-action="directions" href="' + esc('https://maps.apple.com/?q=' + encodeURIComponent(policy.text)) + '" target="_blank" rel="noopener noreferrer">Directions</a>');
+    }
+    let place = '';
+    if (policy.mode === 'hidden') {
+      place = '<p>This listing does not include a street address.</p>';
+    } else if (policy.show && policy.mode === 'street') {
+      place = '<h2>Address</h2><p>' + esc(policy.text) + '</p>';
+    } else if (policy.show && policy.mode === 'multi') {
+      place = '<h2>Locations</h2><p>' + esc(policy.text) + '</p><p class="fine">More than one address is listed, so this page does not open directions.</p>';
+    } else if (policy.show) {
+      place = '<h2>Location note</h2><p>' + esc(policy.text) + '</p>';
+    }
+    const insurance = insuranceList(org);
+    const tags = org.tags || [];
+    const checked = org.lastVerified ? '<p class="fine">Listing checked ' + esc(formatDate(org.lastVerified)) + '.</p>' : '';
+    const source = safeHttp(org.sourceUrl || '');
+    return '<article data-view="org" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><a class="back" href="' + esc(backHref) + '">' + esc(backLabel) + '</a><p class="kicker">' + esc(categoryName(org.category)) + '</p><h1>' + esc(org.name) + '</h1>' +
+      badgeHtml(org) +
+      (org.callFirst ? '<p class="call-first">Call before you go.</p>' : '') +
+      (tel ? '<p><a href="' + esc(tel) + '">' + esc(org.phone) + '</a></p>' : (org.phone ? '<p>' + esc(org.phone) + '</p>' : '')) +
+      '<div class="stack">' + buttons.join('') + '</div>' +
+      place +
+      (org.hours ? '<h2>Hours</h2><p>' + esc(org.hours) + '</p>' : '') +
+      (org.services ? '<h2>Services</h2><p>' + esc(explainAcronyms(org.services)) + '</p>' : '') +
+      (insurance.length ? '<h2>Cost or coverage</h2><p>' + esc(explainAcronyms(insurance.join('; '))) + '</p>' : '') +
+      (org.notes ? '<h2>Notes</h2><p>' + esc(explainAcronyms(org.notes)) + '</p>' : '') +
+      (tags.length ? '<h2>Tags</h2><ul class="tag-list">' + tags.map(function (tag) { return '<li>' + esc(explainAcronyms(tag)) + '</li>'; }).join('') + '</ul>' : '') +
+      checked +
+      (source ? '<p>' + extLink(source, 'Source used for this listing') + '</p>' : '') +
+      reportPanel(org) +
+      '</article>';
+  }
+
+  function aboutView() {
+    const updated = formatDate(state.data.updatedAt);
+    return '<div data-view="about"><h1>About</h1><p>Spokane Resource Bridge is a free directory of shelter, food, treatment, and other help in Spokane.</p>' +
+      (updated ? '<p class="updated">Directory updated ' + esc(updated) + '</p>' : '') +
+      '<section class="panel"><h2>No data collection</h2><p>This web app does not use analytics, tracking, cookies, or accounts. It does not ask for your location. The organization list is a public file. Optional notes — the welcome tour and a Sober Days start date — stay in local storage on this device only.</p><p>The only message we can receive is an email you choose to send from your own email app.</p><p><a href="./privacy.html">Privacy policy</a></p></section>' +
+      '<section class="panel"><h2>Install on iPhone</h2><p>In Safari, tap Share, then Add to Home Screen.</p><p class="fine">After that, the icon opens like an app and the directory can still be read offline.</p></section>' +
+      '<div class="stack"><a class="btn" href="#/guides">Help Guides &amp; Info</a><a class="btn" href="#/guides" data-action="show-sober">Sober Days counter</a><button type="button" class="btn" data-action="tour-replay">Replay welcome tour</button></div>' +
+      suggestBlock() +
+      '<p class="fine">The same directory is also published as an Android app: <a href="https://play.google.com/store/apps/details?id=com.spokaneresourcebridge" target="_blank" rel="noopener noreferrer">Spokane Resource Bridge on Google Play</a>.</p></div>';
+  }
+
+  function shellError() {
+    return '<div data-view="error"><h1>Directory unavailable</h1><p class="error">' + esc(state.error) + '</p><button type="button" class="btn primary" data-action="retry">Try again</button></div>';
+  }
+
+  function viewHtml() {
+    if (state.error) return shellError();
+    if (!state.data) return '<p class="loading">Loading the directory…</p>';
+    const current = route();
+    if (current.name === 'home') return homeView();
+    if (current.name === 'directory') return directoryView();
+    if (current.name === 'meals') return mealsView();
+    if (current.name === 'guides') return guidesView();
+    if (current.name === 'guide') return guideView(current.id);
+    if (current.name === 'org') return orgView(current.id);
+    if (current.name === 'about') return aboutView();
+    return homeView();
+  }
+
+  function titleFor() {
+    const current = route();
+    const suffix = 'Spokane Resource Bridge';
+    if (!state.data && !state.error) return suffix;
+    if (current.name === 'directory') return 'Resource Directory — ' + suffix;
+    if (current.name === 'meals') return 'Meals Today — ' + suffix;
+    if (current.name === 'guides') return 'Help Guides & Info — ' + suffix;
+    if (current.name === 'about') return 'About — ' + suffix;
+    if (current.name === 'guide') {
+      const found = GUIDE_LIST.filter(function (guide) { return guide[0] === current.id; })[0];
+      return (found ? found[1] : 'Guide') + ' — ' + suffix;
+    }
+    if (current.name === 'org' && state.data) {
+      const org = orgById(current.id);
+      return (org ? org.name : 'Listing') + ' — ' + suffix;
+    }
+    return suffix;
+  }
+
+  function renderTour() {
+    const root = document.getElementById('tour');
+    if (!root) return;
+    if (!state.tourOpen) {
+      root.hidden = true;
+      root.innerHTML = '';
+      return;
+    }
+    const active = document.activeElement;
+    const previous = active && root.contains(active) && active.dataset ? active.dataset.action : '';
+    const step = TOUR[state.tourStep];
+    root.hidden = false;
+    root.innerHTML = '<div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title"><p class="steps">Step ' + (state.tourStep + 1) + ' of ' + TOUR.length + '</p><h2 id="tour-title">' + esc(step.title) + '</h2><p>' + esc(step.body) + '</p><div class="tour-actions">' +
+      '<button type="button" class="btn" data-action="tour-skip">Skip</button>' +
+      (state.tourStep > 0 ? '<button type="button" class="btn" data-action="tour-back">Back</button>' : '') +
+      '<button type="button" class="btn primary" data-action="tour-next">' + (state.tourStep === TOUR.length - 1 ? 'Done' : 'Next') + '</button></div></div>';
+    const again = previous ? root.querySelector('[data-action="' + previous + '"]') : null;
+    const focusEl = again || root.querySelector('[data-action="tour-next"]');
+    if (focusEl) focusEl.focus();
+  }
+
+  function render() {
+    const focus = document.activeElement;
+    const focusId = focus && focus.id;
+    const selection = focusId === 'q' ? [focus.selectionStart, focus.selectionEnd] : null;
+    const filter = focus && focus.dataset ? focus.dataset.filter : '';
+    const meal = focus && focus.dataset ? focus.dataset.day : '';
+    document.getElementById('main').innerHTML = viewHtml();
+    document.title = titleFor();
+    const current = route();
+    const tab = current.name === 'meals' ? 'meals' : (current.name === 'about' ? 'about' : (current.name === 'home' ? 'home' : 'directory'));
+    document.querySelectorAll('.tabs a').forEach(function (link) {
+      if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    const field = document.getElementById('q');
+    if (field && selection) {
+      field.focus();
+      try { field.setSelectionRange(selection[0], selection[1]); } catch (error) { /* search inputs vary */ }
+    } else if (filter) {
+      const chip = document.querySelector('[data-action="filter"][data-filter="' + filter + '"]');
+      if (chip) chip.focus();
+    } else if (meal) {
+      const pill = document.querySelector('[data-action="meal-day"][data-day="' + meal + '"]');
+      if (pill) pill.focus();
+    }
+    if (state.scrollTo) {
+      const target = document.getElementById(state.scrollTo);
+      state.scrollTo = '';
+      if (target) target.scrollIntoView({ block: 'start' });
+    }
+    renderTour();
+    updateTop();
+  }
+
+  function updateTop() {
+    const button = document.getElementById('toTop');
+    if (!button) return;
+    button.hidden = window.scrollY < 480;
+  }
+
+  function openTour() {
+    state.tourOpen = true;
+    state.tourStep = 0;
+    renderTour();
+  }
+
+  function closeTour() {
+    state.tourOpen = false;
+    storageSet(TOUR_KEY, '1');
+    renderTour();
+    const main = document.getElementById('main');
+    if (main) main.focus();
+  }
+
+  async function copyText(text, label) {
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (error) { ok = false; }
+    if (!ok) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      try { ok = document.execCommand('copy'); } catch (error) { ok = false; }
+      area.remove();
+    }
+    announce(ok ? label : 'Copy did not work. Select the text and copy it.');
+  }
+
+  function currentOrg() {
+    const current = route();
+    if (!state.data || current.name !== 'org') return null;
+    return orgById(current.id);
+  }
+
+  async function onClick(event) {
+    const link = event.target.closest('a[href^="#/org/"]');
+    if (link) state.returnTo = location.hash || '#/';
+    const el = event.target.closest('[data-action]');
+    if (!el) return;
+    const action = el.dataset.action;
+    if (action === 'category') {
+      state.category = el.dataset.id || 'all';
+      state.query = '';
+      go('#/directory');
+    } else if (action === 'show-all') {
+      state.category = 'all';
+      state.query = '';
+      state.filters = { lowBarrier: false, allDay: false, families: false, weekends: false };
+    } else if (action === 'filter') {
+      const key = el.dataset.filter;
+      state.filters[key] = !state.filters[key];
+      render();
+    } else if (action === 'clear-filters') {
+      state.query = '';
+      state.category = 'all';
+      state.filters = { lowBarrier: false, allDay: false, families: false, weekends: false };
+      render();
+    } else if (action === 'meal-day') {
+      state.mealDay = el.dataset.day === 'all' || el.dataset.day === 'call' ? el.dataset.day : +el.dataset.day;
+      render();
+    } else if (action === 'copy-email') {
+      copyText(EMAIL, 'Email address copied');
+    } else if (action === 'copy-phone' || action === 'copy-address' || action === 'copy-all' || action === 'share') {
+      const org = currentOrg();
+      if (!org) return;
+      const policy = addressPolicy(org);
+      if (action === 'copy-phone') copyText(org.phone || '', 'Phone number copied');
+      if (action === 'copy-address' && policy.copy) copyText(policy.text, 'Address copied');
+      if (action === 'copy-all') copyText(detailsText(org), 'Listing details copied');
+      if (action === 'share') {
+        const text = detailsText(org);
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: org.name, text: text });
+            return;
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+          }
+        }
+        copyText(text, 'Listing details copied');
+      }
+    } else if (action === 'save-sober') {
+      const input = document.getElementById('sober-date');
+      const value = input ? input.value : '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value > todayISO()) {
+        announce('Choose today or a past date.');
+        return;
+      }
+      storageSet(SOBER_KEY, value);
+      announce('Start date saved on this device only.');
+      render();
+    } else if (action === 'clear-sober') {
+      storageRemove(SOBER_KEY);
+      announce('Sober Days date removed from this device.');
+      render();
+    } else if (action === 'show-sober') {
+      state.scrollTo = 'sober-days';
+      if ((location.hash || '') === '#/guides') render();
+    } else if (action === 'tour-replay') {
+      storageRemove(TOUR_KEY);
+      openTour();
+    } else if (action === 'tour-skip') {
+      closeTour();
+    } else if (action === 'tour-back') {
+      state.tourStep = Math.max(0, state.tourStep - 1);
+      renderTour();
+    } else if (action === 'tour-next') {
+      if (state.tourStep >= TOUR.length - 1) closeTour();
+      else {
+        state.tourStep += 1;
+        renderTour();
+      }
+    } else if (action === 'retry') {
+      load();
+    }
+  }
+
+  function onSubmit(event) {
+    if (event.target.id !== 'search-form') return;
+    event.preventDefault();
+    const field = document.getElementById('q');
+    state.query = field ? field.value : state.query;
+    go('#/directory');
+  }
+
+  function onInput(event) {
+    if (event.target.id !== 'q') return;
+    state.query = event.target.value;
+    if (route().name === 'directory') render();
+  }
+
+  function onChange(event) {
+    if (event.target.id === 'category') {
+      state.category = event.target.value;
+      render();
+    }
+  }
+
+  function onKeydown(event) {
+    if (!state.tourOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeTour();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const root = document.getElementById('tour');
+    const items = Array.from(root.querySelectorAll('button, a'));
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  async function load() {
+    state.error = '';
+    render();
+    try {
+      const response = await fetch('./organizations.json');
+      if (!response.ok) throw new Error('status');
+      const data = await response.json();
+      if (!data || !Array.isArray(data.organizations)) throw new Error('shape');
+      state.data = data;
+    } catch (error) {
+      state.data = null;
+      state.error = 'The directory did not load. Connect once so a copy can be saved on this device, then try again.';
+    }
+    render();
+    if (state.data && storageGet(TOUR_KEY) !== '1' && !state.tourOpen) openTour();
+  }
+
+  document.addEventListener('click', onClick);
+  document.addEventListener('submit', onSubmit);
+  document.addEventListener('input', onInput);
+  document.addEventListener('change', onChange);
+  document.addEventListener('keydown', onKeydown);
+  window.addEventListener('hashchange', function () {
+    if (!state.scrollTo) window.scrollTo(0, 0);
+    render();
+  });
+  window.addEventListener('scroll', updateTop, { passive: true });
+  document.getElementById('toTop').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('main').focus();
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+    });
+  }
+
+  load();
+})();
