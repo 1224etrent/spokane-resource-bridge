@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Spokane Resource Bridge">
+  <rect width="64" height="64" fill="#143d28"/>
+  <rect y="50" width="64" height="14" fill="#1f6f4a"/>
+  <circle cx="48" cy="15" r="4.5" fill="#e6c98a"/>
+  <rect x="8" y="28" width="48" height="6" rx="1.5" fill="#f4f0e6"/>
+  <path d="M16 34 A 8 8 0 0 1 32 34" fill="none" stroke="#f4f0e6" stroke-width="4" stroke-linecap="butt"/>
+  <path d="M32 34 A 8 8 0 0 1 48 34" fill="none" stroke="#f4f0e6" stroke-width="4" stroke-linecap="butt"/>
+  <rect x="13" y="32" width="5" height="22" fill="#f4f0e6"/>
+  <rect x="29.5" y="32" width="5" height="22" fill="#f4f0e6"/>
+  <rect x="46" y="32" width="5" height="22" fill="#f4f0e6"/>
+</svg>
