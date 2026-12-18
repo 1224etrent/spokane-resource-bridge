@@ -247,6 +247,132 @@
       "icon": "🚌",
       "color": "#0369A1",
       "description": "Paratransit, reduced fare, and Medicaid non-emergency medical transportation"
+    },
+    {
+      "id": "baby",
+      "name": "Diapers, Baby & Pregnancy Support",
+      "icon": "baby",
+      "color": "#DB2777",
+      "description": "Diapers and formula are expensive and usually not covered by SNAP; new and expecting parents in poverty or housing instability need diapers, baby supplies, and pregnancy/parenting support."
+    },
+    {
+      "id": "refugee",
+      "name": "Refugee, Immigrant & English Services",
+      "icon": "globe",
+      "color": "#0D9488",
+      "description": "Newcomers face language barriers, resettlement and paperwork hurdles; English classes and culturally specific navigation help them reach housing, jobs and benefits."
+    },
+    {
+      "id": "adulted",
+      "name": "GED & Adult Education",
+      "icon": "school",
+      "color": "#2563EB",
+      "description": "A diploma/GED and basic skills open the door to jobs and training for people rebuilding after homelessness, incarceration, or addiction."
+    },
+    {
+      "id": "visionrx",
+      "name": "Vision & Prescription Help",
+      "icon": "glasses",
+      "color": "#0891B2",
+      "description": "Glasses and medications are often out of reach for uninsured or low-income people; seeing and getting prescriptions affects work, recovery and daily safety."
+    },
+    {
+      "id": "furniture",
+      "name": "Furniture & Household Goods",
+      "icon": "bed",
+      "color": "#92400E",
+      "description": "People moving from shelter or homelessness into housing often have no bed, dishes or basic household items."
+    },
+    {
+      "id": "financial",
+      "name": "Financial Coaching & Free Tax Prep",
+      "icon": "calculator",
+      "color": "#15803D",
+      "description": "Free tax prep protects refunds and tax credits (like the EITC); budgeting, credit and payee help support stability after crisis."
+    },
+    {
+      "id": "childcare",
+      "name": "Childcare & Early Learning",
+      "icon": "blocks",
+      "color": "#EA580C",
+      "description": "Parents can't work, attend treatment or appointments without child care; free preschool supports children in low-income families."
+    },
+    {
+      "id": "grief",
+      "name": "Grief & Loss Support",
+      "icon": "heart",
+      "color": "#6D28D9",
+      "description": "Loss of loved ones, including to overdose and suicide, is common in this community; free grief groups and bereavement support help people cope and stay stable."
+    },
+    {
+      "id": "homerepair",
+      "name": "Home Repair & Weatherization",
+      "icon": "tools",
+      "color": "#4B5563",
+      "description": "Low-income homeowners, seniors and people with disabilities need help with heat, safety repairs and energy efficiency to stay housed. Small category: 1 new org plus SNAP cross-lists."
+    },
+    {
+      "id": "parenting-family",
+      "name": "Parenting Classes & Family Support",
+      "icon": "people",
+      "color": "#0F766E",
+      "description": "Free parenting classes and support groups help parents under stress build skills and connection, which protects children and family stability."
+    },
+    {
+      "id": "kinship-caregivers",
+      "name": "Kinship & Grandparent Caregivers",
+      "icon": "heart",
+      "color": "#B45309",
+      "description": "Grandparents and relatives raising children often do it suddenly and without support; navigators connect them to benefits, legal and financial help."
+    },
+    {
+      "id": "school-supplies",
+      "name": "School Supplies & Back-to-School Help",
+      "icon": "school",
+      "color": "#1D4ED8",
+      "description": "Back-to-school costs strain low-income families; free backpacks and supplies help children start the year ready."
+    },
+    {
+      "id": "belongings-storage",
+      "name": "Secure Belongings Storage",
+      "icon": "lock",
+      "color": "#475569",
+      "description": "People living outside often lose IDs, documents and belongings; secure storage protects what they need to get housed and employed. Thin category: only one verified public locker listing."
+    },
+    {
+      "id": "holiday-seasonal",
+      "name": "Holiday & Seasonal Assistance",
+      "icon": "gift",
+      "color": "#B91C1C",
+      "description": "Holiday food, toys and winter coats ease seasonal hardship for families in poverty."
+    },
+    {
+      "id": "moving-movein",
+      "name": "Moving & Move-In Help",
+      "icon": "truck",
+      "color": "#0369A1",
+      "description": "People moving from homelessness into housing often lack beds, dishes and household basics, and face deposit costs. No verified free moving-truck service was found."
+    },
+    {
+      "id": "fatherhood-coparenting",
+      "name": "Fatherhood & Co-Parenting Support",
+      "icon": "people",
+      "color": "#4338CA",
+      "description": "Fathers and co-parents rebuilding relationships after separation, incarceration or recovery need classes and support."
+    },
+    {
+      "id": "personal-care",
+      "name": "Personal Care & Grooming",
+      "icon": "sparkles",
+      "color": "#0E7490",
+      "description": "Hygiene and grooming kits help people experiencing homelessness stay healthy and present well for jobs and appointments."
+    },
+    {
+      "id": "cps-reunification",
+      "name": "CPS, DCYF & Family Reunification",
+      "icon": "shield",
+      "color": "#7C2D12",
+      "description": "Parents involved with CPS/DCYF need peer support, legal representation and clear contacts to work toward reunification."
     }
   ],
   "organizations": [
@@ -616,7 +742,10 @@
       "email": "ccap@community-minded.org",
       "website": "https://community-minded.org/services/child-care-assistance-program/",
       "lat": 47.6759,
-      "lng": -117.4113
+      "lng": -117.4113,
+      "alsoIn": [
+        "childcare"
+      ]
     },
     {
       "id": "sud14",
@@ -856,7 +985,12 @@
       "lastVerified": null,
       "sourceUrl": null,
       "lat": 47.649,
-      "lng": -117.425
+      "lng": -117.425,
+      "alsoIn": [
+        "financial",
+        "homerepair",
+        "school-supplies"
+      ]
     },
     {
       "id": "housing2",
@@ -1624,7 +1758,10 @@
       "lastVerified": null,
       "sourceUrl": null,
       "lat": 47.662,
-      "lng": -117.41
+      "lng": -117.41,
+      "alsoIn": [
+        "holiday-seasonal"
+      ]
     },
     {
       "id": "fb4",
@@ -1791,7 +1928,10 @@
       "sourceUrl": "https://www.aiccinc.org/services/",
       "lastVerified": "2026-12-10",
       "lat": 47.662,
-      "lng": -117.435
+      "lng": -117.435,
+      "alsoIn": [
+        "furniture"
+      ]
     },
     {
       "id": "fb13",
@@ -2303,7 +2443,10 @@
       ],
       "category": "meals",
       "lastVerified": null,
-      "sourceUrl": null
+      "sourceUrl": null,
+      "alsoIn": [
+        "visionrx"
+      ]
     },
     {
       "id": "meal4",
@@ -2762,7 +2905,12 @@
       "lastVerified": null,
       "sourceUrl": null,
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "baby",
+        "childcare",
+        "parenting-family"
+      ]
     },
     {
       "id": "dv-211",
@@ -2835,7 +2983,9 @@
       "featured": true,
       "category": "basicneeds",
       "alsoIn": [
-        "showerslaundry"
+        "showerslaundry",
+        "belongings-storage",
+        "personal-care"
       ],
       "lastVerified": null,
       "sourceUrl": null
@@ -2861,7 +3011,10 @@
       "category": "basicneeds",
       "alsoIn": [
         "showerslaundry",
-        "clothing"
+        "clothing",
+        "furniture",
+        "moving-movein",
+        "personal-care"
       ],
       "lastVerified": "2026-12-10",
       "sourceUrl": "https://www.ourplacespokane.org/services"
@@ -3491,7 +3644,10 @@
       "callFirst": true,
       "category": "lgbtq",
       "lastVerified": null,
-      "sourceUrl": null
+      "sourceUrl": null,
+      "alsoIn": [
+        "parenting-family"
+      ]
     },
     {
       "id": "lgbtq6",
@@ -3736,7 +3892,11 @@
       "lastVerified": null,
       "sourceUrl": null,
       "lat": 47.673,
-      "lng": -117.412
+      "lng": -117.412,
+      "alsoIn": [
+        "school-supplies",
+        "holiday-seasonal"
+      ]
     },
     {
       "id": "fa7",
@@ -3790,7 +3950,9 @@
       "lastVerified": null,
       "sourceUrl": null,
       "alsoIn": [
-        "clothing"
+        "clothing",
+        "baby",
+        "holiday-seasonal"
       ],
       "lat": 47.661,
       "lng": -117.231
@@ -3818,7 +3980,11 @@
       "sourceUrl": "https://mlkspokane.org/?page_id=55",
       "lastVerified": "2026-12-10",
       "lat": 47.644,
-      "lng": -117.4
+      "lng": -117.4,
+      "alsoIn": [
+        "school-supplies",
+        "holiday-seasonal"
+      ]
     },
     {
       "id": "fa10",
@@ -3845,7 +4011,10 @@
       "lastVerified": null,
       "sourceUrl": null,
       "lat": 47.798,
-      "lng": -117.399
+      "lng": -117.399,
+      "alsoIn": [
+        "school-supplies"
+      ]
     },
     {
       "id": "fa11",
@@ -3871,7 +4040,10 @@
       "lastVerified": null,
       "sourceUrl": null,
       "lat": 47.6588,
-      "lng": -117.426
+      "lng": -117.426,
+      "alsoIn": [
+        "moving-movein"
+      ]
     },
     {
       "id": "fa12",
@@ -4073,7 +4245,8 @@
       "category": "healthcare",
       "alsoIn": [
         "dental",
-        "mentalhealth"
+        "mentalhealth",
+        "visionrx"
       ],
       "lastVerified": null,
       "sourceUrl": null
@@ -4286,7 +4459,10 @@
       "callFirst": false,
       "category": "legalaid",
       "lastVerified": null,
-      "sourceUrl": null
+      "sourceUrl": null,
+      "alsoIn": [
+        "fatherhood-coparenting"
+      ]
     },
     {
       "id": "la7",
@@ -4662,7 +4838,10 @@
       "callFirst": true,
       "category": "youth",
       "lastVerified": null,
-      "sourceUrl": null
+      "sourceUrl": null,
+      "alsoIn": [
+        "moving-movein"
+      ]
     },
     {
       "id": "yf4",
@@ -4790,7 +4969,10 @@
       "callFirst": false,
       "category": "reentry",
       "sourceUrl": "https://discovergoodwill.org/goodwill-wfs-ssvf/",
-      "lastVerified": "2026-12-10"
+      "lastVerified": "2026-12-10",
+      "alsoIn": [
+        "financial"
+      ]
     },
     {
       "id": "re5",
@@ -5478,7 +5660,10 @@
       "category": "seniors",
       "lastVerified": "2026-12-10",
       "sourceUrl": "https://www.altcew.org/contact/",
-      "callFirst": true
+      "callFirst": true,
+      "alsoIn": [
+        "kinship-caregivers"
+      ]
     },
     {
       "id": "u1",
@@ -5594,6 +5779,9 @@
       "sourceUrl": "https://transitionsspokane.org/programs/womens-hearth/",
       "insurance": [
         "Free"
+      ],
+      "alsoIn": [
+        "personal-care"
       ]
     },
     {
@@ -5616,6 +5804,13 @@
       "sourceUrl": "https://www.4mission.org/contact-us/",
       "insurance": [
         "Free"
+      ],
+      "alsoIn": [
+        "baby",
+        "furniture",
+        "school-supplies",
+        "holiday-seasonal",
+        "moving-movein"
       ]
     },
     {
@@ -5682,6 +5877,9 @@
       "sourceUrl": "https://partnersinw.org/get-help/clothing-bank/",
       "insurance": [
         "Free"
+      ],
+      "alsoIn": [
+        "personal-care"
       ]
     },
     {
@@ -6179,7 +6377,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://newbyginnings.org/contact",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "furniture"
+      ]
     },
     {
       "id": "american-red-cross-hero-care-network-service-to-the-armed-forces",
@@ -6255,7 +6456,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.arc-spokane.org/contact-us",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "financial"
+      ]
     },
     {
       "id": "disability-action-center-nw-spokane-office-dac-new",
@@ -6464,7 +6668,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.wsba.org/connect-serve/pro-bono-public-service/qlsp-directory",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "refugee"
+      ]
     },
     {
       "id": "teamchild-spokane-office",
@@ -6692,7 +6899,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.hospiceofspokane.org/grief-support/",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "grief"
+      ]
     },
     {
       "id": "wa-teen-link",
@@ -6844,7 +7054,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://worksourcespokane.com/contact/",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "adulted"
+      ]
     },
     {
       "id": "next-generation-zone",
@@ -6863,7 +7076,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://nextgenzone.org/contact-us/",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "adulted"
+      ]
     },
     {
       "id": "spokane-public-library-central-library",
@@ -6901,7 +7117,11 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.necommunitycenter.com/wp/contact-us/",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "school-supplies",
+        "holiday-seasonal"
+      ]
     },
     {
       "id": "west-central-community-center",
@@ -6920,7 +7140,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.westcentralcc.org/contact",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "holiday-seasonal"
+      ]
     },
     {
       "id": "world-relief-spokane",
@@ -6939,7 +7162,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://worldrelief.org/spokane/about-us/",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "refugee"
+      ]
     },
     {
       "id": "medical-lake-community-outreach-food-bank",
@@ -7034,7 +7260,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://srhd.org/programs-and-services/wic/wic-locations",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "baby"
+      ]
     },
     {
       "id": "child-care-aware-of-eastern-washington",
@@ -7053,7 +7282,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://childcareawarewa.org/organizer/child-care-aware-of-eastern-washington/",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "childcare"
+      ]
     },
     {
       "id": "spokane-public-schools-heart-program-homeless-education-and-resource-team",
@@ -7072,7 +7304,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.spokaneschools.org/heart",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "school-supplies"
+      ]
     },
     {
       "id": "joya-child-and-family-development",
@@ -7110,7 +7345,10 @@
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.dcyf.wa.gov/safety/report-abuse",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "cps-reunification"
+      ]
     },
     {
       "id": "better-health-together-health-insurance-navigator-network",
@@ -7356,6 +7594,1130 @@
       "category": "pets",
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://ccwa.doh.wa.gov/search/7ab2b277-e749-55b5-80a1-302c1905c782",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "cc-prepares-diapers-parenting",
+      "name": "Catholic Charities Eastern Washington — PREPARES (Diapers & Parenting Support)",
+      "address": "25 E 5th Ave, Lower Level of St. Anne's, Spokane, WA 99202 (address from Connect Spokane directory; confirm before publishing)",
+      "phone": "(509) 455-4986",
+      "email": "prepares.frontdesk@cceasternwa.org",
+      "website": "https://www.cceasternwa.org/prepares",
+      "services": "Free diapers, wipes and formula once every 30 days; baby and children's clothing (newborn–2T) and baby items every 60 days; parenting classes; drop-in moms' support group; case management; breastfeeding counseling; ESL support for adults.",
+      "hours": "Walk-in Mon–Thu 10am–2pm, no appointment needed",
+      "notes": "Supports families from pregnancy to the child's 5th birthday. All are welcome.",
+      "tags": [
+        "Diapers",
+        "Formula",
+        "Parenting",
+        "Pregnancy"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "baby",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.cceasternwa.org/prepares",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "parenting-family"
+      ]
+    },
+    {
+      "id": "srhd-nurse-family-partnership",
+      "name": "Spokane Regional Health District — Nurse-Family Partnership",
+      "address": "Spokane County (home visits; SRHD main office 1101 W College Ave, Spokane, WA 99201)",
+      "phone": "(509) 324-1621",
+      "email": "",
+      "website": "https://srhd.org/programs-and-services/nurse-family-partnership",
+      "services": "Free personal registered nurse for eligible pregnant parents: pregnancy and parenting support, referrals to DSHS, WIC and health care.",
+      "hours": "Call or complete the online interest form",
+      "notes": "For Spokane County residents who are pregnant (preference to enroll within first 28 weeks) and meet income guidelines (WIC/Apple Health). Support continues until the child turns 2.",
+      "tags": [
+        "Pregnancy",
+        "Home Visiting",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "baby",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://srhd.org/programs-and-services/nurse-family-partnership",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "parenting-family"
+      ]
+    },
+    {
+      "id": "irc-spokane",
+      "name": "International Rescue Committee (IRC) — Spokane",
+      "address": "925 W Montgomery Ave, Spokane, WA 99205",
+      "phone": "(509) 258-5774",
+      "email": "",
+      "website": "https://www.rescue.org/united-states/spokane-wa",
+      "services": "Refugee resettlement and support for asylees, trafficking survivors and immigrants seeking citizenship: housing, employment, English classes, financial literacy, school enrollment, immigration legal services. Also runs free VITA tax preparation (seasonal).",
+      "hours": "Call for hours",
+      "notes": "Also relevant to Financial Coaching & Free Tax Prep (VITA).",
+      "tags": [
+        "Refugee",
+        "Immigrant",
+        "Resettlement",
+        "ESL"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "refugee",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.rescue.org/united-states/spokane-wa",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "financial"
+      ]
+    },
+    {
+      "id": "refugee-immigrant-connections-spokane",
+      "name": "Refugee and Immigrant Connections Spokane (RICS)",
+      "address": "35 W Main Ave, Ste 205, Spokane, WA 99201",
+      "phone": "(509) 209-2384",
+      "email": "",
+      "website": "https://www.ricspokane.org/",
+      "services": "Refugee Kid Connect academic support (ages 5–18), Refugee Elders program, PRIME refugee self-sufficiency case management, wellness program, Growing Connections support for new immigrant parents.",
+      "hours": "Call for hours",
+      "notes": "",
+      "tags": [
+        "Refugee",
+        "Immigrant",
+        "Youth",
+        "Elders"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "refugee",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.ricspokane.org/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "spokane-slavic-association-irc",
+      "name": "Spokane Slavic Association — International Resource Center",
+      "address": "5517 E Trent Ave, Spokane, WA 99212",
+      "phone": "(509) 590-2470",
+      "email": "",
+      "website": "https://spokaneslavicassociation.org/",
+      "services": "Donated clothing, household and kitchen items, furniture when available, food resources when available; resource navigation, translation/interpretation, notary and basic document help, workforce services.",
+      "hours": "Call for hours",
+      "notes": "Also relevant to Furniture & Household Goods.",
+      "tags": [
+        "Refugee",
+        "Immigrant",
+        "Slavic",
+        "Household Goods"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "refugee",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://spokaneslavicassociation.org/",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "furniture",
+        "moving-movein"
+      ]
+    },
+    {
+      "id": "latinos-en-spokane",
+      "name": "Latinos en Spokane",
+      "address": "1502 N Monroe St, Spokane, WA 99201",
+      "phone": "(509) 558-9359",
+      "email": "info@latinosenspokane.org",
+      "website": "https://www.latinosenSpokane.org/",
+      "services": "Community support for Latino and immigrant neighbors: job readiness, health appointment and coverage navigation, housing guidance, translation, basic legal paperwork help, free food and hygiene items, free computers/Wi-Fi, temporary rent help for immigrants and asylum seekers.",
+      "hours": "Mon–Fri 10am–5pm",
+      "notes": "",
+      "tags": [
+        "Immigrant",
+        "Latino",
+        "Translation"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "refugee",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.latinosenSpokane.org/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "barton-english-school",
+      "name": "Barton English School — First Presbyterian Church of Spokane",
+      "address": "318 S Cedar St, Spokane, WA 99201",
+      "phone": "(509) 747-1058 x212",
+      "email": "bonnieg@spokanefpc.org",
+      "website": "https://www.spokanefpc.org/barton",
+      "services": "Free English (ESL) classes and one-on-one tutoring: basic, beginner, intermediate, conversation, workplace readiness. Free childcare for ages 0–5 on request.",
+      "hours": "Classes Mon/Wed/Fri 9:00–11:30am; office Mon–Thu 8:30am–1:30pm",
+      "notes": "Register by emailing the director.",
+      "tags": [
+        "ESL",
+        "English Classes",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "refugee",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.spokanefpc.org/barton",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "global-neighborhood-spokane",
+      "name": "Global Neighborhood",
+      "address": "919 E Trent Ave, Spokane, WA 99202",
+      "phone": "(509) 868-0001",
+      "email": "",
+      "website": "https://www.global-neighborhood.org/",
+      "services": "Free vocational English (VESL) classes for refugees, job-skills training and career advancement (Ascend Program), thrift social enterprise providing job training.",
+      "hours": "Call for hours",
+      "notes": "",
+      "tags": [
+        "Refugee",
+        "ESL",
+        "Job Training"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "refugee",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.global-neighborhood.org/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "scc-adult-education-center",
+      "name": "Spokane Community College — Adult Education Center (GED, High School+, ESL)",
+      "address": "2310 N Monroe St, Spokane, WA 99205 (also SCC Building 15, 1810 N Greene St, Spokane, WA 99207)",
+      "phone": "(509) 533-7221",
+      "email": "ABEInquiry@scc.spokane.edu",
+      "website": "https://www.scc.spokane.edu/Become-a-Student/I-Need-Basic-Education",
+      "services": "Adult basic education: GED preparation, High School+ diploma completion, Learn English (ESL), digital literacy, short-term training and skilled trades preparation.",
+      "hours": "Call for class schedules",
+      "notes": "SCC website was temporarily down on Dec 18, 2026; details read from an Aug 9, 2026 archived copy of the official contact page.",
+      "tags": [
+        "GED",
+        "High School+",
+        "ESL",
+        "Adult Education"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "adulted",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "http://web.archive.org/web/20260809161159/https://scc.spokane.edu/Become-a-Student/I-Need-Basic-Education/Contact-Us",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "spokane-central-lions-vision-hearing",
+      "name": "Spokane Central Lions Club — Sight & Hearing Assistance",
+      "address": "1212 N Howard St, Spokane, WA 99201",
+      "phone": "(509) 328-6900",
+      "email": "",
+      "website": "https://e-clubhouse.org/sites/spokanecentrallionswa/page-8.php",
+      "services": "Free eye exams and eyeglasses (and hearing aid assistance) for low-income Spokane County residents who cannot afford them. Apply with the vision application; approved applicants receive a voucher.",
+      "hours": "Applications processed in about 1–2 weeks",
+      "notes": "Criteria: annual income under $18,000 single / 133% FPL others; Spokane County resident; vision help once every two years. Phone from Washington 211 listing.",
+      "tags": [
+        "Eyeglasses",
+        "Vision",
+        "Hearing Aids"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "visionrx",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://e-clubhouse.org/sites/spokanecentrallionswa/page-8.php",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "prescription-drug-assistance-foundation",
+      "name": "Prescription Drug Assistance Foundation (PDAF)",
+      "address": "Mailing: P.O. Box 9658, Spokane, WA 99209 (phone-based help)",
+      "phone": "(509) 981-6420",
+      "email": "",
+      "website": "https://prescriptiondrugassistance.org/",
+      "services": "Free help finding and managing prescription assistance programs for Washington residents whose medication coverage is inadequate, uninsured or underinsured.",
+      "hours": "Call for hours",
+      "notes": "Informational directory listing only.",
+      "tags": [
+        "Prescription Help",
+        "Medication Costs"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "visionrx",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://prescriptiondrugassistance.org/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "sleep-in-heavenly-peace-spokane",
+      "name": "Sleep in Heavenly Peace — Spokane Chapter",
+      "address": "3722 E Columbia Ave, Spokane, WA 99217",
+      "phone": "844-432-BEDS (844-432-2337)",
+      "email": "",
+      "website": "https://shpbeds.org/chapter/wa-spokane/",
+      "services": "Builds and delivers free complete twin beds (bed, mattress, sheets, comforter, pillow) to children who do not have a bed. Apply for a bed online.",
+      "hours": "Build days 1st Saturday monthly; delivery days 3rd Saturday (2026 schedule)",
+      "notes": "",
+      "tags": [
+        "Beds",
+        "Children",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "furniture",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://shpbeds.org/chapter/wa-spokane/",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "moving-movein"
+      ]
+    },
+    {
+      "id": "aarp-tax-aide-scld",
+      "name": "AARP Foundation Tax-Aide — Spokane County Library District Sites",
+      "address": "Appointment-based at SCLD libraries: Argonne, Cheney, Moran Prairie, Spokane Valley",
+      "phone": "(509) 353-4851",
+      "email": "",
+      "website": "https://scld.libcal.com/",
+      "services": "Free tax preparation help from AARP volunteers, February through April. Appointments required.",
+      "hours": "Seasonal: February–April; appointment line opens mid-January",
+      "notes": "Bring tax documents, photo ID and Social Security cards for all household members.",
+      "tags": [
+        "Free Tax Prep",
+        "Seasonal"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "financial",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://scld.libcal.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "northwest-access-fund-financial-coaching",
+      "name": "Northwest Access Fund — Financial Coaching",
+      "address": "Virtual (phone, email or Zoom) — serves Washington residents",
+      "phone": "(206) 328-5116",
+      "email": "",
+      "website": "https://www.nwaccessfund.org/coaching/services/",
+      "services": "Free financial coaching for youth and adults with disabilities, including veterans: credit, debt, benefits, budgeting, banking, ABLE accounts.",
+      "hours": "By appointment",
+      "notes": "Statewide program; not a Spokane office.",
+      "tags": [
+        "Financial Coaching",
+        "Disability",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "financial",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.nwaccessfund.org/coaching/services/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "spokane-colleges-head-start",
+      "name": "Spokane Colleges — Head Start / ECEAP / Early Head Start",
+      "address": "30+ centers across Spokane County (call main number for nearest center)",
+      "phone": "(509) 533-4800",
+      "email": "",
+      "website": "https://ccs.spokane.edu/Head-Start/About-Us",
+      "services": "Free Head Start, Early Head Start and ECEAP preschool and family services for low-income families, including a home visiting program for pregnant women and infants.",
+      "hours": "Call for hours",
+      "notes": "Read from an Aug 17, 2026 archived copy of the official locations page (college websites temporarily down).",
+      "tags": [
+        "Head Start",
+        "Preschool",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "childcare",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "http://web.archive.org/web/20260817042328/https://ccs.spokane.edu/Head-Start/Locations",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "spokane-public-schools-preschool",
+      "name": "Spokane Public Schools — Preschool & PreK Programs",
+      "address": "Neighborhood elementary schools across Spokane (district)",
+      "phone": "(509) 354-5640",
+      "email": "EarlyLearning@spokaneschools.org",
+      "website": "https://www.spokaneschools.org/preschool",
+      "services": "Free early learning/preschool programs for children ages 3 to 5, including PreK in each elementary school. Priority enrollment applies; spots not guaranteed.",
+      "hours": "Call for hours",
+      "notes": "",
+      "tags": [
+        "Preschool",
+        "PreK",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "childcare",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.spokaneschools.org/preschool",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "dcyf-working-connections-child-care",
+      "name": "Washington DCYF — Working Connections Child Care Subsidy",
+      "address": "Statewide program (apply online via Washington Connection or by phone)",
+      "phone": "1-800-394-4571",
+      "email": "",
+      "website": "https://dcyf.wa.gov/services/earlylearning-childcare/getting-help/wccc",
+      "services": "Child care subsidy that helps eligible families pay for child care; families apply and pay a copayment based on income.",
+      "hours": "Call for hours",
+      "notes": "",
+      "tags": [
+        "Child Care",
+        "Subsidy"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "childcare",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://dcyf.wa.gov/services/earlylearning-childcare/getting-help/wccc",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "solos-suicide-loss-support-group",
+      "name": "SOLOS — Survivors of a Loved One's Suicide Support Group (Hope Haven Counseling)",
+      "address": "1121 N Argonne Rd, Suite 103, Spokane Valley, WA 99212",
+      "phone": "(509) 951-3713",
+      "email": "",
+      "website": "https://www.hopehavenspokane.com/survivors-of-a-loved-ones-suicide/",
+      "services": "Free drop-in support group for adults grieving the death of a loved one who died by suicide.",
+      "hours": "1st and 3rd Tuesdays, 5:30pm",
+      "notes": "",
+      "tags": [
+        "Grief",
+        "Suicide Loss",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "grief",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.hopehavenspokane.com/survivors-of-a-loved-ones-suicide/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "horizon-hospice-grief-support",
+      "name": "Horizon Hospice & Palliative Care — Grief Support",
+      "address": "608 E Holland Ave, Spokane, WA 99218",
+      "phone": "(509) 489-4581",
+      "email": "",
+      "website": "https://horizonhospice.com/",
+      "services": "Grief support for families, continuing for months after a death through groups and one-on-one counseling.",
+      "hours": "Call for hours",
+      "notes": "Call to confirm whether community members who were not Horizon families can join.",
+      "tags": [
+        "Grief",
+        "Bereavement"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "grief",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://horizonhospice.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "griefshare-spokane-groups",
+      "name": "GriefShare — Spokane Grief Support Groups",
+      "address": "Multiple host churches in Spokane (see group finder)",
+      "phone": "See group listing",
+      "email": "",
+      "website": "https://find.griefshare.org/countries/us/states/wa/cities/spokane",
+      "services": "Faith-based weekly grief recovery support groups meeting at local churches; group finder lists current and upcoming sessions.",
+      "hours": "Varies by group and session",
+      "notes": "Spokane Valley groups also meet (e.g., ONE Spokane at 15601 E 24th Ave and Valley Assembly of God): https://find.griefshare.org/countries/us/states/wa/cities/spokane_valley",
+      "tags": [
+        "Grief",
+        "Support Groups"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "grief",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://find.griefshare.org/countries/us/states/wa/cities/spokane",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "lions-heart-childrens-grief",
+      "name": "Lion's Heart — Children's Grief Support",
+      "address": "Mailing: P.O. Box 13031, Spokane, WA 99213",
+      "phone": "Contact form on website (partner counseling line 509-481-9629)",
+      "email": "",
+      "website": "https://www.lionsheartspokane.org",
+      "services": "Grief support for children, teens and families: family grief counseling through partners, parent coaching, peer grief groups and family grief day camps.",
+      "hours": "Contact via website form",
+      "notes": "Counseling through partner providers may be billed to insurance.",
+      "tags": [
+        "Grief",
+        "Children",
+        "Families"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "grief",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.lionsheartspokane.org",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "rebuilding-together-spokane",
+      "name": "Rebuilding Together Spokane",
+      "address": "Mailing: P.O. Box 3910, Spokane, WA 99220",
+      "phone": "(509) 789-3714",
+      "email": "",
+      "website": "https://docs.wixstatic.com/ugd/2eeb35_b9d04b7858e4484aa05f9b3e12c86349.pdf",
+      "services": "Free volunteer home repairs for low-income homeowners (ramps, grab bars, light plumbing/electrical, flooring, minor repairs). Applications accepted year-round; work done on National Rebuilding Day (last Saturday in April).",
+      "hours": "Applications year-round",
+      "notes": "Homeowner must live in the home. No emergency repairs.",
+      "tags": [
+        "Home Repair",
+        "Free",
+        "Homeowners"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "homerepair",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://docs.wixstatic.com/ugd/2eeb35_b9d04b7858e4484aa05f9b3e12c86349.pdf",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "life-services-spokane-free-boutique",
+      "name": "Life Services of Spokane — Free Boutique & Diaper Support",
+      "address": "2659 N Ash St, Spokane, WA 99205",
+      "phone": "(509) 462-4000",
+      "email": "clinics@lifeservices.org",
+      "website": "https://lifeservices.org/programs",
+      "services": "Free Boutique with diapers, wipes, formula, clothing, quilts and baby items at no cost. Friday mobile clinic in Spokane Valley (15618 E Broadway Ave) also offers free diapers and wipes.",
+      "hours": "Free Boutique: Tuesdays 12–4pm, walk-ins welcome. Valley mobile clinic: Fridays 10am–4pm, (509) 606-4741",
+      "notes": "Faith-based pregnancy resource center. Listing covers its free baby supplies only.",
+      "tags": [
+        "Diapers",
+        "Baby Items",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "baby",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://lifeservices.org/programs",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "personal-care"
+      ]
+    },
+    {
+      "id": "feast-world-kitchen",
+      "name": "Feast World Kitchen (Feast Collective)",
+      "address": "1321 W 3rd Ave, Spokane, WA 99201",
+      "phone": "(509) 608-1313",
+      "email": "",
+      "website": "https://www.feastworldkitchen.org/",
+      "services": "Nonprofit that supports immigrant and former refugee chefs with income, culinary and career skills, leadership and community connection; Table Time program.",
+      "hours": "Restaurant Wed–Sun; call for program information",
+      "notes": "",
+      "tags": [
+        "Immigrant",
+        "Refugee",
+        "Job Skills"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "refugee",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.feastworldkitchen.org/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "scld-excel-adult-high-school",
+      "name": "Spokane County Library District — Excel Adult High School",
+      "address": "Online program through Spokane County Library District",
+      "phone": "Email: excel@scld.org (apply online)",
+      "email": "excel@scld.org",
+      "website": "https://www.scld.org/excel-adult-high-school-new-diploma-program-offered-by-the-library/",
+      "services": "Free accredited online high school diploma program for adults 21+ with a Success Coach, free tutoring, transcript help, and support for English-language learners.",
+      "hours": "Online, self-paced; apply anytime",
+      "notes": "Eligibility: live in the SCLD service area (Spokane County excluding the cities of Liberty Lake and Spokane), completed 8th grade, age 21+. Covers Spokane Valley.",
+      "tags": [
+        "High School Diploma",
+        "Adult Education",
+        "Free",
+        "Online"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "adulted",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.scld.org/excel-adult-high-school-new-diploma-program-offered-by-the-library/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "central-valley-early-learning-center-eceap",
+      "name": "Central Valley School District — Early Learning Center (ECEAP)",
+      "address": "15111 E Sprague Ave, Spokane Valley, WA 99037",
+      "phone": "(509) 558-5810",
+      "email": "",
+      "website": "https://elc.cvsd.org/",
+      "services": "Free ECEAP preschool for qualifying children ages 3–5, plus special services preschool and family support.",
+      "hours": "Call ECEAP line (509) 558-5818; walk-ins welcome",
+      "notes": "",
+      "tags": [
+        "ECEAP",
+        "Preschool",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "childcare",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://elc.cvsd.org/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "east-valley-school-district-eceap",
+      "name": "East Valley School District — ECEAP Preschool",
+      "address": "District office: 3830 N Sullivan Rd, Bldg 1, Spokane Valley, WA 99216 (sites: East Farms, Otis Orchards, Trent, Trentwood)",
+      "phone": "(509) 241-5011",
+      "email": "",
+      "website": "https://www.evsd.org/page/eceap",
+      "services": "No-cost ECEAP preschool for lower-income families with children ages 3–4, with transportation within the district, meals and snacks.",
+      "hours": "Call for hours",
+      "notes": "",
+      "tags": [
+        "ECEAP",
+        "Preschool",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "childcare",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.evsd.org/page/eceap",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "west-valley-early-learning-center-eceap",
+      "name": "West Valley School District — Early Learning Center (ECEAP)",
+      "address": "West Valley School District, 2805 N Argonne Rd, Spokane, WA 99212 (district office)",
+      "phone": "(509) 922-5478",
+      "email": "",
+      "website": "https://www.wvsd.org/apps/pages/index.jsp?uREC_ID=344645&type=d&pREC_ID=2201391",
+      "services": "ECEAP preschool for qualifying preschool-aged children; call to check eligibility and pick up registration paperwork.",
+      "hours": "Call for hours",
+      "notes": "",
+      "tags": [
+        "ECEAP",
+        "Preschool"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "childcare",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.wvsd.org/apps/pages/index.jsp?uREC_ID=344645&type=d&pREC_ID=2201391",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "spokane-valley-community-advocates",
+      "name": "Spokane Valley Community Advocates (SVCA)",
+      "address": "Greater Spokane Valley (no public street address listed; call or email)",
+      "phone": "(509) 312-7869",
+      "email": "info@s-v-c-a.org",
+      "website": "https://help4spokanevalley.org/",
+      "services": "Resource navigation plus rapid practical help: linens, household basics, Home Starter Kit components, hygiene kits, cleaning supplies, laundry support, gas cards and small micro-grants.",
+      "hours": "Call intake line",
+      "notes": "Serves Spokane Valley, Liberty Lake, Millwood and nearby unincorporated areas.",
+      "tags": [
+        "Household Basics",
+        "Home Starter Kits",
+        "Spokane Valley"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "furniture",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://help4spokanevalley.org/",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "moving-movein",
+        "personal-care"
+      ]
+    },
+    {
+      "id": "miss-foundation-spokane-chapter",
+      "name": "MISS Foundation — Spokane Chapter (Child Loss Support)",
+      "address": "Virtual (Zoom)",
+      "phone": "1-602-279-6477 (national office); local facilitators by email",
+      "email": "",
+      "website": "https://www.missfoundation.org/supportgroup/spokane-miss-chapter/",
+      "services": "Free peer support group for parents grieving the loss of a child at any age.",
+      "hours": "2nd Tuesday of the month, 6:30pm, currently virtual on Zoom",
+      "notes": "",
+      "tags": [
+        "Grief",
+        "Child Loss",
+        "Virtual"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "grief",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.missfoundation.org/supportgroup/spokane-miss-chapter/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "forge-parents-for-parents-spokane",
+      "name": "Forge — Parents for Parents (P4P) Spokane",
+      "address": "25 W Main Ave, Suite 310, Spokane, WA 99201",
+      "phone": "(509) 818-0104",
+      "email": "",
+      "website": "https://www.forge-wa.org/community-stabilization#p4p-program",
+      "services": "Free peer mentoring for parents with active dependency (CPS/DCYF) court cases, from Parent Allies who have been through the child welfare system. HOPE classes explain the dependency process; help connecting to community resources, whether the goal is reunification or another permanency plan.",
+      "hours": "Call or use the online contact form",
+      "notes": "Free. WA 211 lists eligibility as income at or below 400% of the federal poverty level. Forge is the host of P4P in Spokane County.",
+      "tags": [
+        "CPS",
+        "Dependency",
+        "Peer Mentoring",
+        "Reunification"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "cps-reunification",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.forge-wa.org/community-stabilization#p4p-program",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "dcyf-spokane-central-office",
+      "name": "WA DCYF — Spokane Central Child Welfare Office",
+      "address": "316 W Boone Ave, Ste 400 & 500, Spokane, WA 99201",
+      "phone": "(509) 818-1050",
+      "email": "",
+      "website": "https://apps-ca-ext.dcyf.wa.gov/CAOfficesPub/offices/general/OfficeShow.asp?qs_Office=714",
+      "services": "State child welfare (CPS) office for central Spokane and nearby areas. Child Protective Services, dependency caseworkers, and voluntary Family Voluntary Services (FVS) for parents who want help keeping their children safe at home.",
+      "hours": "Call for office hours",
+      "notes": "Toll-free reception 1-800-557-9671. To report child abuse or neglect: 1-866-ENDHARM (1-866-363-4276).",
+      "tags": [
+        "CPS",
+        "DCYF",
+        "Child Welfare",
+        "Family Voluntary Services"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "cps-reunification",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://apps-ca-ext.dcyf.wa.gov/CAOfficesPub/offices/general/OfficeShow.asp?qs_Office=714",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "dcyf-spokane-north-office",
+      "name": "WA DCYF — Spokane North Child Welfare Office",
+      "address": "6830 N Nevada St, Spokane, WA 99208",
+      "phone": "(509) 505-5450",
+      "email": "",
+      "website": "https://apps-ca-ext.dcyf.wa.gov/CAOfficesPub/offices/general/OfficeShow.asp?qs_Office=693",
+      "services": "State child welfare (CPS) office in north Spokane. Child Protective Services, dependency caseworkers, and voluntary Family Voluntary Services (FVS) for parents.",
+      "hours": "Call for office hours",
+      "notes": "Toll-free intake 1-800-557-9671. DCYF's office locator also lists the Spokane ICW (Indian Child Welfare) office at this same address and phone.",
+      "tags": [
+        "CPS",
+        "DCYF",
+        "Child Welfare",
+        "Family Voluntary Services"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "cps-reunification",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://apps-ca-ext.dcyf.wa.gov/CAOfficesPub/offices/general/OfficeShow.asp?qs_Office=693",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "dcyf-spokane-valley-office",
+      "name": "WA DCYF — Spokane Valley Child Welfare Office",
+      "address": "8517 E Trent Ave, Ste 203, Spokane Valley, WA 99212",
+      "phone": "(509) 381-3737",
+      "email": "",
+      "website": "https://apps-ca-ext.dcyf.wa.gov/CAOfficesPub/offices/general/OfficeShow.asp?qs_Office=694",
+      "services": "State child welfare (CPS) office in Spokane Valley. Child Protective Services, dependency caseworkers, and voluntary Family Voluntary Services (FVS) for parents.",
+      "hours": "Call for office hours",
+      "notes": "Toll-free reception 1-800-363-4276; toll-free intake 1-800-557-9671.",
+      "tags": [
+        "CPS",
+        "DCYF",
+        "Child Welfare",
+        "Family Voluntary Services"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "cps-reunification",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://apps-ca-ext.dcyf.wa.gov/CAOfficesPub/offices/general/OfficeShow.asp?qs_Office=694",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "partners-with-families-and-children",
+      "name": "Partners with Families & Children",
+      "address": "106 W Mission Ave, Spokane, WA 99201",
+      "phone": "(509) 473-4810",
+      "email": "",
+      "website": "https://www.partnerswithfamilies.org/parenting-support",
+      "services": "Family support to prevent, interrupt and repair cycles of abuse and neglect. Parenting programs: Incredible Years (ages 6–12), Guiding Good Choices (early adolescence), Circle of Security (parent-child attachment). Children's Advocacy Center and family services.",
+      "hours": "Children's Advocacy Center: Mon–Thu 8am–5:30pm; Behavioral Health: Mon–Thu 8am–6pm",
+      "notes": "Call the office for current parenting class dates.",
+      "tags": [
+        "Parenting Classes",
+        "Family Support",
+        "Child Abuse Prevention"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "cps-reunification",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.partnerswithfamilies.org/parenting-support",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "parenting-family",
+        "fatherhood-coparenting"
+      ]
+    },
+    {
+      "id": "spokane-county-juvenile-court-dependency-casa",
+      "name": "Spokane County Juvenile Court — Dependency & CASA Program",
+      "address": "902 N Adams St, Spokane, WA 99260",
+      "phone": "(509) 477-2469",
+      "email": "",
+      "website": "http://www.spokanecounty.org/4475/CASA",
+      "services": "Juvenile Court handles dependency cases for families working with DCYF; the main goal is safe reunification when possible. Court Appointed Special Advocates (CASA) are trained volunteers who speak for the child's best interests in dependency cases.",
+      "hours": "Call for hours",
+      "notes": "Phone is the CASA Program Coordinator, (509) 477-2469 (the brief listed 477-2468). Juvenile Court Services main line (509) 477-4742. The brief's address 1208 W Mallon St could not be confirmed; the county lists Juvenile Court at 902 N Adams St.",
+      "tags": [
+        "Dependency Court",
+        "CASA",
+        "Reunification"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "cps-reunification",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "http://www.spokanecounty.org/4475/CASA",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "casa-partners-spokane",
+      "name": "CASA Partners",
+      "address": "Spokane County (no street address listed on website)",
+      "phone": "(509) 462-2272",
+      "email": "",
+      "website": "https://www.casapartners.org/",
+      "services": "Volunteer-led nonprofit supporting Spokane County's CASA program. My Bag gives children removed from home clothing, hygiene items, blankets, books and comfort items to keep. My School Bag gives new clothing, shoes, backpacks and school supplies for the school year.",
+      "hours": "Call for hours",
+      "notes": "Supports children in the dependency/CASA system.",
+      "tags": [
+        "Foster & Dependency",
+        "Children's Essentials",
+        "School Supplies"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "cps-reunification",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.casapartners.org/",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "school-supplies"
+      ]
+    },
+    {
+      "id": "wa-opd-parents-representation-program",
+      "name": "WA Office of Public Defense — Parents Representation Program",
+      "address": "Statewide program (office: 711 Capitol Way S, Suite 301, Olympia, WA 98501)",
+      "phone": "(360) 586-3164",
+      "email": "",
+      "website": "https://opd.wa.gov/parents",
+      "services": "Contracts with attorneys and social workers to represent low-income parents, custodians and legal guardians in child dependency and termination of parental rights cases, including in Spokane County.",
+      "hours": "Call for hours",
+      "notes": "Statewide program, not a walk-in Spokane office. Parents in a dependency case usually get their attorney appointed through the court; ask the court or your caseworker.",
+      "tags": [
+        "Parent Attorney",
+        "Dependency",
+        "Statewide"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "cps-reunification",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://opd.wa.gov/parents",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ywca-spokane-womens-opportunity-center-parenting",
+      "name": "YWCA Spokane — Women's Opportunity Center (Circle of Security Parenting)",
+      "address": "930 N Monroe St, Spokane, WA 99201",
+      "phone": "(509) 724-6337",
+      "email": "",
+      "website": "https://ywcaspokane.org/woc",
+      "services": "Free Circle of Security parenting course (8 weeks) and free groups for women 18 and up. On-site childcare available on request.",
+      "hours": "Call or text for the current schedule",
+      "notes": "Fall 2026 Circle of Security ran Tuesdays 10–11:30am, Sept 22–Nov 17, for moms with children age 1 and older. Contact: Teresa Dixon.",
+      "tags": [
+        "Parenting Classes",
+        "Free",
+        "Childcare Available"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "parenting-family",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://ywcaspokane.org/woc",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "multicare-early-parenting-support-group-spokane-valley",
+      "name": "MultiCare — Early Parenting Support Group (Spokane Valley)",
+      "address": "12606 E Mission Ave, Spokane Valley, WA 99216",
+      "phone": "(509) 603-5706",
+      "email": "",
+      "website": "https://www.multicare.org/event/early-parenting-support-group-spokane-valley-14/",
+      "services": "Free weekly support group for new parents with babies up to 12 months, led by a registered nurse and lactation consultant. Encouragement, speakers, and meeting other new parents. No registration needed.",
+      "hours": "Weekly; next listed session Feb 10, 2027, 10am–12pm",
+      "notes": "Only babies who are not yet crawling can attend. Email ValleyHospitalLactationClinic@multicare.org.",
+      "tags": [
+        "New Parents",
+        "Support Group",
+        "Free"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "parenting-family",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.multicare.org/event/early-parenting-support-group-spokane-valley-14/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "frontier-behavioral-health-kinship-navigator",
+      "name": "Frontier Behavioral Health — Kinship Navigator & Kinship Caregiver Support",
+      "address": "Spokane County (call for location)",
+      "phone": "(509) 458-7450",
+      "email": "",
+      "website": "https://fbhwa.org/programs/aging-and-longterm-care-support/kinship-caregiver",
+      "services": "Kinship Navigator for grandparents, relatives and family friends raising a relative's child in Spokane County: help finding local resources, removing barriers, and navigating government systems. Income-eligible caregivers may get funding for the child's basic needs (food, clothing, rent, school supplies).",
+      "hours": "Call for hours",
+      "notes": "FBH's own page says call option 4; ALTCEW's page says option 2. Kinship program funded by Aging & Long Term Care of Eastern Washington.",
+      "tags": [
+        "Kinship",
+        "Grandparents Raising Grandchildren",
+        "Navigator"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "kinship-caregivers",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://fbhwa.org/programs/aging-and-longterm-care-support/kinship-caregiver",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "cvsd-student-family-engagement-center",
+      "name": "Central Valley School District — Student & Family Engagement (SAFE) Center",
+      "address": "612 S McDonald Rd, Spokane Valley, WA 99216",
+      "phone": "(509) 558-6557",
+      "email": "",
+      "website": "https://www.cvsd.org/EngagementCenter",
+      "services": "Free help for CVSD students and families: food and clothing bank (including coats, diapers and books), laundry services, and an August back-to-school resource fair and supply events with free backpacks and school supplies.",
+      "hours": "Hours change weekly; call ahead",
+      "notes": "All services free for children, youth, parents and families who live in the Central Valley School District.",
+      "tags": [
+        "School Supplies",
+        "Backpacks",
+        "Clothing",
+        "Food Bank"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "school-supplies",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.cvsd.org/EngagementCenter",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "holiday-seasonal"
+      ]
+    },
+    {
+      "id": "spokesman-review-christmas-bureau",
+      "name": "The Spokesman-Review Christmas Bureau",
+      "address": "Spokane County Fair & Expo Center, 404 E Havana St, Spokane Valley, WA 99202 (December event)",
+      "phone": "",
+      "email": "",
+      "website": "https://www.christmasbureauspokane.org/receive-assistance",
+      "services": "Annual December holiday assistance for Spokane County: grocery voucher, plus new books and toys for children. Coordinated by Catholic Charities Eastern Washington, Volunteers of America and The Spokesman-Review.",
+      "hours": "2026 event: Dec 10–17 (Dec 10–11 10am–2pm; Dec 12 9am–3pm; Dec 14–15 3–7pm; Dec 16–17 10am–2pm)",
+      "notes": "No pre-registration for families with children. Bring photo ID and proof of address for each adult, and proof of name and age for each child. One voucher per household. Email: christmas.bureau@cceasternwa.org (no phone listed).",
+      "tags": [
+        "Holiday",
+        "Toys",
+        "Grocery Voucher",
+        "Seasonal"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "holiday-seasonal",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.christmasbureauspokane.org/receive-assistance",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "toys-for-tots-spokane",
+      "name": "Toys for Tots — Spokane",
+      "address": "4750 N Division St, Spokane, WA 99207",
+      "phone": "(509) 868-7117",
+      "email": "",
+      "website": "https://spokane-wa.toysfortots.org/",
+      "services": "Free new toys for children birth to 12 years old at the holidays. Sign up online; pick-up details are emailed after acceptance.",
+      "hours": "2026: online sign-up Oct 1–Dec 1; distribution Dec 7–19 (per WA 211)",
+      "notes": "Free. Address and phone from WA 211.",
+      "tags": [
+        "Holiday",
+        "Toys",
+        "Seasonal"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "holiday-seasonal",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://search.wa211.org/search/ca716c65-1911-5e4a-a67c-7f3cc1501097",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "kxly-coats-4-kids",
+      "name": "KXLY Coats 4 Kids",
+      "address": "Multiple distribution sites in Spokane and Spokane Valley (see notes)",
+      "phone": "",
+      "email": "",
+      "website": "https://www.kxly.com/features/coats-4-kids/distribution/",
+      "services": "Annual November program giving free winter coats to children. 2026 Spokane-area sites: West Central Community Center, Northeast Community Center, Mission Community Outreach, Dr. Martin Luther King Jr. Community Center, and Partners INW in Spokane Valley.",
+      "hours": "November (2026 distributions began Nov 2)",
+      "notes": "Seasonal. No central phone listed; contact the distribution site.",
+      "tags": [
+        "Winter Coats",
+        "Children",
+        "Seasonal"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "holiday-seasonal",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.kxly.com/features/coats-4-kids/distribution/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "spokane-fatherhood-initiative",
+      "name": "Spokane Fatherhood Initiative (SpoFI)",
+      "address": "711 E 3rd Ave, Spokane, WA 99202",
+      "phone": "(509) 315-8850",
+      "email": "",
+      "website": "https://spofi.org/",
+      "services": "Fatherhood training and parenting classes: 24-7 Dad Basic and Advanced, Anger Free Dad, co-parenting, Financially Fit Dad, and Dad2Dad peer group. Also a reentry program for formerly incarcerated people.",
+      "hours": "Call or register online for class dates",
+      "notes": "Scholarships for individual students are usually available for group classes. Classes welcome moms and dads working on co-parenting.",
+      "tags": [
+        "Fatherhood",
+        "Parenting Classes",
+        "Co-Parenting",
+        "Reentry"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "fatherhood-coparenting",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://spofi.org/",
+      "lat": null,
+      "lng": null,
+      "alsoIn": [
+        "parenting-family"
+      ]
+    },
+    {
+      "id": "clean-start-community-services",
+      "name": "Clean Start Community Services",
+      "address": "No physical storefront; services through community partners, pop-up events and scheduled outreach (Spokane County)",
+      "phone": "(509) 720-7239",
+      "email": "",
+      "website": "https://www.cleanstartcommunity.org/",
+      "services": "Laundry assistance, hygiene and grooming kits, and community referrals for people experiencing housing instability, financial hardship, disability or life transitions.",
+      "hours": "By appointment and referral",
+      "notes": "Email: tatiana.s@cleanstartcommunity.org.",
+      "tags": [
+        "Hygiene Kits",
+        "Grooming",
+        "Laundry"
+      ],
+      "insurance": [],
+      "featured": false,
+      "category": "personal-care",
+      "lastVerified": "2026-12-18",
+      "sourceUrl": "https://www.cleanstartcommunity.org/",
       "lat": null,
       "lng": null
     }
