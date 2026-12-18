@@ -737,7 +737,7 @@
   }
 
   function pdfDownload() {
-    return '<section class="panel"><h2>Printable directory</h2><p>A 79-page PDF for caseworkers, libraries, and anyone who wants a paper copy. Download it here, or print it.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-18.pdf" download>Download Printable PDF Directory (79 pages)</a></div></section>';
+    return '<section class="panel"><h2>Printable directory</h2><p>A 108-page PDF for caseworkers, libraries, and anyone who wants a paper copy. Download it here, or print it.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-18.pdf" download>Download Printable PDF Directory (108 pages)</a></div></section>';
   }
 
   function shareCard() {
