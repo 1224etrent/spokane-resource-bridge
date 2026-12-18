@@ -245,7 +245,25 @@ select {
 
 .stack { display: flex; flex-direction: column; gap: 0.5rem; }
 
-.stack > .btn { width: 100%; }
+.stack > .btn {
+  width: 100%;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.front-tools { margin: 0.15rem 0 0.35rem; }
+
+.front-tools .panel { margin: 0.55rem 0; }
+
+.panel > h2:first-child { margin-top: 0.1rem; }
+
+.email-fallback {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.email-fallback .btn { width: 100%; }
 
 .jumps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.2rem 0 1rem; }
 
@@ -467,7 +485,7 @@ select {
 
 .email-address {
   font-weight: 700;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .qr-frame {

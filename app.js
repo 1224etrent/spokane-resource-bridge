@@ -389,12 +389,22 @@
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
+  function emailShown() {
+    const at = EMAIL.indexOf('@');
+    if (at < 0) return esc(EMAIL);
+    return esc(EMAIL.slice(0, at)) + '<wbr>@' + esc(EMAIL.slice(at + 1));
+  }
+
   function emailBlock() {
-    return '<div class="email-fallback"><p>If email does not open, copy this address and write from your own email app. Nothing is sent until you send it.</p><p class="email-address">' + esc(EMAIL) + '</p><button type="button" class="btn" data-action="copy-email">Copy Email</button></div>';
+    return '<div class="email-fallback"><p>If email does not open, copy this address and write from your own email app. Nothing is sent until you send it.</p><p class="email-address">' + emailShown() + '</p><button type="button" class="btn" data-action="copy-email">Copy Email</button></div>';
+  }
+
+  function mailButton(label, subject, body, primary) {
+    return '<a class="btn' + (primary ? ' primary' : '') + '" href="' + esc(mailHref(subject, body)) + '">' + esc(label) + '</a>';
   }
 
   function suggestBlock() {
-    const body = [
+    const suggestBody = [
       'Organization name:',
       '',
       'What they offer:',
@@ -408,7 +418,36 @@
       'Anything else:',
       ''
     ].join('\n');
-    return '<section class="panel"><h2>Suggest a missing organization</h2><p>If a Spokane service is missing, you can send a note. Do not include a street address for a domestic violence program.</p><div class="stack"><a class="btn primary" href="' + esc(mailHref('Suggest a missing organization', body)) + '">Suggest a missing organization</a></div>' + emailBlock() + '</section>';
+    const reportBody = [
+      'Organization name:',
+      '',
+      'What looks wrong:',
+      '',
+      'Your name and a way to reach you are optional.',
+      ''
+    ].join('\n');
+    const updateBody = [
+      'Organization name:',
+      '',
+      'Information to add or update:',
+      '',
+      ''
+    ].join('\n');
+    const removalBody = [
+      'Organization name:',
+      '',
+      'Reason/request:',
+      '',
+      'Your name and a way to reach you are optional.',
+      ''
+    ].join('\n');
+    const buttons = [
+      mailButton('Suggest a missing organization', 'Suggest a missing organization', suggestBody, true),
+      mailButton('Report wrong info', 'Report wrong info', reportBody, false),
+      mailButton('Add more info or update a listing', 'Add more info / update listing', updateBody, false),
+      mailButton('Want your organization removed?', 'Request listing removal', removalBody, false)
+    ].join('');
+    return '<section class="panel feedback-panel"><h2>Suggest, report, or update a listing</h2><p>Choose one. Your email app opens a draft to ' + emailShown() + '. Nothing is sent until you send it. Do not include a street address for a domestic violence program.</p><div class="stack">' + buttons + '</div>' + emailBlock() + '</section>';
   }
 
   function searchForm() {
@@ -445,6 +484,7 @@
       '<p class="lead">Shelter, food, treatment, and other local help. Free. No account. Nothing you do here is tracked.</p>' +
       searchForm() +
       '<div class="jumps"><a class="jump" href="#/meals"><strong>Meals Today</strong><span>Meal listings by day</span></a><a class="jump" href="#/directory" data-action="show-all"><strong>Resource Directory</strong><span>' + state.data.organizations.length + ' places</span></a></div>' +
+      '<section class="front-tools" aria-label="Paper copy and listing feedback">' + pdfDownload() + suggestBlock() + '</section>' +
       '<h2>Categories</h2><div class="grid">' + cards + '</div>' + call211 + '</div>';
   }
 
@@ -671,16 +711,16 @@
 
   function reportPanel(org) {
     const kinds = [
-      ['Report wrong info', 'What looks wrong:'],
-      ['Add more info', 'Information to add:'],
-      ['Request listing removal', 'Why this listing should be removed:']
+      ['Report wrong info', 'Report wrong info', 'What looks wrong:'],
+      ['Add more info', 'Add more info', 'Information to add:'],
+      ['Want your organization removed?', 'Request listing removal', 'Why this listing should be removed:']
     ];
     const links = kinds.map(function (kind) {
-      const subject = kind[0] + ': ' + org.name;
-      const body = ['Listing: ' + org.name, 'Listing id: ' + org.id, '', kind[1], '', '', 'Your name and a way to reach you are optional. Do not include someone else’s private information.'].join('\n');
-      return '<a class="btn" href="' + esc(mailHref(subject, body)) + '">' + esc(kind[0]) + '</a>';
+      const subject = kind[1] + ': ' + org.name;
+      const body = ['Listing: ' + org.name, 'Listing id: ' + org.id, '', kind[2], '', '', 'Your name and a way to reach you are optional. Do not include someone else’s private information.'].join('\n');
+      return mailButton(kind[0], subject, body, false);
     }).join('');
-    return '<section class="panel"><h2>Report or update this listing</h2><p>Choose one. Your email app opens a draft to ' + esc(EMAIL) + '. We only see it if you send it.</p><div class="stack">' + links + '</div>' + emailBlock() + '</section>';
+    return '<section class="panel"><h2>Report or update this listing</h2><p>Choose one. Your email app opens a draft to ' + emailShown() + '. We only see it if you send it.</p><div class="stack">' + links + '</div>' + emailBlock() + '</section>';
   }
 
   function orgView(id) {
