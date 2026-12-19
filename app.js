@@ -357,10 +357,25 @@
     return query.split(/\s+/).every(function (token) { return hay.indexOf(token) !== -1; });
   }
 
+  // Listing order: Compassionate Addiction Treatment first, then everyone else A–Z (case-insensitive).
+  function isCatOrg(org) {
+    if (!org) return false;
+    return /^cat-/.test(String(org.id || '')) || /\bCAT Spokane\b|Compassionate Addiction Treatment/i.test(String(org.name || ''));
+  }
+
+  function compareOrgs(a, b) {
+    const catA = isCatOrg(a);
+    const catB = isCatOrg(b);
+    if (catA !== catB) return catA ? -1 : 1;
+    return String(a.name || '').localeCompare(String(b.name || ''), 'en', { sensitivity: 'base' });
+  }
+
+  function sortedOrgs(list) {
+    return (list || []).slice().sort(compareOrgs);
+  }
+
   function visibleOrgs() {
-    return (state.data.organizations || [])
-      .filter(matches)
-      .sort(function (a, b) { return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }); });
+    return sortedOrgs((state.data.organizations || []).filter(matches));
   }
 
   function route() {
@@ -535,7 +550,7 @@
   }
 
   function mealsView() {
-    const meals = (state.data.organizations || []).filter(function (org) { return org.category === 'meals'; });
+    const meals = sortedOrgs((state.data.organizations || []).filter(function (org) { return org.category === 'meals'; }));
     const parsed = meals.map(function (org) { return { org: org, when: parseMealDays(org.hours) }; });
     const selected = state.mealDay;
     const pills = ['all'].concat(DAY_SHORT.map(function (_, index) { return String(index); }), ['call']).map(function (id) {
@@ -607,33 +622,46 @@
     return '<div data-view="guide" data-guide="' + esc(id) + '"><a class="back" href="#/guides">Back to guides</a><h1>' + esc(found[1]) + '</h1>' + bodies[id]() + '</div>';
   }
 
+  function guideCards(ids, blurbs) {
+    const orgs = sortedOrgs(ids.map(orgById).filter(Boolean));
+    return orgs.map(function (org) { return orgLinkCard(org.id, blurbs[org.id]); }).join('');
+  }
+
   function appleHealth() {
     return '<p>Apple Health is Washington’s Medicaid program. It can help pay for doctor visits, mental health care, and treatment for substance use.</p><p>This page is general information. It is not an application. Nothing you read or tap here is sent to us.</p><h2>People in Spokane who can help you start</h2>' +
-      orgLinkCard('cat-sud', 'Compassionate Addiction Treatment can help you get Apple Health started. Tap for the phone number and hours.') +
-      orgLinkCard('hc1', 'CHAS Health sees people with Apple Health, other insurance, or no insurance. Ask them about sliding-scale fees.') +
-      orgLinkCard('fa4', 'DSHS (Washington social services) takes applications for Apple Health and other benefits.') +
+      guideCards(['cat-sud', 'hc1', 'fa4'], {
+        'cat-sud': 'Compassionate Addiction Treatment can help you get Apple Health started. Tap for the phone number and hours.',
+        hc1: 'CHAS Health sees people with Apple Health, other insurance, or no insurance. Ask them about sliding-scale fees.',
+        fa4: 'DSHS (Washington social services) takes applications for Apple Health and other benefits.'
+      }) +
       '<h2>Official places to apply or ask</h2><ul class="plain"><li>Call <a href="tel:18559234633">1-855-923-4633</a></li><li>Website: ' + extLink('https://www.wahealthplanfinder.org', 'wahealthplanfinder.org') + '</li></ul><p>Only a health plan or a state agency can say if you qualify. This app cannot.</p>';
   }
 
   function idGuide() {
     return '<p>Replacing an ID or a birth certificate usually means more than one office. You do not have to sort that out alone.</p><p>This list comes from the directory. It does not collect your documents or your name.</p><h2>Start here</h2>' +
-      orgLinkCard('cat-sud', 'Compassionate Addiction Treatment can help with an ID or a birth certificate if you sign up for services.') +
-      orgLinkCard('cat-housing', 'Compassionate Addiction Treatment’s housing team helps unhoused people in Spokane County who sign up for services get an ID, a birth certificate, and a Social Security card.') +
+      guideCards(['cat-sud', 'cat-housing'], {
+        'cat-sud': 'Compassionate Addiction Treatment can help with an ID or a birth certificate if you sign up for services.',
+        'cat-housing': 'Compassionate Addiction Treatment’s housing team helps unhoused people in Spokane County who sign up for services get an ID, a birth certificate, and a Social Security card.'
+      }) +
       '<h2>Other local offices in the directory</h2>' +
-      orgLinkCard('vd1', 'Spokane Resource Center brings several kinds of document help into one place.') +
-      orgLinkCard('vd2', 'The Spokane Regional Health District vital records office issues Washington birth certificates. Fees may be waived when a provider requests it.') +
-      orgLinkCard('vd5', 'Washington Department of Health handles fee-waived birth certificates. A provider sends the request; this is not a walk-in office.') +
-      orgLinkCard('vd4', 'Washington Department of Licensing issues state IDs and driver licenses. Visit dol.wa.gov to find the nearest office.') +
-      orgLinkCard('vd3', 'The Social Security Administration issues replacement Social Security cards. An appointment is required.') +
+      guideCards(['vd1', 'vd2', 'vd5', 'vd4', 'vd3'], {
+        vd1: 'Spokane Resource Center brings several kinds of document help into one place.',
+        vd2: 'The Spokane Regional Health District vital records office issues Washington birth certificates. Fees may be waived when a provider requests it.',
+        vd5: 'Washington Department of Health handles fee-waived birth certificates. A provider sends the request; this is not a walk-in office.',
+        vd4: 'Washington Department of Licensing issues state IDs and driver licenses. Visit dol.wa.gov to find the nearest office.',
+        vd3: 'The Social Security Administration issues replacement Social Security cards. An appointment is required.'
+      }) +
       '<p>Call before you go. Fees and rules change. This app cannot tell you which papers an office will ask for.</p>';
   }
 
   function snapGuide() {
     return '<p>Basic Food is Washington’s name for SNAP (food stamps). It helps a household buy groceries.</p><p>This page tells you where to apply. It is not the application, and it does not ask for your income.</p><h2>Where to apply or get help</h2>' +
-      orgLinkCard('u4', 'Washington Connection is the official online application for Basic Food and other benefits.') +
-      orgLinkCard('u3', 'DSHS Spokane Community Services Office offers in-person help with Basic Food (SNAP).') +
-      orgLinkCard('fa4', 'DSHS also lists SNAP food benefits along with cash assistance and Apple Health.') +
-      orgLinkCard('u5', 'Second Harvest Basic Food Outreach can help you find out if you may qualify. Food is not handed out at the warehouse.') +
+      guideCards(['u4', 'u3', 'fa4', 'u5'], {
+        u4: 'Washington Connection is the official online application for Basic Food and other benefits.',
+        u3: 'DSHS Spokane Community Services Office offers in-person help with Basic Food (SNAP).',
+        fa4: 'DSHS also lists SNAP food benefits along with cash assistance and Apple Health.',
+        u5: 'Second Harvest Basic Food Outreach can help you find out if you may qualify. Food is not handed out at the warehouse.'
+      }) +
       '<p>Official site: ' + extLink('https://www.washingtonconnection.org', 'washingtonconnection.org') + '</p><p>A case worker decides eligibility. This app cannot.</p>';
   }
 
@@ -648,13 +676,13 @@
       narc5: 'Apple Health covers Narcan at participating pharmacies.'
     };
     return '<div class="disclaimer"><p><strong>No medical advice.</strong> This page only lists places in Spokane that offer Narcan (naloxone) at no cost. For questions about Narcan, ask the staff where you get it or a licensed health care provider. In an emergency, call <a href="tel:911">911</a>.</p></div><p>Hours change. Open the listing and call before you go.</p>' +
-      ids.map(function (id) { return orgLinkCard(id, blurbs[id]); }).join('');
+      guideCards(ids, blurbs);
   }
 
   function matGuide() {
     const others = (state.data.organizations || [])
       .filter(function (org) { return org.category === 'mat' && org.id !== 'cat-mat' && org.id !== 'cat-sud'; })
-      .sort(function (a, b) { return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }); });
+      .sort(compareOrgs);
     const cat = orgById('cat-mat');
     const catButton = cat ? '<div class="stack mat-buttons"><a class="btn primary" href="#/org/cat-mat">' + esc(cat.name) + '</a></div>' : '';
     const otherButtons = others.map(function (org) {
@@ -677,7 +705,7 @@
       la7: 'Help vacating or sealing some criminal records. Intake is online.'
     };
     return '<div class="disclaimer"><p><strong>Not legal advice.</strong> Laws change. These links point you to legal aid or an official page. This app cannot tell you what the law means for your case.</p></div>' +
-      ['la2', 'la1', 'la3', 'la4', 'la5', 'la6', 'la7'].map(function (id) { return orgLinkCard(id, blurbs[id]); }).join('') +
+      guideCards(['la2', 'la1', 'la3', 'la4', 'la5', 'la6', 'la7'], blurbs) +
       '<p>Domestic violence listings are in the directory under Domestic Violence. Those listings do not show street addresses.</p>';
   }
 
@@ -691,9 +719,11 @@
       return '<li><p><strong>' + extLink(meeting.url, meeting.name) + '</strong>' + phoneHtml + '</p><p>' + esc(meeting.description || '') + '</p></li>';
     }).join('');
     return '<p>If someone you love is using drugs or alcohol, you deserve support too. You did not cause their addiction, and you do not have to figure this out by yourself.</p><p>This page is information and links. It is not counseling and it is not medical advice.</p><p>If you are in danger, call <a href="tel:911">911</a>. If you need someone to talk with right now, call or text 988 at the top of this app.</p><h2>Local listings</h2>' +
-      orgLinkCard('sud14', 'Passages Family Support offers support for families and loved ones of people in recovery.') +
-      orgLinkCard('peer3', 'Passages peer support, which also offers support for families.') +
-      orgLinkCard('mh6', 'NAMI Spokane offers free information and groups for people with mental health conditions and their families.') +
+      guideCards(['sud14', 'peer3', 'mh6'], {
+        sud14: 'Passages Family Support offers support for families and loved ones of people in recovery.',
+        peer3: 'Passages peer support, which also offers support for families.',
+        mh6: 'NAMI Spokane offers free information and groups for people with mental health conditions and their families.'
+      }) +
       '<h2>Meetings for family and loved ones</h2><p>Each link opens the group’s own website for current meeting schedules. Al-Anon is for friends and family. It is separate from Alcoholics Anonymous.</p><ul class="meetings">' + items + '</ul>';
   }
 
