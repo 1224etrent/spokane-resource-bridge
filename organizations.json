@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "_comment": "Public directory. Edit this file and publish the site folder. Phones download it over HTTPS. schemaVersion must stay 2.",
   "call211": {
     "phone": "211",
@@ -373,6 +373,27 @@
       "icon": "shield",
       "color": "#7C2D12",
       "description": "Parents involved with CPS/DCYF need peer support, legal representation and clear contacts to work toward reunification."
+    },
+    {
+      "id": "in-home-care",
+      "name": "In-Home Caregiving Agencies",
+      "icon": "home",
+      "color": "#0F766E",
+      "description": "Licensed agencies that provide non-medical caregiving and personal care at home in Spokane and Spokane Valley."
+    },
+    {
+      "id": "home-health-hospice",
+      "name": "Home Health & Hospice",
+      "icon": "medical-services",
+      "color": "#0369A1",
+      "description": "Home health agencies and hospice providers serving Spokane and Spokane Valley."
+    },
+    {
+      "id": "long-term-care",
+      "name": "Long-Term Care, PACE & Assisted Living",
+      "icon": "elderly",
+      "color": "#7C3AED",
+      "description": "PACE, skilled nursing facilities, assisted living and memory care, enhanced services facilities, and the official WA DSHS Adult Family Home Locator for Spokane and Spokane Valley."
     }
   ],
   "organizations": [
@@ -577,6 +598,29 @@
       "lng": null
     },
     {
+      "id": "ihc-aaging-better-in-home-care",
+      "name": "AAging Better In-Home Care",
+      "address": "2310 N Molter Rd, Liberty Lake, WA 99019",
+      "phone": "(509) 464-2344",
+      "email": "",
+      "website": "https://whitneyl12.sg-host.com/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (no accepted insurances verified).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (no accepted insurances verified)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://whitneyl12.sg-host.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "aarp-tax-aide-scld",
       "name": "AARP Foundation Tax-Aide — Spokane County Library District Sites",
       "address": "Appointment-based at SCLD libraries: Argonne, Cheney, Moran Prairie, Spokane Valley",
@@ -619,6 +663,34 @@
       ]
     },
     {
+      "id": "ihc-addus-homecare-arcadia-home-care-and-staffing",
+      "name": "Addus HomeCare (Arcadia Home Care and Staffing)",
+      "address": "1121 N Argonne Rd, Suite B210, Spokane Valley, WA 99212",
+      "phone": "(509) 326-1090",
+      "email": "",
+      "website": "https://addus.com/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (Addus site: Medicaid Personal Care, Medicaid Waivers); Medicare (Addus site lists Medicare among accepted payors); Long-term care insurance (Addus site); Commercial insurers (Addus site); Private pay (Addus site); Note: payor list is company-wide; confirm Spokane Valley office.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Medicaid (Addus site: Medicaid Personal Care, Medicaid Waivers)",
+        "Medicare (Addus site lists Medicare among accepted payors)",
+        "Long-term care insurance (Addus site)",
+        "Commercial insurers (Addus site)",
+        "Private pay (Addus site)",
+        "Note: payor list is company-wide; confirm Spokane Valley office"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://addus.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "sr1",
       "name": "Aging & Long-Term Care of Eastern Washington (ALTCEW)",
       "address": "1313 N Atlantic St, Suite 3000, Spokane, WA 99201",
@@ -638,6 +710,82 @@
       "alsoIn": [
         "kinship-caregivers"
       ]
+    },
+    {
+      "id": "ltc-alderwood-manor",
+      "name": "Alderwood Manor",
+      "address": "3600 East Hartson Avenue, Spokane, WA 99202",
+      "phone": "(509) 535-2071",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (85 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-all-ways-caring-homecare-res-care",
+      "name": "All Ways Caring HomeCare (Res-Care)",
+      "address": "924 S Pines Rd, Suite 100, Spokane Valley, WA 99206",
+      "phone": "(509) 524-8380",
+      "email": "",
+      "website": "https://www.allwayscaring.com/location/all-ways-caring-homecare-spokane-valley-washington/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Private pay; Long-term care insurance (e.g., John Hancock, Genworth, Bankers Life); VA (VA Choice Program, VA Aide & Attendance Pension); Medicaid Waiver Programs; Workers comp / federal programs; Area Agency on Aging grants (per location page).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Private pay",
+        "Long-term care insurance (e.g., John Hancock, Genworth, Bankers Life)",
+        "VA (VA Choice Program, VA Aide & Attendance Pension)",
+        "Medicaid Waiver Programs",
+        "Workers comp / federal programs; Area Agency on Aging grants (per location page)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.allwayscaring.com/location/all-ways-caring-homecare-spokane-valley-washington/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-allied-residential-care",
+      "name": "Allied Residential Care",
+      "address": "9 East 9th Ave - Level 4, Spokane, WA 99202",
+      "phone": "(509) 816-1923",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (39 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Community Stability Supports Exhibit; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Community Stability Supports Exhibit; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "sud6",
@@ -754,6 +902,29 @@
       "lng": null
     },
     {
+      "id": "ihc-angel-senior-care",
+      "name": "Angel Senior Care",
+      "address": "307 W Francis Ave, Spokane, WA 99205",
+      "phone": "(509) 326-4357",
+      "email": "",
+      "website": "https://www.angelseniorcare.com/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Website has \"Paying For Care\" topics (Private Pay, Long-Term Care Insurance, Veterans Benefits, Medicaid) but does not state which it accepts: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Website has \"Paying For Care\" topics (Private Pay, Long-Term Care Insurance, Veterans Benefits, Medicaid) but does not state which it accepts: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.angelseniorcare.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "narc5",
       "name": "Apple Health — Free Narcan at Any Pharmacy",
       "phone": "1-800-562-3022",
@@ -778,6 +949,30 @@
       "alsoIn": [
         "harmreduction"
       ]
+    },
+    {
+      "id": "ltc-appleway-residential-care-llc",
+      "name": "Appleway Residential Care LLC",
+      "address": "18021 E Appleway Ave, Spokane Valley, WA 99016",
+      "phone": "(509) 200-1455",
+      "email": "",
+      "website": null,
+      "services": "Licensed enhanced services facility (16 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Service Facility); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Enhanced Services Facility"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Service Facility)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "dv-arms",
@@ -827,6 +1022,30 @@
       "lng": -117.442
     },
     {
+      "id": "ltc-aspen-quality-care",
+      "name": "Aspen Quality Care",
+      "address": "9626 N Colfax Rd, Spokane, WA 99218",
+      "phone": "(509) 468-3940",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (21 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "p2",
       "name": "Assurance Wireless — Lifeline free phone",
       "address": "Phone / online",
@@ -845,6 +1064,54 @@
       "insurance": [
         "Free if eligible"
       ]
+    },
+    {
+      "id": "hhh-assured-home-health-spokane-office",
+      "name": "Assured Home Health (Spokane office)",
+      "address": "201 W North River Dr Ste 335, Spokane, WA 99201",
+      "phone": "(509) 326-2300",
+      "email": "",
+      "website": null,
+      "services": "Medicare-certified home health agency (CMS) + WA DOH in-home services license.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (Medicare-certified home health agency per CMS Care Compare); Medicaid / other insurers: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Medicare (Medicare-certified home health agency per CMS Care Compare)",
+        "Medicaid / other insurers: Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "hhh-assured-home-health-spokane-valley-office",
+      "name": "Assured Home Health (Spokane Valley office)",
+      "address": "505 N Argonne Rd Bldg C, Spokane Valley, WA 99212",
+      "phone": "(509) 747-2462",
+      "email": "",
+      "website": null,
+      "services": "Medicare-certified home health agency (CMS) + WA DOH in-home services license.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (Medicare-certified home health agency per CMS Care Compare); Medicaid / other insurers: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Medicare (Medicare-certified home health agency per CMS Care Compare)",
+        "Medicaid / other insurers: Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "fb6",
@@ -891,6 +1158,103 @@
       "sourceUrl": null
     },
     {
+      "id": "ltc-aurora-valley-care",
+      "name": "Aurora Valley Care",
+      "address": "414 S University Rd, Spokane Valley, WA 99206",
+      "phone": "(509) 924-4650",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (124 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-avalon-care-center-at-northpointe",
+      "name": "Avalon Care Center at Northpointe",
+      "address": "9827 N Nevada St, Spokane, WA 99218",
+      "phone": "(509) 468-7000",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (119 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-avamere-at-south-hill",
+      "name": "Avamere at South Hill",
+      "address": "3708 E 57th Ave, Spokane, WA 99223",
+      "phone": "(509) 443-0401",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (95 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "hhh-aveanna-healthcare-pediatric-home-care-inc",
+      "name": "Aveanna Healthcare (Pediatric Home Care, Inc.)",
+      "address": "1120 N Mullan Rd, Suite 206, Spokane Valley, WA 99206",
+      "phone": "(509) 368-9252",
+      "email": "",
+      "website": "https://www.aveanna.com/",
+      "services": "WA DOH licensed in-home services agency - pediatric home health / private duty (not in CMS Care Compare Oct 2026 Spokane file). Pediatric-focused provider.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.aveanna.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "u2",
       "name": "Avista — My Energy Discount (WA) & Bill Help",
       "address": "Phone / online (Avista residential customers)",
@@ -907,6 +1271,30 @@
       "category": "utilities",
       "lastVerified": "2026-12-10",
       "sourceUrl": "https://www.myavista.com/your-account/power-of-compassion/washington-assistance"
+    },
+    {
+      "id": "ltc-avista-senior-living-spokane",
+      "name": "Avista Senior Living Spokane",
+      "address": "7310 N Pine Rock St, Spokane, WA 99208",
+      "phone": "(509) 325-1242",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (49 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "barton-english-school",
@@ -928,6 +1316,53 @@
       "category": "refugee",
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.spokanefpc.org/barton",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-best-at-home-care-spokane-brookdale-at-home",
+      "name": "Best at Home Care Spokane (Brookdale at Home)",
+      "address": "511 S Park Rd, 2nd Floor, Spokane Valley, WA 99212",
+      "phone": "(509) 879-6622",
+      "email": "",
+      "website": "https://www.brookdale.com/en/brookdale-at-home/spokane.html",
+      "services": "WA DOH-licensed in-home services agency - home care (License IHS.FS.60224383 per Brookdale site).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Brookdale cost page describes private pay, Medicaid, VA and LTCI generally but does not state this office accepts them: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Brookdale cost page describes private pay, Medicaid, VA and LTCI generally but does not state this office accepts them: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.brookdale.com/en/brookdale-at-home/spokane.html",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-bethany-place-inc",
+      "name": "Bethany Place Inc",
+      "address": "9111 E Upriver Dr, Spokane Valley, WA 99206",
+      "phone": "(509) 924-0580",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (70 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
       "lat": null,
       "lng": null
     },
@@ -994,6 +1429,101 @@
       "lng": null
     },
     {
+      "id": "ltc-brighton-court-assisted-living",
+      "name": "Brighton Court Assisted Living",
+      "address": "1308 N Vercler Rd, Spokane Valley, WA 99216",
+      "phone": "(509) 926-4533",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (55 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-brightstar-care-of-north-spokane",
+      "name": "BrightStar Care of North Spokane",
+      "address": "7520 N Market St, Unit 10, Spokane, WA 99217",
+      "phone": "(509) 241-8527",
+      "email": "",
+      "website": "https://www.brightstarcare.com/locations/spokane-n/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: VA (site: credentialed VA Community Care Network provider); Other payment types: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "VA (site: credentialed VA Community Care Network provider)",
+        "Other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.brightstarcare.com/locations/spokane-n/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-brookdale-nine-mile",
+      "name": "Brookdale Nine Mile",
+      "address": "5329 West Rifle Club Court, Spokane, WA 99208",
+      "phone": "(509) 323-1400",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (60 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-c-r-e-w-behavioral-services-home-care",
+      "name": "C.R.E.W. Behavioral Services Home Care",
+      "address": "4128 E Wellesley Ave, Suite A, Spokane, WA 99217",
+      "phone": "(509) 862-0707",
+      "email": "",
+      "website": "https://crewbehavioralservices.com/",
+      "services": "WA DOH-licensed in-home services agency - home care (behavioral services).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Website payment page lists per-service prices (e.g., personal care, respite) but does not state accepted insurances: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Website payment page lists per-service prices (e.g., personal care, respite) but does not state accepted insurances: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://crewbehavioralservices.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "meal5",
       "name": "Calvary Baptist Soup Kitchen",
       "address": "203 E. 3rd Ave, Spokane, WA 99202",
@@ -1009,6 +1539,31 @@
       "category": "meals",
       "lastVerified": null,
       "sourceUrl": null
+    },
+    {
+      "id": "ihc-care-to-stay-home",
+      "name": "Care To Stay Home",
+      "address": "12810 E Nora Ave, Suite A, Spokane Valley, WA 99216",
+      "phone": "(509) 381-4600",
+      "email": "",
+      "website": "https://www.caretostayhome.com/location/spokane-wa/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Private pay; Long-term care insurance (works directly with LTC insurance providers); Other payment types: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Private pay",
+        "Long-term care insurance (works directly with LTC insurance providers)",
+        "Other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.caretostayhome.com/location/spokane-wa/",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "ch3",
@@ -1100,6 +1655,30 @@
       "alsoIn": [
         "school-supplies"
       ]
+    },
+    {
+      "id": "ltc-cataldo-community-residental-inc",
+      "name": "Cataldo Community Residental Inc",
+      "address": "11916 E Cataldo Ave, Spokane Valley, WA 99206",
+      "phone": "(509) 939-7218",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (59 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living Services ECS; Community Stability Supports Exhibit; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living Services ECS; Community Stability Supports Exhibit; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "ch9",
@@ -1388,6 +1967,54 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "id": "hhh-centerwell-health-services",
+      "name": "Centerwell Health Services",
+      "address": "8502 North Nevada Street Suite 2, Spokane, WA 99208",
+      "phone": "(509) 464-4970",
+      "email": "",
+      "website": null,
+      "services": "Medicare-certified home health agency (CMS) + WA DOH in-home services license.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (Medicare-certified home health agency per CMS Care Compare); Medicaid / other insurers: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Medicare (Medicare-certified home health agency per CMS Care Compare)",
+        "Medicaid / other insurers: Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "hhh-centerwell-home-health",
+      "name": "Centerwell Home Health",
+      "address": "12310 E Mirabeau Pkwy, Ste 500, Spokane Valley, WA 99216",
+      "phone": "(509) 473-4900",
+      "email": "",
+      "website": null,
+      "services": "Medicare-certified home health agency (CMS) + WA DOH in-home services license.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (Medicare-certified home health agency per CMS Care Compare); Medicaid / other insurers: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Medicare (Medicare-certified home health agency per CMS Care Compare)",
+        "Medicaid / other insurers: Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "ch8",
       "name": "Central Lutheran Church",
       "phone": "(509) 624-9233",
@@ -1607,6 +2234,53 @@
       "lng": -117.576
     },
     {
+      "id": "ltc-cherrywood-care",
+      "name": "Cherrywood Care",
+      "address": "100 E Dalke Ave, Spokane, WA 99208",
+      "phone": "(509) 484-3553",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (54 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care; WCF ALF SOW); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care; WCF ALF SOW)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-chesterfield-health-services-spokane-office",
+      "name": "Chesterfield Health Services - Spokane office",
+      "address": "101 W Cataldo Ave, Suite 200, Spokane, WA 99201",
+      "phone": "(509) 326-4655",
+      "email": "",
+      "website": "https://chesterfieldhealth.com/",
+      "services": "WA DOH-licensed in-home services agency (DOH list shows site city Seattle; Spokane office listed on Chesterfield contact page).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Site says it works with insurance and state programs, without naming them: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Site says it works with insurance and state programs, without naming them: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://chesterfieldhealth.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "child-care-aware-of-eastern-washington",
       "name": "Child Care Aware of Eastern Washington",
       "address": "Serves Spokane & Eastern Washington",
@@ -1799,6 +2473,102 @@
       "callFirst": true
     },
     {
+      "id": "ltc-colonial-court-assisted-living-and-memory-care",
+      "name": "Colonial Court Assisted Living and Memory Care",
+      "address": "12016 E Cataldo Ave, Spokane Valley, WA 99206",
+      "phone": "(509) 921-5473",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (48 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-comfort-keepers-1113",
+      "name": "Comfort Keepers #1113",
+      "address": "8414 N Wall St, Suite A, Spokane, WA 99208",
+      "phone": "(509) 796-7738",
+      "email": "",
+      "website": "https://www.comfortkeepers.com/offices/washington/spokane/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: VA (site: \"Proud National VA Provider\"); Other payment types: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "VA (site: \"Proud National VA Provider\")",
+        "Other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.comfortkeepers.com/offices/washington/spokane/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-cornerstone-caregiving",
+      "name": "Cornerstone Caregiving",
+      "address": "1821 W 5th Ave, Suite 101, Spokane, WA 99201",
+      "phone": "(509) 278-3885",
+      "email": "",
+      "website": "https://cornerstonecaregiving.com/locations/spokane-wa/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: VA (site: \"fully funded VA program\" for veteran home care); Other payment types: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "VA (site: \"fully funded VA program\" for veteran home care)",
+        "Other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://cornerstonecaregiving.com/locations/spokane-wa/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-cornerstone-court",
+      "name": "Cornerstone Court",
+      "address": "12322 W Ruby Rd, Spokane, WA 99218",
+      "phone": "(509) 467-2688",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (40 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "yf1",
       "name": "Crosswalk — VOA Youth Shelter & Drop-In",
       "address": "1440 N Haven St, Spokane, WA 99202",
@@ -1908,6 +2678,29 @@
       "alsoIn": [
         "showerslaundry"
       ]
+    },
+    {
+      "id": "ihc-dementia-care-solutions",
+      "name": "Dementia Care Solutions",
+      "address": "620 N Argonne Rd, Suite 3, Spokane Valley, WA 99212",
+      "phone": "(509) 443-4985",
+      "email": "",
+      "website": "https://dementiacaresolution.org/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (no accepted insurances published on website).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (no accepted insurances published on website)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://dementiacaresolution.org/",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "d9",
@@ -2099,6 +2892,78 @@
       "lng": null
     },
     {
+      "id": "hhh-eden-home-health",
+      "name": "Eden Home Health",
+      "address": "1227 N Argonne Rd, Ste A, Spokane Valley, WA 99212",
+      "phone": "(509) 505-5315",
+      "email": "",
+      "website": null,
+      "services": "Medicare-certified home health agency (CMS) + WA DOH in-home services license.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (Medicare-certified home health agency per CMS Care Compare); Medicaid / other insurers: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Medicare (Medicare-certified home health agency per CMS Care Compare)",
+        "Medicaid / other insurers: Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "hhh-eden-hospice",
+      "name": "Eden Hospice",
+      "address": "Call to confirm",
+      "phone": "Call to confirm",
+      "email": "",
+      "website": null,
+      "services": "Hospice agency listed by WA DOH and CMS.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Hospice benefit: Call to confirm per agency.",
+      "tags": [
+        "Hospice"
+      ],
+      "insurance": [
+        "Hospice benefit: Call to confirm per agency"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-emerson-health-and-rehabilitation",
+      "name": "Emerson Health & Rehabilitation",
+      "address": "1812 N Wall St, Spokane, WA 99205",
+      "phone": "(509) 328-6030",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (99 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "p7",
       "name": "EnTouch Wireless — Lifeline free phone",
       "address": "Phone / online",
@@ -2117,6 +2982,77 @@
       "insurance": [
         "Free if eligible"
       ]
+    },
+    {
+      "id": "ihc-epic-in-home-care-llc",
+      "name": "Epic In-Home Care LLC",
+      "address": "Spokane, WA",
+      "phone": "Call to confirm",
+      "email": "",
+      "website": null,
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (no official Spokane website verified).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (no official Spokane website verified)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-evergreen-fountains-senior-living-community",
+      "name": "Evergreen Fountains Senior Living Community",
+      "address": "1201 North Evergreen Road, Spokane Valley, WA 99216",
+      "phone": "(509) 922-3100",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (124 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-evergreen-residential-care",
+      "name": "Evergreen Residential Care",
+      "address": "14120 E 3rd, Spokane Valley, WA 99037",
+      "phone": "(509) 999-2538",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (46 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "d4",
@@ -2166,6 +3102,104 @@
       "sourceUrl": null,
       "lat": 47.7241,
       "lng": -117.4665
+    },
+    {
+      "id": "ltc-fairview-assisted-living-inc",
+      "name": "Fairview Assisted Living Inc",
+      "address": "1617 N Calispel, Spokane, WA 99205",
+      "phone": "(509) 325-7339",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (64 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-fairwinds-spokane",
+      "name": "Fairwinds - Spokane",
+      "address": "520 East Holland Ave, Spokane, WA 99218",
+      "phone": "(509) 468-1000",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (80 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-fairwood-northridge-llc",
+      "name": "Fairwood Northridge Llc",
+      "address": "312 W Hastings Rd, Spokane, WA 99218",
+      "phone": "(509) 468-0457",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (100 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-family-first-family-first-services-llc-family-first-senior-care",
+      "name": "Family First (Family First Services LLC / Family First Senior Care)",
+      "address": "705 W 7th Ave, Suite B, Spokane, WA 99204",
+      "phone": "(509) 326-5525 / (866) 412-3861",
+      "email": "",
+      "website": "https://familyfirstathome.com/home-care/",
+      "services": "WA DOH-licensed in-home services agency - home care / respite.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (website: \"covered by Medicaid for eligible clients\"); VA (website mentions Veterans benefits; WA 211 lists Veterans (VA) Benefits); Private pay (website: hourly rate for those not Medicaid/VA eligible); Long-term care insurance and PACE (listed by WA 211).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Medicaid (website: \"covered by Medicaid for eligible clients\")",
+        "VA (website mentions Veterans benefits; WA 211 lists Veterans (VA) Benefits)",
+        "Private pay (website: hourly rate for those not Medicaid/VA eligible)",
+        "Long-term care insurance and PACE (listed by WA 211)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://familyfirstathome.com/home-care/",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "dv-fjc",
@@ -2267,6 +3301,53 @@
       "lng": -117.392
     },
     {
+      "id": "ihc-family-resource-home-care-spokane-north-idaho",
+      "name": "Family Resource Home Care - Spokane/North Idaho",
+      "address": "1716 N Union Rd, Spokane Valley, WA 99206",
+      "phone": "(509) 473-4949",
+      "email": "",
+      "website": "https://www.familyresourcehomecare.com/locations/spokane-inland-northwest/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Offers veteran care (site has VA services staff) but does not state accepted payment types: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Offers veteran care (site has VA services staff) but does not state accepted payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.familyresourcehomecare.com/locations/spokane-inland-northwest/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-farr-residential-care",
+      "name": "Farr Residential Care",
+      "address": "105 N Farr Rd, Spokane Valley, WA 99206",
+      "phone": "(509) 798-9470",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (77 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "feast-world-kitchen",
       "name": "Feast World Kitchen (Feast Collective)",
       "address": "1321 W 3rd Ave, Spokane, WA 99201",
@@ -2286,6 +3367,30 @@
       "category": "refugee",
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.feastworldkitchen.org/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-fields-senior-living-at-spokane-valley",
+      "name": "Fields Senior Living at Spokane Valley",
+      "address": "16512 E Desmet Court, Spokane Valley, WA 99016",
+      "phone": "(509) 309-8000",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (124 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
       "lat": null,
       "lng": null
     },
@@ -2682,6 +3787,54 @@
       "sourceUrl": null
     },
     {
+      "id": "ltc-grand-manor-care-inc",
+      "name": "Grand Manor Care, Inc",
+      "address": "1718 W 9th Ave, Spokane, WA 99204",
+      "phone": "(509) 455-3533",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (12 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-greenacres-residential-care-llc",
+      "name": "Greenacres Residential Care LLC",
+      "address": "17927 E Appleway Ave, Spokane Valley, WA 99016",
+      "phone": "(509) 321-7632",
+      "email": "",
+      "website": null,
+      "services": "Licensed enhanced services facility (16 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Service Facility); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Enhanced Services Facility"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Service Facility)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "fb16",
       "name": "Greenhouse Community Center Food Bank",
       "address": "125 N Park Ave, Deer Park, WA 99006",
@@ -2696,6 +3849,29 @@
       "sourceUrl": "https://greenhousedp.com/",
       "lastVerified": "2026-12-10",
       "website": "https://greenhousedp.com/"
+    },
+    {
+      "id": "ihc-greenstaff-home-care",
+      "name": "Greenstaff Home Care",
+      "address": "2818 N Sullivan Rd, Suite 100, Spokane Valley, WA 99216",
+      "phone": "(509) 894-8983",
+      "email": "",
+      "website": "https://www.greenstaffhomecare.com/locations/spokane",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (no accepted insurances published on website).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (no accepted insurances published on website)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.greenstaffhomecare.com/locations/spokane",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "griefshare-spokane-groups",
@@ -2735,6 +3911,31 @@
       "category": "housing",
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://habitat-spokane.org/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-havenwood-caregiver-services",
+      "name": "Havenwood Caregiver Services",
+      "address": "Spokane, WA",
+      "phone": "(509) 535-1546",
+      "email": "",
+      "website": "https://havenwoodhomecare.com/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Street address not confirmed (published listings differ). Payment / Insurance: Medicaid (site: \"approved Medicaid provider in Idaho and Washington\"); VA (site: \"VA Provider\"); Other payment types: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Medicaid (site: \"approved Medicaid provider in Idaho and Washington\")",
+        "VA (site: \"VA Provider\")",
+        "Other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://havenwoodhomecare.com/",
       "lat": null,
       "lng": null
     },
@@ -2819,6 +4020,100 @@
       ]
     },
     {
+      "id": "ihc-home-instead-of-spokane",
+      "name": "Home Instead of Spokane",
+      "address": "1616 W Wellesley Ave, Suite A, Spokane, WA 99205",
+      "phone": "(509) 835-5898",
+      "email": "",
+      "website": "https://www.homeinstead.com/home-care/usa/wa/spokane/795/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (website did not load for verification).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (website did not load for verification)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.homeinstead.com/home-care/usa/wa/spokane/795/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-home-is-where-the-heart-is",
+      "name": "Home Is Where The Heart Is",
+      "address": "11010 E 4th Ave, Spokane Valley, WA 99206",
+      "phone": "(509) 891-2717",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (21 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-home-is-where-the-heart-is-2",
+      "name": "Home is Where the Heart Is (2)",
+      "address": "14805 E Mission Ave, Spokane Valley, WA 99216",
+      "phone": "(509) 315-8508",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (27 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-homewell-care-services-wa335",
+      "name": "HomeWell Care Services WA335",
+      "address": "521 N Argonne Rd, Spokane Valley, WA 99212",
+      "phone": "(509) 890-0122",
+      "email": "",
+      "website": "https://homewellcares.com/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (no accepted insurances verified).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (no accepted insurances verified)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://homewellcares.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "horizon-hospice-grief-support",
       "name": "Horizon Hospice & Palliative Care — Grief Support",
       "address": "608 E Holland Ave, Spokane, WA 99218",
@@ -2827,18 +4122,23 @@
       "website": "https://horizonhospice.com/",
       "services": "Grief support for families, continuing for months after a death through groups and one-on-one counseling.",
       "hours": "Call for hours",
-      "notes": "Call to confirm whether community members who were not Horizon families can join.",
+      "notes": "Call to confirm whether community members who were not Horizon families can join. Hospice agency listed by WA DOH and CMS. Payment / Insurance: Hospice benefit: Call to confirm per agency.",
       "tags": [
         "Grief",
         "Bereavement"
       ],
-      "insurance": [],
+      "insurance": [
+        "Hospice benefit: Call to confirm"
+      ],
       "featured": false,
       "category": "grief",
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://horizonhospice.com/",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "home-health-hospice"
+      ]
     },
     {
       "id": "hospice-of-spokane-community-grief-support",
@@ -2849,9 +4149,11 @@
       "website": "https://www.hospiceofspokane.org/grief-support/",
       "services": "Free community bereavement counseling, grief support groups, and resources open to anyone in Spokane County coping with the death of a loved one (no prior hospice use required).",
       "hours": "Call for hours",
-      "notes": "",
+      "notes": "Hospice agency listed by WA DOH and CMS. Payment / Insurance: Hospice benefit: Call to confirm per agency.",
       "tags": [],
-      "insurance": [],
+      "insurance": [
+        "Hospice benefit: Call to confirm"
+      ],
       "featured": false,
       "category": "mentalhealth",
       "lastVerified": "2026-12-18",
@@ -2859,7 +4161,8 @@
       "lat": null,
       "lng": null,
       "alsoIn": [
-        "grief"
+        "grief",
+        "home-health-hospice"
       ]
     },
     {
@@ -3260,6 +4563,54 @@
       "lng": null
     },
     {
+      "id": "ltc-legacy-court-senior-living",
+      "name": "Legacy Court Senior Living",
+      "address": "34 E 8th Ave, Spokane, WA 99202",
+      "phone": "(509) 474-2550",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (60 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-liberty-place",
+      "name": "Liberty Place",
+      "address": "9122 E Heroy Ave, Spokane Valley, WA 99206",
+      "phone": "(509) 389-6755",
+      "email": "",
+      "website": null,
+      "services": "Licensed enhanced services facility (16 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Service Facility); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Enhanced Services Facility"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Service Facility)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "life-services-spokane-free-boutique",
       "name": "Life Services of Spokane — Free Boutique & Diaper Support",
       "address": "2659 N Ash St, Spokane, WA 99205",
@@ -3369,6 +4720,52 @@
       "lng": null
     },
     {
+      "id": "ihc-love-at-home-senior-care-love-in-home-senior-care",
+      "name": "Love at Home Senior Care (Love In Home Senior Care)",
+      "address": "1520 W Garland Ave, Spokane, WA 99205",
+      "phone": "(509) 474-0663",
+      "email": "",
+      "website": "https://www.loveinhomeseniorcare.com/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (no accepted insurances published on website).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (no accepted insurances published on website)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.loveinhomeseniorcare.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-loving-neighbor-home-care-llc",
+      "name": "Loving Neighbor Home Care LLC",
+      "address": "2818 N Sullivan Rd, Suite 100-1010, Spokane Valley, WA 99216",
+      "phone": "(509) 304-8051",
+      "email": "",
+      "website": "http://www.lovingneighborhomecare.com/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (no accepted insurances published on website).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (no accepted insurances published on website)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "http://www.lovingneighborhomecare.com/",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "dv-lcsnw",
       "name": "Lutheran Community Services NW – DV Services",
       "address": "",
@@ -3435,6 +4832,102 @@
         "Crime Victims' Compensation",
         "Some private insurance"
       ]
+    },
+    {
+      "id": "ltc-magnolia-care",
+      "name": "Magnolia Care",
+      "address": "1707 E Rowan Ave, Spokane, WA 99207",
+      "phone": "(509) 482-6290",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (48 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living SOW; Assisted Living Services ECS; Community Stability Supports Exhibit; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living SOW; Assisted Living Services ECS; Community Stability Supports Exhibit; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-main-residential-care",
+      "name": "Main Residential Care",
+      "address": "12019 E Main Ave, Spokane Valley, WA 99206",
+      "phone": "(509) 998-3330",
+      "email": "",
+      "website": null,
+      "services": "Licensed enhanced services facility (16 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Service Facility); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Enhanced Services Facility"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Service Facility)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-mallon-place-inc",
+      "name": "Mallon Place Inc",
+      "address": "1724 W Mallon Ave, Spokane, WA 99201",
+      "phone": "(509) 327-5945",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (55 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "hhh-manito-home-health",
+      "name": "Manito Home Health",
+      "address": "104 South Freya Street, Yellow Flag Bldg., Suite 109, Spokane, WA 99202",
+      "phone": "(509) 210-3741",
+      "email": "",
+      "website": null,
+      "services": "Medicare-certified home health agency (CMS) + WA DOH in-home services license.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (Medicare-certified home health agency per CMS Care Compare); Medicaid / other insurers: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Medicare (Medicare-certified home health agency per CMS Care Compare)",
+        "Medicaid / other insurers: Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "mann-grandstaff-va-women-veterans-program",
@@ -3528,6 +5021,30 @@
       ]
     },
     {
+      "id": "ltc-maplewood-gardens-assisted-living",
+      "name": "Maplewood Gardens Assisted Living",
+      "address": "1100 North Superior Street, Spokane, WA 99202",
+      "phone": "(509) 489-9510",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (208 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "fa9",
       "name": "Martin Luther King Jr. Family Outreach Center",
       "address": "845 S Sherman St, Spokane, WA 99202",
@@ -3555,6 +5072,34 @@
         "school-supplies",
         "holiday-seasonal"
       ]
+    },
+    {
+      "id": "ihc-maxim-healthcare-services-spokane-valley",
+      "name": "Maxim Healthcare Services - Spokane Valley",
+      "address": "16201 E Indiana Ave, Suite 3400, Spokane Valley, WA 99216",
+      "phone": "(509) 324-6421",
+      "email": "",
+      "website": "https://www.maximhealthcare.com/maxim-healthcare-locations/spokane-wa-regional-office/",
+      "services": "WA DOH-licensed in-home services agency - personal care / private duty.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid managed care plans (national list: e.g., Aetna, Humana, UnitedHealthcare Medicaid); Medicare Advantage plans (national list); All Long Term Care Insurances (national list); VA (Veterans Health Administration Community Care Network, CHAMPVA; national list); Commercial plans (national list); Note: list is Maxim nationwide; confirm Spokane Valley office.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Medicaid managed care plans (national list: e.g., Aetna, Humana, UnitedHealthcare Medicaid)",
+        "Medicare Advantage plans (national list)",
+        "All Long Term Care Insurances (national list)",
+        "VA (Veterans Health Administration Community Care Network, CHAMPVA; national list)",
+        "Commercial plans (national list)",
+        "Note: list is Maxim nationwide; confirm Spokane Valley office"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.maximhealthcare.com/maxim-healthcare-locations/spokane-wa-regional-office/",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "fb13",
@@ -3688,6 +5233,30 @@
       "sourceUrl": null
     },
     {
+      "id": "ltc-milford-house",
+      "name": "Milford House",
+      "address": "2208 W Matt Milford Pl, Spokane, WA 99201",
+      "phone": "(509) 327-5683",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (15 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "miss-foundation-spokane-chapter",
       "name": "MISS Foundation — Spokane Chapter (Child Loss Support)",
       "address": "Virtual (Zoom)",
@@ -3738,6 +5307,30 @@
         "holiday-seasonal",
         "moving-movein"
       ]
+    },
+    {
+      "id": "ltc-moore-s-assisted-living-inc",
+      "name": "Moore's Assisted Living Inc",
+      "address": "1803 W Pacific Ave, Spokane, WA 99201",
+      "phone": "(509) 747-1745",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (18 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "dv-mia",
@@ -4088,6 +5681,30 @@
       ]
     },
     {
+      "id": "ltc-north-point-village-assisted-living-and-memory-care",
+      "name": "North Point Village, Assisted Living & Memory Care",
+      "address": "1110 E Westview Ct, Spokane, WA 99218",
+      "phone": "(509) 465-8440",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (126 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "northeast-community-center",
       "name": "Northeast Community Center",
       "address": "4001 N Cook St, Spokane, WA 99207",
@@ -4319,6 +5936,54 @@
       "alsoIn": [
         "clothing"
       ]
+    },
+    {
+      "id": "ltc-olympus-living-of-spokane-valley",
+      "name": "Olympus Living of Spokane Valley",
+      "address": "17121 E 8th Ave, Spokane Valley, WA 99016",
+      "phone": "(509) 924-6161",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (14 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-orchard-crest-llc",
+      "name": "Orchard Crest Llc",
+      "address": "222 S Evergreen Rd, Spokane Valley, WA 99216",
+      "phone": "(509) 928-2222",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (125 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "meal10",
@@ -4620,6 +6285,30 @@
       "sourceUrl": null
     },
     {
+      "id": "ltc-pine-ridge-alzheimer-s-special-care-center",
+      "name": "Pine Ridge Alzheimer's Special Care Center",
+      "address": "12009 E Mission Ave, Spokane Valley, WA 99206",
+      "phone": "(509) 924-4388",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (66 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "sud8",
       "callFirst": true,
       "name": "Pioneer Center East",
@@ -4798,6 +6487,30 @@
       "lng": null
     },
     {
+      "id": "hhh-providence-at-home-with-compassus-home-health-inwa",
+      "name": "Providence At Home With Compassus Home Health, Inwa",
+      "address": "1000 N Argonne Rd, Spokane Valley, WA 99212",
+      "phone": "(509) 534-4300",
+      "email": "",
+      "website": null,
+      "services": "Medicare-certified home health agency (CMS) + WA DOH in-home services license.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (Medicare-certified home health agency per CMS Care Compare); Medicaid / other insurers: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Medicare (Medicare-certified home health agency per CMS Care Compare)",
+        "Medicaid / other insurers: Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "hc3",
       "name": "Providence Community Clinic",
       "address": "32 W 2nd Ave, Spokane, WA 99201",
@@ -4817,6 +6530,54 @@
       "category": "healthcare",
       "lastVerified": null,
       "sourceUrl": null
+    },
+    {
+      "id": "hhh-providence-hospice-spokane",
+      "name": "Providence Hospice Spokane",
+      "address": "1000 N Argonne Rd, Suite 201, Spokane Valley, WA 99212",
+      "phone": "(509) 534-4300",
+      "email": "",
+      "website": null,
+      "services": "Hospice agency listed by WA DOH and CMS.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Hospice benefit: Call to confirm per agency.",
+      "tags": [
+        "Hospice"
+      ],
+      "insurance": [
+        "Hospice benefit: Call to confirm per agency"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-providence-pace-spokane-elderplace",
+      "name": "Providence PACE Spokane (ElderPlace)",
+      "address": "6018 N Astor St, Spokane, WA 99208",
+      "phone": "(509) 482-2475",
+      "email": "",
+      "website": "https://www.providence.org/locations/wa/elderplace-spokane",
+      "services": "Program of All-Inclusive Care for the Elderly (PACE): coordinates adult day services, in-home support, medical care, and transportation for older adults.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: PACE is both a health plan and a care provider. Providence: \"Many PACE participants qualify for both Medicare and Medicaid, but this is not required to enroll.\" ElderPlace brochure: open to anyone 55+ who is Medicaid eligible or willing to pay privately (the private-pay premium equals the Medicaid rate); if Medicaid-qualified, a monthly participation fee may apply depending on income. No co-payments or deductibles.",
+      "tags": [
+        "PACE"
+      ],
+      "insurance": [
+        "Medicare",
+        "Medicaid",
+        "Private pay"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.providence.org/locations/wa/elderplace-spokane",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "rebuilding-together-spokane",
@@ -4908,6 +6669,31 @@
       "lng": null
     },
     {
+      "id": "ltc-regency-at-northpointe",
+      "name": "Regency At Northpointe",
+      "address": "1224 E Westview Court, Spokane, WA 99218",
+      "phone": "(509) 465-8800",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (120 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "housing9",
       "name": "Revive Counseling – Foundational Community Supports",
       "address": "Spokane, WA",
@@ -4968,6 +6754,33 @@
       "sourceUrl": null
     },
     {
+      "id": "ihc-right-at-home-spokane",
+      "name": "Right at Home - Spokane",
+      "address": "104 S Freya St, Suite 227A, Spokane, WA 99202",
+      "phone": "(509) 315-5787",
+      "email": "",
+      "website": "https://www.rightathome.net/spokane",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Private pay; Long-term care insurance; VA Aid & Attendance (described as payment option); Approved WA Cares Fund provider (site); Medicaid/Medicare: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Private pay",
+        "Long-term care insurance",
+        "VA Aid & Attendance (described as payment option)",
+        "Approved WA Cares Fund provider (site)",
+        "Medicaid/Medicare: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.rightathome.net/spokane",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "lgbtq5",
       "name": "Rising Strong (Catholic Charities EW)",
       "address": "12 E 5th Ave, Spokane, WA 99202",
@@ -4993,6 +6806,248 @@
       "alsoIn": [
         "parenting-family"
       ]
+    },
+    {
+      "id": "ihc-rivercare-home-care-riverview-retirement-community",
+      "name": "RiverCare Home Care (Riverview Retirement Community)",
+      "address": "1801 E Upriver Dr, Spokane, WA 99207",
+      "phone": "(509) 482-9500",
+      "email": "",
+      "website": "https://riverviewretirement.org/rivercare/home-care/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Private pay (site: \"for the most part, Home Care is private pay\"); Medicaid or long-term care insurance may cover partial costs in some cases (site).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Private pay (site: \"for the most part, Home Care is private pay\")",
+        "Medicaid or long-term care insurance may cover partial costs in some cases (site)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://riverviewretirement.org/rivercare/home-care/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "hhh-rivercare-home-health-riverview-retirement-community",
+      "name": "RiverCare Home Health (Riverview Retirement Community)",
+      "address": "1801 E Upriver Dr, Spokane, WA 99207",
+      "phone": "(509) 482-9500",
+      "email": "",
+      "website": "https://riverviewretirement.org/rivercare/home-health/",
+      "services": "WA DOH licensed in-home services agency - home health (listed twice on DOH list with home care).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare and Medicare Advantage (site); Medicaid (site); Other insurance (site); Private pay (site).",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Medicare and Medicare Advantage (site)",
+        "Medicaid (site)",
+        "Other insurance (site)",
+        "Private pay (site)"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://riverviewretirement.org/rivercare/home-health/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-riverside-senior-living",
+      "name": "Riverside Senior Living",
+      "address": "601 S Park Rd, Spokane Valley, WA 99212",
+      "phone": "(509) 922-7224",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (110 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-riverview-retirement-community",
+      "name": "Riverview Retirement Community",
+      "address": "1952 N Granite St, Spokane, WA 99207",
+      "phone": "(509) 482-9586",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (35 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-riverview-terrace",
+      "name": "Riverview Terrace",
+      "address": "1801 E Upriver Dr, Spokane, WA 99207",
+      "phone": "(509) 483-6483",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (120 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-rockwood-at-whitworth",
+      "name": "Rockwood at Whitworth",
+      "address": "10331 N Mayberry Drive, Spokane, WA 99218",
+      "phone": "(509) 466-0411",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (80 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-rockwood-south-hill-assisted-living",
+      "name": "Rockwood South Hill (Assisted Living)",
+      "address": "2903 E 25th Ave, Spokane, WA 99223",
+      "phone": "(509) 536-6650",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (90 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-rockwood-south-hill-skilled-nursing",
+      "name": "Rockwood South Hill (Skilled Nursing)",
+      "address": "East 2903 - 25th Ave, Spokane, WA 99223",
+      "phone": "(509) 536-6650",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (45 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-rompa-house-llc",
+      "name": "Rompa House LLC",
+      "address": "2116 E 1st Ave, Spokane, WA 99202",
+      "phone": "(509) 381-5858",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (16 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Adult Residential Care; WCF ALF SOW); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Adult Residential Care; WCF ALF SOW)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-rose-pointe-assisted-living",
+      "name": "Rose Pointe Assisted Living",
+      "address": "13013 E Mission Ave, Spokane Valley, WA 99216",
+      "phone": "Call to confirm",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (100 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW; Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "detox5",
@@ -5072,6 +7127,56 @@
       "sourceUrl": null,
       "lat": 47.7368,
       "lng": -117.4015
+    },
+    {
+      "id": "ltc-royal-park-health-and-rehabilitation",
+      "name": "Royal Park Health and Rehabilitation",
+      "address": "7411 N Nevada St, Spokane, WA 99208",
+      "phone": "(509) 483-7136",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (164 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Phone listed by WA DSHS: (509) 483-7136; phone listed by CMS Care Compare: (509) 489-2273. Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-s-and-s-health-care",
+      "name": "S & S Health Care",
+      "address": "Spokane Valley, WA",
+      "phone": "(509) 890-9276",
+      "email": "",
+      "website": "https://www.sandshealthcare.com/",
+      "services": "Private duty home nursing. WA DOH-licensed in-home services agency - private duty nursing.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: DSHS programs (site: \"authorized through DSHS programs\"); Private insurance (site); Private pay (site).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "DSHS programs (site: \"authorized through DSHS programs\")",
+        "Private insurance (site)",
+        "Private pay (site)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.sandshealthcare.com/",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "pet6",
@@ -5209,6 +7314,31 @@
       "sourceUrl": "https://2-harvest.org/contact/"
     },
     {
+      "id": "ihc-senior-helpers-spokane",
+      "name": "Senior Helpers - Spokane",
+      "address": "104 S Freya St, Suite 114, Spokane, WA 99202",
+      "phone": "(509) 922-4333",
+      "email": "",
+      "website": "https://www.seniorhelpers.com/wa/spokane/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Long-term care insurance (site helps evaluate LTC policies); VA Aid & Attendance (described as payment option); Other payment types: Call to confirm.",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Long-term care insurance (site helps evaluate LTC policies)",
+        "VA Aid & Attendance (described as payment option)",
+        "Other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.seniorhelpers.com/wa/spokane/",
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "detox3",
       "callFirst": true,
       "name": "Sequoia Detox Centers",
@@ -5340,6 +7470,30 @@
       "lng": -117.411
     },
     {
+      "id": "ltc-sessions-residential-care-inc",
+      "name": "Sessions Residential Care Inc",
+      "address": "22 N Adams Rd, Spokane Valley, WA 99216",
+      "phone": "(509) 922-9954",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (26 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "meal2",
       "name": "Shalom Ministries – Dining with Dignity",
       "address": "Outdoor meal sites (no permanent location) — meals prepared at the City Gate kitchen, Spokane, WA",
@@ -5398,6 +7552,29 @@
       "insurance": [
         "Free"
       ]
+    },
+    {
+      "id": "ihc-silver-steps",
+      "name": "Silver Steps",
+      "address": "Spokane Valley, WA 99216",
+      "phone": "(509) 364-1048",
+      "email": "",
+      "website": "https://www.silversteps.org/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (no accepted insurances published on website).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (no accepted insurances published on website)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.silversteps.org/",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "sr6",
@@ -5579,6 +7756,79 @@
       "category": "grief",
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.hopehavenspokane.com/survivors-of-a-loved-ones-suicide/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-south-hill-rehabilitation-and-care-center",
+      "name": "South Hill Rehabilitation and Care Center",
+      "address": "17 E 8th Avenue, Spokane, WA 99202",
+      "phone": "(509) 474-5678",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (113 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-south-hill-village-assisted-living-and-memory-care-chaser-lane",
+      "name": "South Hill Village, Assisted Living & Memory Care (Chaser Lane)",
+      "address": "3117 E Chaser Lane, Spokane, WA 99223",
+      "phone": "(509) 443-8500",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (170 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-south-hill-village-assisted-living-and-memory-care-hailee-lane",
+      "name": "South Hill Village, Assisted Living & Memory Care (Hailee Lane)",
+      "address": "5925 S Hailee Lane, Spokane, WA 99223",
+      "phone": "(509) 443-8500",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (40 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
       "lat": null,
       "lng": null
     },
@@ -6082,6 +8332,31 @@
       "sourceUrl": null
     },
     {
+      "id": "ltc-spokane-falls-care",
+      "name": "Spokane Falls Care",
+      "address": "6021 N Lidgerwood St, Spokane, WA 99208",
+      "phone": "(509) 489-3323",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (100 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "sud11",
       "callFirst": true,
       "name": "Spokane Falls Recovery Center",
@@ -6168,6 +8443,31 @@
       ]
     },
     {
+      "id": "ltc-spokane-health-and-rehabilitation",
+      "name": "Spokane Health & Rehabilitation",
+      "address": "6025 N Assembly St, Spokane, WA 99205",
+      "phone": "(509) 326-8282",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (125 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "spokane-housing-authority",
       "name": "Spokane Housing Authority",
       "address": "25 W Nora Ave, Spokane, WA 99205",
@@ -6207,6 +8507,30 @@
       "category": "pets",
       "lastVerified": null,
       "sourceUrl": null
+    },
+    {
+      "id": "ltc-spokane-memory-care-at-south-hill",
+      "name": "Spokane Memory Care at South Hill",
+      "address": "4503 S Freya Street, Spokane, WA 99223",
+      "phone": "(509) 904-1245",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (60 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "dv-spd",
@@ -6728,6 +9052,31 @@
       ]
     },
     {
+      "id": "ltc-spokane-valley-health-and-rehabilitation-of-cascadia",
+      "name": "Spokane Valley Health and Rehabilitation of Cascadia",
+      "address": "17121 E 8th Ave, Spokane Valley, WA 99016",
+      "phone": "(509) 463-5422",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (97 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Phone listed by WA DSHS: (509) 463-5422; phone listed by CMS Care Compare: (509) 924-6161. Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "fb2",
       "name": "Spokane Valley Partners Food Bank",
       "address": "10814 E. Broadway, Spokane Valley, WA 99206",
@@ -6794,15 +9143,23 @@
       "website": "https://dva.wa.gov/veterans-service-members-and-their-families/veterans-homes/spokane-veterans-home",
       "services": "Medicare- and Medicaid-certified Washington State Veterans Home providing long-term skilled nursing care for eligible veterans and qualified spouses.",
       "hours": "Call for tours & admissions hours",
-      "notes": "",
+      "notes": "Licensed skilled nursing facility (100 licensed beds). Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); WA Dept. of Veterans Affairs state veterans home (veteran eligibility applies; call to confirm); VA / LTC insurance / private pay: Call to confirm.",
       "tags": [],
-      "insurance": [],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "WA Dept. of Veterans Affairs state veterans home (veteran eligibility applies; call to confirm)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
       "featured": false,
       "category": "veterans",
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://dva.wa.gov/veterans-service-members-and-their-families/veterans-homes/spokane-veterans-home",
       "lat": null,
-      "lng": null
+      "lng": null,
+      "alsoIn": [
+        "long-term-care"
+      ]
     },
     {
       "id": "pet2",
@@ -7068,6 +9425,152 @@
       "lng": -117.402
     },
     {
+      "id": "ltc-sullivan-park-care-center",
+      "name": "Sullivan Park Care Center",
+      "address": "14820 E 4th Ave, Spokane Valley, WA 99216",
+      "phone": "(509) 922-1644",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (125 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-sullivan-park-senior-living",
+      "name": "Sullivan Park Senior Living",
+      "address": "421 S Adams Rd, Spokane Valley, WA 99216",
+      "phone": "(509) 924-5555",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (53 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-sunshine-health-and-rehab",
+      "name": "Sunshine Health & Rehab",
+      "address": "10410 E 9th Ave, Spokane Valley, WA 99206",
+      "phone": "(509) 926-3547",
+      "email": "",
+      "website": null,
+      "services": "Licensed skilled nursing facility (37 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (CMS certification: Medicare and Medicaid); Medicaid (CMS certification: Medicare and Medicaid); VA / LTC insurance / private pay: Call to confirm.",
+      "tags": [
+        "Skilled Nursing"
+      ],
+      "insurance": [
+        "Medicare (CMS certification: Medicare and Medicaid)",
+        "Medicaid (CMS certification: Medicare and Medicaid)",
+        "VA / LTC insurance / private pay: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "hhh-sunshine-home-health-care",
+      "name": "Sunshine Home Health Care",
+      "address": "10410 E 9th Ave, Spokane Valley, WA 99206",
+      "phone": "(509) 321-9050",
+      "email": "",
+      "website": "https://shfi.com/services/home-health-care/",
+      "services": "Medicare-certified home health agency (CMS) + WA DOH in-home services license.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicare (Medicare-certified home health agency per CMS Care Compare); Medicaid / other insurers: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Medicare (Medicare-certified home health agency per CMS Care Compare)",
+        "Medicaid / other insurers: Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://shfi.com/services/home-health-care/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-sunshine-on-raymond-llc",
+      "name": "Sunshine on Raymond LLC",
+      "address": "1011 S Raymond Rd, Spokane Valley, WA 99206",
+      "phone": "(509) 321-9054",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (71 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-sunshine-terrace",
+      "name": "Sunshine Terrace",
+      "address": "10410 E 9th Ave, Spokane Valley, WA 99206",
+      "phone": "(509) 892-4342",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (137 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "teamchild-spokane-office",
       "name": "TeamChild — Spokane Office",
       "address": "35 W Main Ave, Suite 316, Spokane, WA 99201",
@@ -7159,9 +9662,12 @@
       "website": "https://www.arc-spokane.org/contact-us",
       "services": "Advocacy, independent living support, community inclusion programs, parent-to-parent resources, and guardianship services for people with intellectual and developmental disabilities and their families.",
       "hours": "Call for hours",
-      "notes": "",
+      "notes": "In-home services: WA DOH-licensed in-home services agency and DDA Supported Living provider. Payment / Insurance: DDA Core waiver (site: Supported Living requires DDA Core III waiver and DDA case manager referral); Other payment types: Call to confirm.",
       "tags": [],
-      "insurance": [],
+      "insurance": [
+        "DDA Core waiver (site: Supported Living requires DDA Core III waiver and DDA case manager referral)",
+        "Other payment types: Call to confirm"
+      ],
       "featured": false,
       "category": "disability",
       "lastVerified": "2026-12-18",
@@ -7169,8 +9675,33 @@
       "lat": null,
       "lng": null,
       "alsoIn": [
-        "financial"
+        "financial",
+        "in-home-care"
       ]
+    },
+    {
+      "id": "ltc-the-blair-house",
+      "name": "The Blair House",
+      "address": "W 2718 Sinto Ave, Spokane, WA 99201",
+      "phone": "(509) 327-6133",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (12 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "meal7",
@@ -7187,6 +9718,54 @@
       "category": "meals",
       "sourceUrl": "https://sfcc.spokane.edu/For-Our-Students/Student-Resources/Mosaic/Community-Resource-Directory/Clothing-Food-Household-Resources",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "id": "ltc-the-cottages-of-spokane",
+      "name": "The Cottages of Spokane",
+      "address": "6930 N Nevada St, Spokane, WA 99208",
+      "phone": "(509) 816-1900",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (80 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-the-grand-at-spokane",
+      "name": "The Grand at Spokane",
+      "address": "5401 S Regal St, Spokane, WA 99223",
+      "phone": "(509) 506-5006",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (153 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "d5",
@@ -7314,6 +9893,76 @@
       "category": "reentry",
       "lastVerified": "2026-12-18",
       "sourceUrl": "https://www.wsba.org/connect-serve/pro-bono-public-service/qlsp-directory",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-touchmark-home-care-touchmark-on-south-hill",
+      "name": "Touchmark Home Care (Touchmark on South Hill)",
+      "address": "2929 S Waterford Dr, Spokane, WA 99203",
+      "phone": "(509) 536-2929",
+      "email": "",
+      "website": "https://www.touchmark.com/senior-living/wa/spokane/south-hill/",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm (no accepted insurances published on website).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Call to confirm (no accepted insurances published on website)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.touchmark.com/senior-living/wa/spokane/south-hill/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "hhh-touchmark-home-health-touchmark-on-south-hill",
+      "name": "Touchmark Home Health (Touchmark on South Hill)",
+      "address": "2929 S Waterford Dr, Spokane, WA 99203",
+      "phone": "(509) 536-2929",
+      "email": "",
+      "website": "https://www.touchmark.com/senior-living/wa/spokane/south-hill/",
+      "services": "WA DOH licensed in-home services agency - home health (not found in CMS Care Compare Oct 2026 file).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Call to confirm.",
+      "tags": [
+        "Home Health"
+      ],
+      "insurance": [
+        "Call to confirm"
+      ],
+      "featured": false,
+      "category": "home-health-hospice",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.touchmark.com/senior-living/wa/spokane/south-hill/",
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-touchmark-on-south-hill",
+      "name": "Touchmark On South Hill",
+      "address": "S 2999 Waterford Dr, Spokane, WA 99203",
+      "phone": "(509) 536-2929",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (155 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
       "lat": null,
       "lng": null
     },
@@ -7461,6 +10110,30 @@
       "sourceUrl": null
     },
     {
+      "id": "ltc-trustwell-living-at-ridgeview-place",
+      "name": "Trustwell Living at Ridgeview Place",
+      "address": "12903 E Mission Ave, Spokane Valley, WA 99216",
+      "phone": "(509) 927-7176",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (67 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "shelter9",
       "name": "Truth Ministries Shelter",
       "address": "1910 E. Sprague, Spokane, WA 99202",
@@ -7504,6 +10177,30 @@
       ],
       "lastVerified": null,
       "sourceUrl": null
+    },
+    {
+      "id": "ltc-unified-residential-care",
+      "name": "Unified Residential Care",
+      "address": "122 N University Rd, Spokane Valley, WA 99206",
+      "phone": "(509) 413-2598",
+      "email": "",
+      "website": null,
+      "services": "Licensed enhanced services facility (16 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Service Facility); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Enhanced Services Facility"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Service Facility)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "d2",
@@ -7658,6 +10355,30 @@
       "sourceUrl": null
     },
     {
+      "id": "ltc-upriver-place-inc",
+      "name": "Upriver Place Inc",
+      "address": "9111 E Upriver Dr, Spokane Valley, WA 99206",
+      "phone": "(509) 290-6506",
+      "email": "",
+      "website": null,
+      "services": "Licensed enhanced services facility (8 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Service Facility); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Enhanced Services Facility"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Service Facility)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "va-caregiver-support-line",
       "name": "VA Caregiver Support Line",
       "address": "Nationwide / Connects to Spokane VA",
@@ -7753,6 +10474,54 @@
       "sourceUrl": null
     },
     {
+      "id": "ltc-valley-house",
+      "name": "Valley House",
+      "address": "401 S Eastern Rd, Spokane Valley, WA 99212",
+      "phone": "(509) 953-8199",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (37 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-valley-residential-care-inc",
+      "name": "Valley Residential Care Inc",
+      "address": "14106 E 3rd Ave, Spokane Valley, WA 99216",
+      "phone": "(509) 590-5581",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (28 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "dv-vanessa-behan",
       "name": "Vanessa Behan Crisis Nursery",
       "address": "",
@@ -7842,6 +10611,56 @@
       "category": "pets",
       "lastVerified": null,
       "sourceUrl": null
+    },
+    {
+      "id": "ltc-vineyard-park-at-south-hill",
+      "name": "Vineyard Park at South Hill",
+      "address": "3319 E 57th Ave, Spokane, WA 99223",
+      "phone": "(509) 443-1944",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (128 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care; Specialized Dementia Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living SOW; Enhanced Adult Residential Care; Specialized Dementia Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ihc-visiting-angels-spokane-valley",
+      "name": "Visiting Angels - Spokane Valley",
+      "address": "708 N Argonne Rd, Suite 8A, Spokane Valley, WA 99212",
+      "phone": "(509) 922-1141",
+      "email": "",
+      "website": "https://www.visitingangels.com/spokane/about-us",
+      "services": "WA DOH-licensed in-home services agency - home care.",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Private pay; Long-term care insurance; VA benefits; Does NOT accept Medicare or Medicaid (site).",
+      "tags": [
+        "In-Home Care"
+      ],
+      "insurance": [
+        "Private pay",
+        "Long-term care insurance",
+        "VA benefits",
+        "Does NOT accept Medicare or Medicaid (site)"
+      ],
+      "featured": false,
+      "category": "in-home-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://www.visitingangels.com/spokane/about-us",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "shelter2",
@@ -8102,6 +10921,29 @@
       "category": "vitaldocs",
       "lastVerified": null,
       "sourceUrl": null
+    },
+    {
+      "id": "ltc-wa-dshs-adult-family-home-locator",
+      "name": "WA DSHS Adult Family Home Locator",
+      "address": "Online lookup tool (statewide)",
+      "phone": "See website",
+      "email": "",
+      "website": "https://fortress.wa.gov/dshs/adsaapps/lookup/AFHAdvLookup.aspx",
+      "services": "Official Washington State DSHS search tool for licensed adult family homes, including Spokane and Spokane Valley, with disclosure forms and inspection reports.",
+      "hours": "Call for hours",
+      "notes": "Adult family homes are not listed one by one in this app. A separate printable list, \"Spokane_Adult_Family_Homes_Directory_2026-12-19.pdf\" (624 licensed Spokane and Spokane Valley adult family homes, from WA DSHS data updated Dec 17, 2026), is saved in the Spokane Resource Bridge GitHub repository. Use the live DSHS locator for current listings and bed availability. Payment / Insurance: varies by home; many homes have a DSHS Medicaid contract. Call to confirm.",
+      "tags": [
+        "Adult Family Homes"
+      ],
+      "insurance": [
+        "Varies by home; call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": "https://fortress.wa.gov/dshs/adsaapps/lookup/AFHAdvLookup.aspx",
+      "lat": null,
+      "lng": null
     },
     {
       "id": "wa-opd-parents-representation-program",
@@ -8367,6 +11209,30 @@
       "lng": null
     },
     {
+      "id": "ltc-wedgewood-park-senior-living",
+      "name": "Wedgewood Park Senior Living",
+      "address": "302 E Wedgewood Ave, Spokane, WA 99208",
+      "phone": "(253) 475-4707",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (100 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: No Medicaid contract listed by DSHS; Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "No Medicaid contract listed by DSHS",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
       "id": "west-central-abbey-community-meal-soup-kitchen",
       "name": "West Central Abbey — Community Meal / Soup Kitchen",
       "address": "1832 W Dean Ave, Spokane, WA 99201",
@@ -8454,6 +11320,78 @@
       "alsoIn": [
         "clothing"
       ]
+    },
+    {
+      "id": "ltc-westview-residential-care-inc",
+      "name": "Westview Residential Care Inc",
+      "address": "1115 E Westview Ct, Spokane, WA 99218",
+      "phone": "(509) 218-7046",
+      "email": "",
+      "website": null,
+      "services": "Licensed enhanced services facility (16 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Enhanced Service Facility); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Enhanced Services Facility"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Enhanced Service Facility)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-whitehouse-inc",
+      "name": "Whitehouse Inc",
+      "address": "1534 N Cedar St, Spokane, WA 99201",
+      "phone": "(509) 328-0700",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (33 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Adult Residential Care; Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "ltc-willow-grove",
+      "name": "Willow Grove",
+      "address": "1620 E Mead St, Spokane, WA 99218",
+      "phone": "(509) 467-1135",
+      "email": "",
+      "website": null,
+      "services": "Licensed assisted living / residential care facility (25 licensed beds).",
+      "hours": "Call for hours",
+      "notes": "Payment / Insurance: Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care); Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm.",
+      "tags": [
+        "Assisted Living"
+      ],
+      "insurance": [
+        "Medicaid (DSHS-contracted: Assisted Living Services ECS; Enhanced Adult Residential Care)",
+        "Medicare does not cover assisted living/residential room & board (general rule); other payment types: Call to confirm"
+      ],
+      "featured": false,
+      "category": "long-term-care",
+      "lastVerified": "2026-12-19",
+      "sourceUrl": null,
+      "lat": null,
+      "lng": null
     },
     {
       "id": "meal4",
