@@ -5,7 +5,7 @@
   "call211": {
     "phone": "211",
     "label": "Call 211",
-    "detail": "Dial 211 · Text \"211WAOD\" to 898211 · Available 24/7",
+    "detail": "Dial 211 · Text \"211WAOD\" (Washington 211 On-Demand) to 898211 · Available 24/7",
     "smsNumber": "898211",
     "smsBody": "211WAOD"
   },
@@ -3729,7 +3729,7 @@
       "address": "Statewide (Spokane region served)",
       "phone": "211",
       "website": "https://wa211.org",
-      "services": "Free, confidential referrals to rent, utility, emergency cash, food, and local aid programs. Matches callers to programs with current available funding. Available by phone, text (text '211WAOD' to 898211), and online.",
+      "services": "Free, confidential referrals to rent, utility, emergency cash, food, and local aid programs. Matches callers to programs with current available funding. Available by phone, text (text '211WAOD' (Washington 211 On-Demand) to 898211), and online.",
       "hours": "24/7 by phone · wa211.org online anytime",
       "notes": "Best single starting point — which agencies have money changes constantly. 211 has real-time availability data. Also reachable at 1-877-211-9274.",
       "tags": [

@@ -478,7 +478,8 @@
     const info = state.data.call211 || {};
     const smsDigits = String(info.smsNumber || '').replace(/\D/g, '');
     const sms = smsDigits ? 'sms:' + smsDigits + (info.smsBody ? '?body=' + encodeURIComponent(info.smsBody) : '') : '';
-    const call211 = '<section class="info-card"><h2>Not sure where to start?</h2><p>' + esc(info.detail || 'Call 211 for local resource navigation.') + '</p><div class="stack"><a class="btn primary" href="' + esc(telHref(info.phone || '211')) + '">' + esc(info.label || 'Call 211') + '</a>' + (sms ? '<a class="btn" href="' + esc(sms) + '">Text ' + esc(info.smsBody || '211') + '</a>' : '') + '</div></section>';
+    const smsLabel = info.smsBody === '211WAOD' ? '211WAOD (Washington 211 On-Demand)' : (info.smsBody || '211');
+    const call211 = '<section class="info-card"><h2>Not sure where to start?</h2><p>' + esc(info.detail || 'Call 211 for local resource navigation.') + '</p><div class="stack"><a class="btn primary" href="' + esc(telHref(info.phone || '211')) + '">' + esc(info.label || 'Call 211') + '</a>' + (sms ? '<a class="btn" href="' + esc(sms) + '">Text ' + esc(smsLabel) + '</a>' : '') + '</div></section>';
     return '<div data-view="home"><h1>Find help in Spokane</h1>' +
       (updated ? '<p class="updated">Directory updated ' + esc(updated) + '</p>' : '') +
       '<p class="lead">Shelter, food, treatment, and other local help. Free. No account. Nothing you do here is tracked.</p>' +
