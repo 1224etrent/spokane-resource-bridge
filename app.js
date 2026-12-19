@@ -32,7 +32,7 @@
     },
     {
       title: 'Search, filter, or check meals',
-      body: 'The directory can be searched and filtered. Meals Today groups meal listings by the day written in their hours. It does not guess who is open right now.'
+      body: 'Search or filter the directory to find what you need. Meals Today groups meal listings by the days listed in their hours. Call ahead to confirm a site is open.'
     },
     {
       title: 'Guides, and your home screen',
@@ -463,7 +463,7 @@
   function orgLinkCard(id, blurb) {
     const org = orgById(id);
     if (!org) return '';
-    return '<a class="guide-org" href="#/org/' + esc(id) + '"><span class="kicker">In the directory</span><span class="name">' + esc(org.name) + '</span><span class="blurb fine">' + esc(blurb) + '</span></a>';
+    return '<a class="guide-org" href="#/org/' + esc(id) + '"><span class="kicker">' + esc(categoryName(org.category) || 'In the directory') + '</span><span class="name">' + esc(org.name) + '</span><span class="blurb fine">' + esc(blurb) + '</span></a>';
   }
 
   function homeView() {
@@ -507,7 +507,7 @@
     }).join('');
     const active = state.query || state.category !== 'all' || state.filters.lowBarrier || state.filters.allDay || state.filters.families || state.filters.weekends;
     const cards = list.map(cardHtml).join('') || '<p class="panel">No listings match. Clear a filter or try a different word.</p>';
-    return '<div data-view="directory"><h1>Resource Directory</h1><a class="btn primary guide-entry" href="#/guides">Help Guides &amp; Info</a><p class="fine">Apple Health, ID, food stamps, Narcan, treatment overview, legal info, and support for family. On this device. No tracking.</p>' +
+    return '<div data-view="directory"><h1>Resource Directory</h1><a class="btn primary guide-entry" href="#/guides">Help Guides &amp; Info</a><p class="fine">Guides for Apple Health, ID, food stamps, Narcan, MAT, legal info, and family support. Available offline. No tracking.</p>' +
       searchForm() +
       '<label class="select-label" for="category">Category</label><select id="category">' + options + '</select>' +
       '<div class="filters"><div class="chips" role="group" aria-label="Filters">' + chips + '</div></div>' +
@@ -555,20 +555,20 @@
       const parts = ['Breakfast', 'Lunch', 'Dinner'].filter(function (part) {
         return new RegExp(part, 'i').test((item.org.services || '') + ' ' + (item.org.hours || ''));
       });
-      const note = item.when.call ? '<p class="fine">The hours say to call and confirm.</p>' : '';
+      const note = item.when.call ? '<p class="fine">Call to confirm the day and time.</p>' : '';
       return cardHtml(item.org).replace('</article>', (parts.length ? '<p class="badges">' + parts.map(function (part) {
         return '<span class="badge">' + part + '</span>';
       }).join('') + '</p>' : '') + note + '</article>');
     }).join('') || '<p class="panel">No meal listing mentions this day. Try All, or call 211 if you need food help.</p>';
-    return '<div data-view="meals"><h1>Meals Today</h1><p class="lead">' + esc(heading) + '. Days come from the hours text in the directory. This is not a live open or closed check. Call before you go.</p><div class="pills" role="group" aria-label="Day of week">' + pills + '</div>' + cards + '</div>';
+    return '<div data-view="meals"><h1>Meals Today</h1><p class="lead">' + esc(heading) + '. Days are based on the hours listed in the directory, not a live check of who is open. Call before you go.</p><div class="pills" role="group" aria-label="Day of week">' + pills + '</div>' + cards + '</div>';
   }
 
   const GUIDE_LIST = [
     ['apple-health', 'How to Get Apple Health', 'Washington Medicaid, and local places that can help you start.'],
     ['replace-id', 'How to Replace an ID or Birth Certificate', 'Local offices that help with ID and vital records.'],
     ['snap', 'How to Apply for Food Stamps / SNAP', 'Basic Food in Washington, and who can help with the application.'],
-    ['narcan', 'Where to Get Free Narcan', 'Directory listings that say they offer Narcan at no cost. No medical advice.'],
-    ['mat', 'Suboxone & Methadone (MAT) Overview', 'Plain-language information. Not a recommendation or a dose.'],
+    ['narcan', 'Where to Get Free Narcan', 'Local places that offer free Narcan. No medical advice.'],
+    ['mat', 'Suboxone & Methadone (MAT) Overview', 'Local MAT providers in plain language. Not medical advice.'],
     ['rights', 'Official Rights & Legal Info', 'Legal aid and official help. Not legal advice.'],
     ['family', 'Guide for Family & Loved Ones', 'Support for people who care about someone using drugs or alcohol.']
   ];
@@ -577,7 +577,7 @@
     const links = GUIDE_LIST.map(function (guide) {
       return '<a class="guide-link" href="#/guides/' + guide[0] + '"><strong>' + esc(guide[1]) + '</strong><span class="fine">' + esc(guide[2]) + '</span></a>';
     }).join('');
-    return '<div data-view="guides"><h1>Help Guides &amp; Info</h1><p class="lead">Seven pages saved in this app. They work offline, collect nothing, and give no medical advice.</p>' + pdfDownload() + links + soberBlock() + '</div>';
+    return '<div data-view="guides"><h1>Help Guides &amp; Info</h1><p class="lead">Seven guides saved in this app. They work offline, collect no information, and do not give medical advice.</p>' + pdfDownload() + links + soberBlock() + '</div>';
   }
 
   function soberBlock() {
@@ -618,13 +618,13 @@
   function idGuide() {
     return '<p>Replacing an ID or a birth certificate usually means more than one office. You do not have to sort that out alone.</p><p>This list comes from the directory. It does not collect your documents or your name.</p><h2>Start here</h2>' +
       orgLinkCard('cat-sud', 'Compassionate Addiction Treatment can help with an ID or a birth certificate if you sign up for services.') +
-      orgLinkCard('cat-housing', 'The same organization’s housing team lists help with an ID, a birth certificate, and a Social Security card for people who are unhoused in Spokane County and sign up.') +
+      orgLinkCard('cat-housing', 'Compassionate Addiction Treatment’s housing team helps unhoused people in Spokane County who sign up for services get an ID, a birth certificate, and a Social Security card.') +
       '<h2>Other local offices in the directory</h2>' +
       orgLinkCard('vd1', 'Spokane Resource Center brings several kinds of document help into one place.') +
-      orgLinkCard('vd2', 'Spokane Regional Health District vital records issues Washington birth certificates. The listing describes fee waivers when a provider requests them.') +
-      orgLinkCard('vd5', 'Washington Department of Health fee-waived birth certificates. The listing says a provider sends the request. It is not a walk-in counter.') +
-      orgLinkCard('vd4', 'Washington Department of Licensing for a state ID or driver license. The listing says to use dol.wa.gov for the nearest office.') +
-      orgLinkCard('vd3', 'Social Security Administration for a replacement Social Security card. The listing says an appointment is required.') +
+      orgLinkCard('vd2', 'The Spokane Regional Health District vital records office issues Washington birth certificates. Fees may be waived when a provider requests it.') +
+      orgLinkCard('vd5', 'Washington Department of Health handles fee-waived birth certificates. A provider sends the request; this is not a walk-in office.') +
+      orgLinkCard('vd4', 'Washington Department of Licensing issues state IDs and driver licenses. Visit dol.wa.gov to find the nearest office.') +
+      orgLinkCard('vd3', 'The Social Security Administration issues replacement Social Security cards. An appointment is required.') +
       '<p>Call before you go. Fees and rules change. This app cannot tell you which papers an office will ask for.</p>';
   }
 
@@ -633,46 +633,48 @@
       orgLinkCard('u4', 'Washington Connection is the official online application for Basic Food and other benefits.') +
       orgLinkCard('u3', 'DSHS Spokane Community Services Office offers in-person help with Basic Food (SNAP).') +
       orgLinkCard('fa4', 'DSHS also lists SNAP food benefits along with cash assistance and Apple Health.') +
-      orgLinkCard('u5', 'Second Harvest Basic Food Outreach can help you find out if you may qualify. The listing says food is not handed out at the warehouse.') +
+      orgLinkCard('u5', 'Second Harvest Basic Food Outreach can help you find out if you may qualify. Food is not handed out at the warehouse.') +
       '<p>Official site: ' + extLink('https://www.washingtonconnection.org', 'washingtonconnection.org') + '</p><p>A case worker decides eligibility. This app cannot.</p>';
   }
 
   function narcanGuide() {
     const ids = ['narc1', 'cat-sud', 'narc2', 'narc3', 'narc4', 'narc5'];
     const blurbs = {
-      narc1: 'The directory lists free Narcan kits on this CAT Spokane listing. Call to confirm hours.',
-      'cat-sud': 'The main Compassionate Addiction Treatment listing also says free Narcan is available.',
-      narc2: 'The Spokane Regional Health District listing says free Narcan is available at syringe services.',
-      narc3: 'Street outreach. The listing says to call for current locations. No street address is shown.',
-      narc4: 'Mail order for Washington residents, from the directory listing. No street address is shown.',
-      narc5: 'The listing says Apple Health can cover Narcan at participating pharmacies. There is no single street address.'
+      narc1: 'CAT Spokane offers free Narcan kits. Call to confirm hours.',
+      'cat-sud': 'Compassionate Addiction Treatment also offers free Narcan.',
+      narc2: 'Spokane Regional Health District offers free Narcan through its syringe services program.',
+      narc3: 'Street outreach across Spokane. Call for current outreach locations.',
+      narc4: 'Free Narcan mailed to Washington residents.',
+      narc5: 'Apple Health covers Narcan at participating pharmacies.'
     };
-    return '<div class="disclaimer"><p><strong>No medical advice.</strong> This app does not explain how to use Narcan (naloxone), what dose to take, or what to do in an overdose. It only lists places from the Spokane directory that say they offer it at no cost.</p></div><p>Hours change. Open the listing and call before you go. If someone is in immediate danger, call <a href="tel:911">911</a>.</p>' +
+    return '<div class="disclaimer"><p><strong>No medical advice.</strong> This page only lists places in Spokane that offer Narcan (naloxone) at no cost. For questions about Narcan, ask the staff where you get it or a licensed health care provider. In an emergency, call <a href="tel:911">911</a>.</p></div><p>Hours change. Open the listing and call before you go.</p>' +
       ids.map(function (id) { return orgLinkCard(id, blurbs[id]); }).join('');
   }
 
   function matGuide() {
     const others = (state.data.organizations || [])
-      .filter(function (org) { return org.category === 'mat' && org.id !== 'cat-mat'; })
+      .filter(function (org) { return org.category === 'mat' && org.id !== 'cat-mat' && org.id !== 'cat-sud'; })
       .sort(function (a, b) { return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }); });
-    return '<div class="disclaimer"><p><strong>No medical advice.</strong> This page does not recommend a medicine, a dose, or a program. Only a medical provider can do that.</p></div><p>MAT (medication-assisted treatment) means a clinic uses medicine together with counseling and other support for opioid addiction. Two names people in Spokane often hear are Suboxone (a brand of buprenorphine) and methadone. Hearing a name is not a reason to start, stop, or change a medicine.</p><h2>Compassionate Addiction Treatment</h2>' +
-      orgLinkCard('cat-sud', 'The main listing includes a walk-in MAT program. Tap for the phone number and the hours they published.') +
-      orgLinkCard('cat-mat', 'A second listing for that same organization’s MAT walk-in clinic.') +
-      '<h2>Other MAT listings</h2><p>These directory listings say they offer this kind of care. This app does not rank them or tell you which one to choose.</p>' +
-      others.map(function (org) {
-        return orgLinkCard(org.id, 'Open the listing for the phone number, hours, and services they published.');
-      }).join('');
+    const cat = orgById('cat-mat');
+    const catButton = cat ? '<div class="stack mat-buttons"><a class="btn primary" href="#/org/cat-mat">' + esc(cat.name) + '</a></div>' : '';
+    const otherButtons = others.map(function (org) {
+      return '<a class="btn mat-other" href="#/org/' + esc(org.id) + '">' + esc(org.name) + '</a>';
+    }).join('');
+    return '<div class="disclaimer"><p><strong>No medical advice.</strong> This page lists local MAT providers. It does not recommend any medication or program. Talk with a licensed medical provider about your options.</p></div><p>MAT (medication-assisted treatment) is care in which a clinic combines medication with counseling and other support for opioid use disorder. Two names people in Spokane often hear are Suboxone (a brand of buprenorphine) and methadone.</p><h2>Compassionate Addiction Treatment — Recommended First Steps</h2>' +
+      catButton +
+      '<h2>Other MAT providers in Spokane</h2><p>These local providers also offer MAT. Open a listing for the phone number, hours, and services.</p><div class="stack mat-buttons">' +
+      otherButtons + '</div>';
   }
 
   function rightsGuide() {
     const blurbs = {
-      la2: 'Statewide phone line for civil legal questions. The listing says this is the best first call.',
-      la1: 'Northwest Justice Project office in Spokane. The listing says to start with the CLEAR hotline before a visit.',
+      la2: 'Statewide phone line for civil legal questions. A good place to start.',
+      la1: 'Northwest Justice Project office in Spokane. Start with the CLEAR hotline before visiting.',
       la3: 'A phone line for eviction defense screening.',
-      la4: 'Tenant clinics in the Spokane area. The listing says the schedule can change.',
+      la4: 'Tenant clinics in the Spokane area. Schedules can change, so check ahead.',
       la5: 'Mediation when people are in a dispute and want a path besides court.',
-      la6: 'More mediation help. The listing says to ask what it costs.',
-      la7: 'Help with vacating or sealing some criminal records. The listing says intake is online.'
+      la6: 'Additional mediation services. Ask about fees when you contact them.',
+      la7: 'Help vacating or sealing some criminal records. Intake is online.'
     };
     return '<div class="disclaimer"><p><strong>Not legal advice.</strong> Laws change. These links point you to legal aid or an official page. This app cannot tell you what the law means for your case.</p></div>' +
       ['la2', 'la1', 'la3', 'la4', 'la5', 'la6', 'la7'].map(function (id) { return orgLinkCard(id, blurbs[id]); }).join('') +
@@ -689,10 +691,10 @@
       return '<li><p><strong>' + extLink(meeting.url, meeting.name) + '</strong>' + phoneHtml + '</p><p>' + esc(meeting.description || '') + '</p></li>';
     }).join('');
     return '<p>If someone you love is using drugs or alcohol, you deserve support too. You did not cause their addiction, and you do not have to figure this out by yourself.</p><p>This page is information and links. It is not counseling and it is not medical advice.</p><p>If you are in danger, call <a href="tel:911">911</a>. If you need someone to talk with right now, call or text 988 at the top of this app.</p><h2>Local listings</h2>' +
-      orgLinkCard('sud14', 'Passages Family Support includes family support along with their other services.') +
-      orgLinkCard('peer3', 'Passages peer support. The listing includes family support.') +
-      orgLinkCard('mh6', 'NAMI Spokane offers information and groups for people with mental health conditions and their families. The listing says it is free.') +
-      '<h2>Meetings for family and loved ones</h2><p>These schedules belong to the groups, not to this app. A link opens their website. Al-Anon is for friends and family. It is separate from Alcoholics Anonymous.</p><ul class="meetings">' + items + '</ul>';
+      orgLinkCard('sud14', 'Passages Family Support offers support for families and loved ones of people in recovery.') +
+      orgLinkCard('peer3', 'Passages peer support, which also offers support for families.') +
+      orgLinkCard('mh6', 'NAMI Spokane offers free information and groups for people with mental health conditions and their families.') +
+      '<h2>Meetings for family and loved ones</h2><p>Each link opens the group’s own website for current meeting schedules. Al-Anon is for friends and family. It is separate from Alcoholics Anonymous.</p><ul class="meetings">' + items + '</ul>';
   }
 
   function detailsText(org) {
@@ -791,7 +793,7 @@
       (updated ? '<p class="updated">Directory updated ' + esc(updated) + '</p>' : '') +
       pdfDownload() +
       shareCard() +
-      '<section class="panel"><h2>No data collection</h2><p>This web app does not use analytics, tracking, cookies, or accounts. It does not ask for your location. The organization list is a public file. Optional notes — the welcome tour and a Sober Days start date — stay in local storage on this device only.</p><p>The only message we can receive is an email you choose to send from your own email app.</p><p><a href="./privacy.html">Privacy policy</a></p></section>' +
+      '<section class="panel"><h2>No data collection</h2><p>This web app does not use analytics, tracking, cookies, or accounts. It does not ask for your location. The organization list is a public file. Two optional items stay in local storage on this device only: whether you have finished the welcome tour, and a Sober Days start date.</p><p>The only message we can receive is an email you choose to send from your own email app.</p><p><a href="./privacy.html">Privacy policy</a></p></section>' +
       '<section class="panel"><h2>Install on iPhone</h2><p>In Safari, tap Share, then Add to Home Screen.</p><p class="fine">After that, the icon opens like an app and the directory can still be read offline.</p></section>' +
       '<div class="stack"><a class="btn" href="#/guides">Help Guides &amp; Info</a><a class="btn" href="#/guides" data-action="show-sober">Sober Days counter</a><button type="button" class="btn" data-action="tour-replay">Replay welcome tour</button></div>' +
       suggestBlock() +
