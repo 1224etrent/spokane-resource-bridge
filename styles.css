@@ -277,7 +277,46 @@ select {
 
 .email-fallback .btn { width: 100%; }
 
-.jumps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.2rem 0 1rem; }
+.jumps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.2rem 0 0.7rem; }
+
+.fav-home-wrap { margin: 0 0 1rem; }
+
+.fav-home { width: 100%; }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.card-top .cat-label { margin: 0; flex: 1; min-width: 0; }
+
+.card-top .kicker { margin: 0.35rem 0 0; flex: 1; }
+
+.fav-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--elev);
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fav-btn[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
 
 .jump {
   display: flex;
@@ -427,6 +466,24 @@ select {
   text-decoration: none;
   color: var(--ink);
 }
+
+.guide-org {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.guide-org-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.guide-org:hover .name { text-decoration: underline; }
 
 .guide-link strong { font-size: 1.02rem; }
 
