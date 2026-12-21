@@ -555,16 +555,13 @@
     const sms = smsDigits ? 'sms:' + smsDigits + (info.smsBody ? '?body=' + encodeURIComponent(info.smsBody) : '') : '';
     const smsLabel = info.smsBody === '211WAOD' ? '211WAOD (Washington 211 On-Demand)' : (info.smsBody || '211');
     const call211 = '<section class="info-card"><h2>Not sure where to start?</h2><p>' + esc(info.detail || 'Call 211 for local resource navigation.') + '</p><div class="stack"><a class="btn primary" href="' + esc(telHref(info.phone || '211')) + '">' + esc(info.label || 'Call 211') + '</a>' + (sms ? '<a class="btn" href="' + esc(sms) + '">Text ' + esc(smsLabel) + '</a>' : '') + '</div></section>';
-    const favCount = favoriteOrgs().length;
-    const favLabel = '★ Favorites' + (favCount > 0 ? ' (' + favCount + ')' : '');
     return '<div data-view="home"><h1>Find help in Spokane</h1>' +
       (updated ? '<p class="updated">Directory updated ' + esc(updated) + '</p>' : '') +
       '<p class="lead">Shelter, food, treatment, and other local help. Free. No account. Nothing you do here is tracked.</p>' +
       searchForm() +
-      '<div class="jumps"><a class="jump" href="#/meals"><strong>Meals Today</strong><span>Meal listings by day</span></a><a class="jump" href="#/directory" data-action="show-all"><strong>Resource Directory</strong><span>' + state.data.organizations.length + ' places</span></a></div>' +
-      '<p class="fav-home-wrap"><a class="btn primary fav-home" href="#/favorites">' + favLabel + '</a></p>' +
-      '<section class="front-tools" aria-label="Paper copy and listing feedback">' + pdfDownload() + suggestBlock() + '</section>' +
-      '<h2>Categories</h2><div class="grid">' + cards + '</div>' + call211 + '</div>';
+      '<div class="jumps"><a class="jump" href="#/meals"><strong>Meals Today</strong><span>Meal listings by day</span></a><a class="jump" href="#/directory" data-action="show-all"><strong>Resource Directory</strong><span>' + state.data.organizations.length + ' places</span></a><a class="jump" href="#/guides"><strong>Help Guides</strong><span>Apple Health, ID, food stamps</span></a><a class="jump" href="' + esc(telHref(info.phone || '211')) + '"><strong>Call 211</strong><span>Local resource navigation</span></a></div>' +
+      '<h2>Categories</h2><div class="grid">' + cards + '</div>' + call211 +
+      suggestBlock() + '</div>';
   }
 
   function directoryView() {
@@ -586,6 +583,7 @@
     const active = state.query || state.category !== 'all' || state.filters.lowBarrier || state.filters.allDay || state.filters.families || state.filters.weekends;
     const cards = list.map(cardHtml).join('') || '<p class="panel">No listings match. Clear a filter or try a different word.</p>';
     return '<div data-view="directory"><h1>Resource Directory</h1><a class="btn primary guide-entry" href="#/guides">Help Guides &amp; Info</a><p class="fine">Guides for Apple Health, ID, food stamps, Narcan, MAT, legal info, and family support. Available offline. No tracking.</p>' +
+      pdfDownload() +
       searchForm() +
       '<label class="select-label" for="category">Category</label><select id="category">' + options + '</select>' +
       '<div class="filters"><div class="chips" role="group" aria-label="Filters">' + chips + '</div></div>' +
@@ -882,7 +880,7 @@
   }
 
   function pdfDownload() {
-    return '<section class="panel"><h2>Printable directory</h2><p>A 108-page PDF for caseworkers, libraries, and anyone who wants a paper copy. Download it here, or print it. A separate Adult Family Homes PDF is also saved in this app.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-18.pdf" download>Download Printable PDF Directory (108 pages)</a><a class="btn" href="./Spokane_Adult_Family_Homes_Directory_2026-12-19.pdf" download>Download Adult Family Homes PDF</a></div></section>';
+    return '<section class="panel" id="printable-pdfs"><h2>Printable PDFs</h2><p>Download a paper copy of the directory, or the separate Adult Family Homes list.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-18.pdf" download>Download Printable PDF Directory (108 pages)</a><a class="btn" href="./Spokane_Adult_Family_Homes_Directory_2026-12-19.pdf" download>Download Adult Family Homes PDF</a></div></section>';
   }
 
   function offlineNoticeEl() {
@@ -995,7 +993,7 @@
     document.getElementById('main').innerHTML = viewHtml();
     document.title = titleFor();
     const current = route();
-    const tab = current.name === 'meals' ? 'meals' : (current.name === 'about' ? 'about' : (current.name === 'home' || current.name === 'favorites' ? 'home' : 'directory'));
+    const tab = current.name === 'meals' ? 'meals' : (current.name === 'about' ? 'about' : (current.name === 'favorites' ? 'favorites' : (current.name === 'home' ? 'home' : 'directory')));
     document.querySelectorAll('.tabs a').forEach(function (link) {
       if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

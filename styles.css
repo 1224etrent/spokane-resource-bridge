@@ -277,14 +277,7 @@ select {
 
 .email-fallback .btn { width: 100%; }
 
-.jumps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.2rem 0 0.7rem; }
-
-.fav-home-wrap { margin: 0 0 1rem; }
-
-.fav-home {
-  width: 100%;
-  position: static;
-}
+.jumps { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.2rem 0 1rem; }
 
 .card-top {
   display: flex;
@@ -614,15 +607,20 @@ select {
 .tabs-inner { display: flex; }
 
 .tabs a {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 3.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 0.15rem;
   text-decoration: none;
   color: var(--muted);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .tabs a[aria-current="page"] {
@@ -707,7 +705,8 @@ select {
 }
 
 @media (max-width: 380px) {
-  .jumps, .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .tabs a { font-size: 0.74rem; }
 }
 
 /* MAT Overview: other providers as white outlined buttons, distinct from the solid green CAT Spokane button. */
