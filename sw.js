@@ -1,6 +1,6 @@
 /* Offline shell for Spokane Resource Bridge.
    organizations.json uses network-first, then the cached copy. */
-const CACHE = 'srb-v6';
+const CACHE = 'srb-v7';
 const PRECACHE = [
   './',
   './index.html',

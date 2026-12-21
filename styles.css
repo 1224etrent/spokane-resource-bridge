@@ -637,3 +637,16 @@ select {
 @media (max-width: 380px) {
   .jumps, .grid { grid-template-columns: 1fr; }
 }
+
+/* MAT Overview: other providers as white outlined buttons, distinct from the solid green CAT Spokane button. */
+.mat-buttons { margin: 0.5rem 0 0.9rem; }
+.stack > .btn.mat-other,
+.btn.mat-other {
+  width: 100%;
+  background: #ffffff;
+  color: #14532d;
+  border: 1.5px solid #14532d;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.btn.mat-other:hover, .btn.mat-other:focus-visible { background: #f0fdf4; }
