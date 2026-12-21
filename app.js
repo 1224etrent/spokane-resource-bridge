@@ -538,7 +538,7 @@
   function orgLinkCard(id, blurb) {
     const org = orgById(id);
     if (!org) return '';
-    return '<div class="guide-org"><a class="guide-org-link" href="#/org/' + esc(id) + '"><span class="kicker">' + esc(categoryName(org.category) || 'In the directory') + '</span><span class="name">' + esc(org.name) + '</span><span class="blurb fine">' + esc(blurb) + '</span></a>' + favButton(org) + '</div>';
+    return '<div class="guide-org">' + favButton(org) + '<a class="guide-org-link" href="#/org/' + esc(id) + '"><span class="kicker">' + esc(categoryName(org.category) || 'In the directory') + '</span><span class="name">' + esc(org.name) + '</span><span class="blurb fine">' + esc(blurb) + '</span></a></div>';
   }
 
   function homeView() {
@@ -609,7 +609,7 @@
     const where = policy.show ? '<p class="fine">' + esc(policy.text) + '</p>' : '';
     const services = org.services ? '<p class="clamp">' + esc(explainAcronyms(org.services)) + '</p>' : '';
     const hours = org.hours ? '<p class="fine">' + esc(org.hours) + '</p>' : '';
-    return '<article class="card" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><div class="card-top">' + categoryPill(org) + favButton(org) + '</div><h2><a href="#/org/' + esc(org.id) + '">' + esc(org.name) + '</a></h2>' + badgeHtml(org) + services + hours + where + phone + '</article>';
+    return '<article class="card" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><div class="card-top">' + favButton(org) + categoryPill(org) + '</div><h2><a href="#/org/' + esc(org.id) + '">' + esc(org.name) + '</a></h2>' + badgeHtml(org) + services + hours + where + phone + '</article>';
   }
 
   function favoritesView() {
@@ -864,7 +864,7 @@
     const tags = org.tags || [];
     const checked = org.lastVerified ? '<p class="fine">Listing checked ' + esc(formatDate(org.lastVerified)) + '.</p>' : '';
     const source = safeHttp(org.sourceUrl || '');
-    return '<article data-view="org" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><a class="back" href="' + esc(backHref) + '">' + esc(backLabel) + '</a><div class="card-top"><p class="kicker">' + esc(categoryName(org.category)) + '</p>' + favButton(org) + '</div><h1>' + esc(org.name) + '</h1>' +
+    return '<article data-view="org" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><a class="back" href="' + esc(backHref) + '">' + esc(backLabel) + '</a><div class="card-top">' + favButton(org) + '<p class="kicker">' + esc(categoryName(org.category)) + '</p></div><h1>' + esc(org.name) + '</h1>' +
       badgeHtml(org) +
       (org.callFirst ? '<p class="call-first">Call before you go.</p>' : '') +
       (tel ? '<p><a href="' + esc(tel) + '">' + esc(org.phone) + '</a></p>' : (org.phone ? '<p>' + esc(org.phone) + '</p>' : '')) +

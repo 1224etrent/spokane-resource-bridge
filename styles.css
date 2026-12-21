@@ -281,18 +281,21 @@ select {
 
 .fav-home-wrap { margin: 0 0 1rem; }
 
-.fav-home { width: 100%; }
+.fav-home {
+  width: 100%;
+  position: static;
+}
 
 .card-top {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.45rem;
 }
 
 .card-top .cat-label { margin: 0; flex: 1; min-width: 0; }
 
-.card-top .kicker { margin: 0.35rem 0 0; flex: 1; }
+.card-top .kicker { margin: 0.55rem 0 0; flex: 1; }
 
 .fav-btn {
   flex: none;
