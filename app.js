@@ -810,7 +810,30 @@
   }
 
   function pdfDownload() {
-    return '<section class="panel"><h2>Printable directory</h2><p>A 108-page PDF for caseworkers, libraries, and anyone who wants a paper copy. Download it here, or print it.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-18.pdf" download>Download Printable PDF Directory (108 pages)</a></div></section>';
+    return '<section class="panel"><h2>Printable directory</h2><p>A 108-page PDF for caseworkers, libraries, and anyone who wants a paper copy. Download it here, or print it. A separate Adult Family Homes PDF is also saved in this app.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-18.pdf" download>Download Printable PDF Directory (108 pages)</a><a class="btn" href="./Spokane_Adult_Family_Homes_Directory_2026-12-19.pdf" download>Download Adult Family Homes PDF</a></div></section>';
+  }
+
+  function offlineNoticeEl() {
+    let el = document.getElementById('offline-notice');
+    if (el) return el;
+    const chrome = document.querySelector('.chrome-inner');
+    if (!chrome) return null;
+    el = document.createElement('p');
+    el.id = 'offline-notice';
+    el.className = 'offline-notice';
+    el.setAttribute('role', 'status');
+    el.hidden = true;
+    el.textContent = 'You are offline. You are viewing the saved Spokane Resource Bridge directory on this device.';
+    chrome.appendChild(el);
+    return el;
+  }
+
+  function syncOfflineNotice() {
+    const el = offlineNoticeEl();
+    if (!el) return;
+    const offline = navigator.onLine === false;
+    el.hidden = !offline;
+    if (offline) announce('You are offline. You are viewing the saved Spokane Resource Bridge directory on this device.');
   }
 
   function shareCard() {
@@ -1137,6 +1160,8 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
     document.getElementById('main').focus();
   });
+  window.addEventListener('online', syncOfflineNotice);
+  window.addEventListener('offline', syncOfflineNotice);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -1144,5 +1169,6 @@
     });
   }
 
+  syncOfflineNotice();
   load();
 })();

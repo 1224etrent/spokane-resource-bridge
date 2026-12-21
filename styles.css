@@ -151,6 +151,18 @@ main,
 
 .crisis-note a { font-weight: 700; }
 
+.offline-notice {
+  margin: 0 1rem 0.7rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--calm-bg);
+  color: var(--calm-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.offline-notice[hidden] { display: none; }
+
 main { padding: 1rem 1rem 2rem; }
 
 main:focus { outline: none; }

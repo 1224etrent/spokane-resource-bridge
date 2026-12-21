@@ -1,6 +1,6 @@
 /* Offline shell for Spokane Resource Bridge.
    organizations.json uses network-first, then the cached copy. */
-const CACHE = 'srb-v7';
+const CACHE = 'srb-v8';
 const PRECACHE = [
   './',
   './index.html',
@@ -14,7 +14,9 @@ const PRECACHE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/srb-web-qr.svg'
+  './icons/srb-web-qr.svg',
+  './Spokane_Resource_Bridge_Directory_2026-12-18.pdf',
+  './Spokane_Adult_Family_Homes_Directory_2026-12-19.pdf'
 ];
 
 self.addEventListener('install', (event) => {
@@ -77,8 +79,5 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(networkFirst(request));
     return;
   }
-  // The 108-page directory PDF is about 848 KB. Leave it out of the cache
-  // so the first visit does not download it.
-  if (url.pathname.endsWith('/Spokane_Resource_Bridge_Directory_2026-12-18.pdf')) return;
   event.respondWith(cacheFirst(request));
 });
