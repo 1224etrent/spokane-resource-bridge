@@ -163,6 +163,20 @@ main,
 
 .offline-notice[hidden] { display: none; }
 
+body.is-home .brand-row,
+body.is-home .crisis { display: none; }
+
+body.is-home .chrome {
+  border-bottom: none;
+  background: transparent;
+}
+
+body.is-home .chrome:not(:has(.offline-notice:not([hidden]))) {
+  padding-top: env(safe-area-inset-top);
+}
+
+body.is-home main { padding-top: 0.75rem; }
+
 main { padding: 1rem 1rem 2rem; }
 
 main:focus { outline: none; }
@@ -707,6 +721,153 @@ select {
 @media (max-width: 380px) {
   .grid { grid-template-columns: 1fr; }
   .tabs a { font-size: 0.74rem; }
+}
+
+.home-help {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+}
+
+.help-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.4rem;
+  padding: 0.7rem 0.5rem;
+  border-radius: 1rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.help-btn strong { font-size: 1.25rem; line-height: 1.1; }
+.help-btn span { font-size: 0.88rem; font-weight: 700; opacity: 0.95; }
+
+.help-988 { background: #8B1E1E; }
+.help-911 { background: #651515; }
+.help-211 { background: #14532D; }
+
+[data-view="home"] h1 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.7rem;
+}
+
+.home-subtitle {
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+}
+
+.home-updated {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.home-search { margin: 0 0 0.9rem; }
+
+.home-search input {
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid #1c1917;
+  border-radius: 0.9rem;
+}
+
+.home-stack,
+.home-outlines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-radius: 1rem;
+  background: #144233;
+  color: #ffffff;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.home-card strong {
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.home-card span {
+  margin-top: 0.15rem;
+  color: #e7f5eb;
+  font-size: 0.95rem;
+}
+
+.home-outlines { margin: 0.75rem 0; }
+
+.home-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid #14532D;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #14532D;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+
+.shelterme-card {
+  margin: 0.4rem 0 0.9rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid #b7d4c4;
+  border-radius: 1rem;
+  background: #e7f5eb;
+}
+
+.shelterme-card h2 { margin: 0 0 0.4rem; }
+
+.shelterme-btn {
+  width: 100%;
+  margin-top: 0.7rem;
+  background: #14532D;
+  border-color: #14532D;
+  color: #ffffff;
+}
+
+.home-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.4rem 0 0.7rem;
+}
+
+.home-links a {
+  color: #14532D;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-disclaimer {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 /* MAT Overview: other providers as white outlined buttons, distinct from the solid green CAT Spokane button. */

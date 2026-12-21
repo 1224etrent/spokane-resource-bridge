@@ -449,6 +449,7 @@
     if (seg[0] === 'guides') return { name: 'guides' };
     if (seg[0] === 'org' && seg[1]) return { name: 'org', id: decodeURIComponent(seg[1]) };
     if (seg[0] === 'favorites') return { name: 'favorites' };
+    if (seg[0] === 'meetings') return { name: 'meetings' };
     return { name: 'home' };
   }
 
@@ -529,6 +530,10 @@
     return '<form class="search" id="search-form" role="search"><label for="q">Search organizations</label><div class="search-row"><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Name or service" value="' + esc(state.query) + '"><button class="btn slim" type="submit">Search</button></div></form>';
   }
 
+  function homeSearchForm() {
+    return '<form class="search home-search" id="search-form" role="search"><label class="sr-only" for="q">Search organizations</label><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search" value="' + esc(state.query) + '"></form>';
+  }
+
   function extLink(url, label) {
     const href = safeHttp(url);
     if (!href) return esc(label || '');
@@ -543,25 +548,46 @@
 
   function homeView() {
     const updated = formatDate(state.data.updatedAt);
-    const cats = (state.data.categories || []).filter(function (cat) { return cat.id !== 'crisis_resources'; });
-    const cards = cats.map(function (cat) {
-      const count = (state.data.organizations || []).filter(function (org) {
-        return org.category === cat.id || (org.alsoIn || []).indexOf(cat.id) !== -1;
-      }).length;
-      return '<button type="button" class="cat-card" data-action="category" data-id="' + esc(cat.id) + '"><span class="cat-mark" style="background:' + safeColor(cat.color) + '">' + esc((cat.name || '?').charAt(0)) + '</span><strong>' + esc(cat.name) + '</strong><small>' + esc(cat.description || '') + '</small><span class="fine">' + count + (count === 1 ? ' place' : ' places') + '</span></button>';
-    }).join('');
-    const info = state.data.call211 || {};
-    const smsDigits = String(info.smsNumber || '').replace(/\D/g, '');
-    const sms = smsDigits ? 'sms:' + smsDigits + (info.smsBody ? '?body=' + encodeURIComponent(info.smsBody) : '') : '';
-    const smsLabel = info.smsBody === '211WAOD' ? '211WAOD (Washington 211 On-Demand)' : (info.smsBody || '211');
-    const call211 = '<section class="info-card"><h2>Not sure where to start?</h2><p>' + esc(info.detail || 'Call 211 for local resource navigation.') + '</p><div class="stack"><a class="btn primary" href="' + esc(telHref(info.phone || '211')) + '">' + esc(info.label || 'Call 211') + '</a>' + (sms ? '<a class="btn" href="' + esc(sms) + '">Text ' + esc(smsLabel) + '</a>' : '') + '</div></section>';
-    return '<div data-view="home"><h1>Find help in Spokane</h1>' +
-      (updated ? '<p class="updated">Directory updated ' + esc(updated) + '</p>' : '') +
-      '<p class="lead">Shelter, food, treatment, and other local help. Free. No account. Nothing you do here is tracked.</p>' +
-      searchForm() +
-      '<div class="jumps"><a class="jump" href="#/meals"><strong>Meals Today</strong><span>Meal listings by day</span></a><a class="jump" href="#/directory" data-action="show-all"><strong>Resource Directory</strong><span>' + state.data.organizations.length + ' places</span></a><a class="jump" href="#/guides"><strong>Help Guides</strong><span>Apple Health, ID, food stamps</span></a><a class="jump" href="' + esc(telHref(info.phone || '211')) + '"><strong>Call 211</strong><span>Local resource navigation</span></a></div>' +
-      '<h2>Categories</h2><div class="grid">' + cards + '</div>' + call211 +
-      suggestBlock() + '</div>';
+    return '<div data-view="home">' +
+      '<div class="home-help" aria-label="Emergency and help lines">' +
+      '<a class="help-btn help-988" href="tel:988">Call 988</a>' +
+      '<a class="help-btn help-988" href="sms:988">Text 988</a>' +
+      '<a class="help-btn help-911" href="tel:911"><strong>911</strong><span>Emergency</span></a>' +
+      '<a class="help-btn help-211" href="tel:211"><strong>211</strong><span>Find help</span></a>' +
+      '</div>' +
+      '<h1>Spokane Resource Bridge</h1>' +
+      '<p class="home-subtitle">Find a place to sleep, food, or treatment. Call ahead when you can.</p>' +
+      (updated ? '<p class="home-updated">Directory updated ' + esc(updated) + '</p>' : '') +
+      homeSearchForm() +
+      '<div class="home-stack">' +
+      '<button type="button" class="home-card" data-action="category" data-id="shelter"><strong>A place to sleep tonight</strong><span>Shelters</span></button>' +
+      '<a class="home-card" href="#/meals"><strong>Food</strong><span>A meal today or a food bank</span></a>' +
+      '<button type="button" class="home-card" data-action="category" data-id="sud"><strong>Detox or treatment</strong><span>Detox, treatment, residential</span></button>' +
+      '<button type="button" class="home-card" data-action="category" data-id="mentalhealth"><strong>Mental health</strong><span>Counseling and crisis care</span></button>' +
+      '</div>' +
+      '<div class="home-outlines">' +
+      '<a class="home-outline" href="#/directory" data-action="show-all">Resource Directory</a>' +
+      '<a class="home-outline" href="#/guides">What Do I Need?</a>' +
+      '</div>' +
+      '<section class="shelterme-card"><h2>ShelterMe Spokane</h2><p>Live open-bed counts for Spokane shelters, including a low-barrier filter. Updated by ShelterMe, not by this app.</p><a class="btn primary shelterme-btn" href="https://sheltermespokane.org" target="_blank" rel="noopener noreferrer">Live bed counts</a></section>' +
+      '<p class="home-links"><a href="#/meetings">AA, NA, and other meetings</a><a href="#/about">About and privacy</a></p>' +
+      '<p class="home-disclaimer">Directory updated from the published file. This app does not guarantee the information is current.</p>' +
+      '</div>';
+  }
+
+  function meetingsView() {
+    const meetings = state.data.meetings || [];
+    const items = meetings.map(function (meeting) {
+      const url = safeHttp(meeting.url || '');
+      const tel = telHref(meeting.phone || '');
+      return '<li><strong>' + esc(meeting.name || '') + '</strong>' +
+        (meeting.description ? '<p>' + esc(meeting.description) + '</p>' : '') +
+        (url ? '<p>' + extLink(url, 'Meeting schedule') + '</p>' : '') +
+        (tel ? '<p><a href="' + esc(tel) + '">' + esc(meeting.phone) + '</a></p>' : '') +
+        (meeting.note ? '<p class="fine">' + esc(meeting.note) + '</p>' : '') +
+        '</li>';
+    }).join('') || '<li>Meeting links are not available right now.</li>';
+    return '<div data-view="meetings"><a class="back" href="#/">Back to Home</a><h1>AA, NA, and other meetings</h1><p>Each link opens the group’s own website for current meeting schedules.</p><ul class="meetings">' + items + '</ul></div>';
   }
 
   function directoryView() {
@@ -938,6 +964,7 @@
     if (current.name === 'guide') return guideView(current.id);
     if (current.name === 'org') return orgView(current.id);
     if (current.name === 'favorites') return favoritesView();
+    if (current.name === 'meetings') return meetingsView();
     if (current.name === 'about') return aboutView();
     return homeView();
   }
@@ -951,6 +978,7 @@
     if (current.name === 'guides') return 'Help Guides & Info — ' + suffix;
     if (current.name === 'about') return 'About — ' + suffix;
     if (current.name === 'favorites') return 'Favorites — ' + suffix;
+    if (current.name === 'meetings') return 'Meetings — ' + suffix;
     if (current.name === 'guide') {
       const found = GUIDE_LIST.filter(function (guide) { return guide[0] === current.id; })[0];
       return (found ? found[1] : 'Guide') + ' — ' + suffix;
@@ -993,6 +1021,7 @@
     document.getElementById('main').innerHTML = viewHtml();
     document.title = titleFor();
     const current = route();
+    document.body.classList.toggle('is-home', current.name === 'home');
     const tab = current.name === 'meals' ? 'meals' : (current.name === 'about' ? 'about' : (current.name === 'favorites' ? 'favorites' : (current.name === 'home' ? 'home' : 'directory')));
     document.querySelectorAll('.tabs a').forEach(function (link) {
       if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page');
