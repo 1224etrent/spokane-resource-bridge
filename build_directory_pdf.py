@@ -46,6 +46,14 @@ CARD_BORDER = HexColor("#cbd5e1")
 PILL_BG = HexColor("#eef2f6")
 PILL_WARM = HexColor("#fff4d6")
 PAGE_BG = white
+PAGE_MARGIN = 0.48 * inch
+CARD_WIDTH = 7.54 * inch
+CARD_PAD_X = 8
+INNER_WIDTH = CARD_WIDTH - (2 * CARD_PAD_X)
+LABEL_WIDTH = 0.85 * inch
+VALUE_WIDTH = INNER_WIDTH - LABEL_WIDTH
+PHONE_WIDTH = 2.15 * inch
+NAME_WIDTH = INNER_WIDTH - PHONE_WIDTH
 
 pdfmetrics.registerFont(TTFont("DejaVu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
 pdfmetrics.registerFont(TTFont("DejaVuBold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
@@ -59,6 +67,11 @@ def esc(value) -> str:
         .replace(">", "&gt;")
         .replace('"', "&quot;")
     )
+
+
+def wrap_text(value) -> str:
+    """Escape text. Paragraph wrapping uses the style font metrics and cell width."""
+    return esc(value)
 
 
 def is_cat_org(org) -> bool:
@@ -129,8 +142,8 @@ class DirectoryDoc(BaseDocTemplate):
         )
         self.page_count_hint = page_count_hint
         self.category_pages = {}
-        cover_frame = Frame(0.6 * inch, 0.55 * inch, 7.3 * inch, 9.85 * inch, id="cover")
-        body_frame = Frame(0.55 * inch, 0.55 * inch, 7.4 * inch, 9.55 * inch, id="body")
+        cover_frame = Frame(PAGE_MARGIN, 0.46 * inch, CARD_WIDTH, 10.18 * inch, id="cover")
+        body_frame = Frame(PAGE_MARGIN, 0.50 * inch, CARD_WIDTH, 9.90 * inch, id="body")
         self.addPageTemplates(
             [
                 PageTemplate(id="cover", frames=[cover_frame], onPage=self.draw_cover_chrome),
@@ -151,20 +164,20 @@ class DirectoryDoc(BaseDocTemplate):
         canvas.rect(0, 0, letter[0], letter[1], fill=1, stroke=0)
         canvas.setFillColor(MUTED)
         canvas.setFont("DejaVu", 8)
-        canvas.drawString(0.55 * inch, 10.55 * inch, f"Spokane Resource Bridge Directory · {PRINT_DATE_SHORT}")
-        canvas.drawRightString(7.95 * inch, 10.55 * inch, "Free · Zero user data collected")
+        canvas.drawString(PAGE_MARGIN, 10.52 * inch, f"Spokane Resource Bridge Directory · {PRINT_DATE_SHORT}")
+        canvas.drawRightString(PAGE_MARGIN + CARD_WIDTH, 10.52 * inch, "Free · Zero user data collected")
         canvas.setStrokeColor(LINE)
         canvas.setLineWidth(0.6)
-        canvas.line(0.55 * inch, 10.45 * inch, 7.95 * inch, 10.45 * inch)
+        canvas.line(PAGE_MARGIN, 10.44 * inch, PAGE_MARGIN + CARD_WIDTH, 10.44 * inch)
         self._footer(canvas, doc)
         canvas.restoreState()
 
     def _footer(self, canvas, doc):
         canvas.setFillColor(MUTED)
         canvas.setFont("DejaVu", 8)
-        canvas.drawString(0.55 * inch, 0.32 * inch, EMAIL)
+        canvas.drawString(PAGE_MARGIN, 0.30 * inch, EMAIL)
         total = self.page_count_hint or doc.page
-        canvas.drawRightString(7.95 * inch, 0.32 * inch, f"Page {doc.page} of {total}")
+        canvas.drawRightString(PAGE_MARGIN + CARD_WIDTH, 0.30 * inch, f"Page {doc.page} of {total}")
 
     def afterFlowable(self, flowable):
         if isinstance(flowable, CategoryMarker):
@@ -187,7 +200,7 @@ def styles():
             fontSize=9,
             leading=12,
             textColor=MUTED,
-            spaceAfter=10,
+            spaceAfter=6,
         ),
         "crisis_head": ParagraphStyle(
             "crisis_head",
@@ -214,10 +227,10 @@ def styles():
             "note",
             fontName="DejaVu",
             fontSize=8.5,
-            leading=11.5,
+            leading=11,
             textColor=INK,
-            spaceBefore=6,
-            spaceAfter=6,
+            spaceBefore=3,
+            spaceAfter=3,
         ),
         "toc_head": ParagraphStyle(
             "toc_head",
@@ -225,21 +238,21 @@ def styles():
             fontSize=12,
             leading=15,
             textColor=NAVY,
-            spaceBefore=8,
-            spaceAfter=6,
+            spaceBefore=4,
+            spaceAfter=3,
         ),
         "toc_item": ParagraphStyle(
             "toc_item",
             fontName="DejaVu",
             fontSize=8,
-            leading=11,
+            leading=10,
             textColor=INK,
         ),
         "toc_page": ParagraphStyle(
             "toc_page",
             fontName="DejaVuBold",
             fontSize=8,
-            leading=11,
+            leading=10,
             textColor=NAVY,
             alignment=TA_RIGHT,
         ),
@@ -261,17 +274,28 @@ def styles():
         "org_name": ParagraphStyle(
             "org_name",
             fontName="DejaVuBold",
-            fontSize=10,
-            leading=13,
+            fontSize=9.5,
+            leading=12,
             textColor=NAVY,
+            splitLongWords=1,
         ),
         "org_phone": ParagraphStyle(
             "org_phone",
             fontName="DejaVuBold",
-            fontSize=9.5,
-            leading=12,
+            fontSize=9,
+            leading=11.5,
             textColor=INK,
             alignment=TA_RIGHT,
+            splitLongWords=1,
+        ),
+        "org_phone_block": ParagraphStyle(
+            "org_phone_block",
+            fontName="DejaVuBold",
+            fontSize=9,
+            leading=11.5,
+            textColor=INK,
+            alignment=TA_LEFT,
+            splitLongWords=1,
         ),
         "label": ParagraphStyle(
             "label",
@@ -283,17 +307,19 @@ def styles():
         "value": ParagraphStyle(
             "value",
             fontName="DejaVu",
-            fontSize=8,
-            leading=10.5,
+            fontSize=8.5,
+            leading=10.4,
             textColor=INK,
+            splitLongWords=1,
         ),
         "notes": ParagraphStyle(
             "notes",
             fontName="DejaVu",
-            fontSize=8,
-            leading=10.5,
+            fontSize=8.5,
+            leading=10.4,
             textColor=INK,
             spaceBefore=2,
+            splitLongWords=1,
         ),
         "also": ParagraphStyle(
             "also",
@@ -302,6 +328,7 @@ def styles():
             leading=10,
             textColor=MUTED,
             spaceBefore=2,
+            splitLongWords=1,
         ),
         "pill": ParagraphStyle(
             "pill",
@@ -309,6 +336,7 @@ def styles():
             fontSize=7,
             leading=9,
             textColor=NAVY_DARK,
+            splitLongWords=1,
         ),
         "dv_note": ParagraphStyle(
             "dv_note",
@@ -342,7 +370,7 @@ def crisis_box(s):
             Paragraph("YWCA Spokane 24/7 DV Helpline · Text (509) 220-3725", s["crisis_text"]),
         ],
     ]
-    table = Table(rows, colWidths=[1.7 * inch, 5.4 * inch])
+    table = Table(rows, colWidths=[1.7 * inch, CARD_WIDTH - 1.7 * inch])
     table.setStyle(
         TableStyle(
             [
@@ -353,10 +381,10 @@ def crisis_box(s):
                 ("LINEBELOW", (0, 1), (-1, -2), 0.4, LINE),
                 ("LEFTPADDING", (0, 0), (-1, -1), 8),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-                ("TOPPADDING", (0, 0), (-1, 0), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, 0), 6),
-                ("TOPPADDING", (0, 1), (-1, -1), 5),
-                ("BOTTOMPADDING", (0, 1), (-1, -1), 5),
+                ("TOPPADDING", (0, 0), (-1, 0), 5),
+                ("BOTTOMPADDING", (0, 0), (-1, 0), 5),
+                ("TOPPADDING", (0, 1), (-1, -1), 3.5),
+                ("BOTTOMPADDING", (0, 1), (-1, -1), 3.5),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ]
         )
@@ -382,15 +410,15 @@ def toc_table(categories, counts, pages, s):
     rows = []
     for left_item, right_item in zip(left, right):
         rows.append([left_item[0], left_item[1], right_item[0], right_item[1]])
-    table = Table(rows, colWidths=[2.85 * inch, 0.55 * inch, 2.85 * inch, 0.55 * inch])
+    table = Table(rows, colWidths=[3.05 * inch, 0.55 * inch, 3.05 * inch, 0.55 * inch])
     table.setStyle(
         TableStyle(
             [
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 2),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 2),
-                ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+                ("TOPPADDING", (0, 0), (-1, -1), 1),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
                 ("LINEBELOW", (0, 0), (-1, -2), 0.2, LINE),
             ]
         )
@@ -401,7 +429,7 @@ def toc_table(categories, counts, pages, s):
 def section_banner(name, count, s):
     table = Table(
         [[Paragraph(esc(name), s["section"]), Paragraph(f"{count} listings", s["section_count"])]],
-        colWidths=[5.7 * inch, 1.7 * inch],
+        colWidths=[CARD_WIDTH - 1.7 * inch, 1.7 * inch],
     )
     table.setStyle(
         TableStyle(
@@ -409,8 +437,8 @@ def section_banner(name, count, s):
                 ("BACKGROUND", (0, 0), (-1, -1), NAVY),
                 ("LEFTPADDING", (0, 0), (-1, -1), 8),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ("TOPPADDING", (0, 0), (-1, -1), 5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ]
         )
@@ -422,8 +450,14 @@ def section_banner(name, count, s):
 def field_row(label, value, s):
     return [
         Paragraph(esc(label), s["label"]),
-        Paragraph(esc(value), s["value"]),
+        Paragraph(wrap_text(value), s["value"]),
     ]
+
+
+def phone_fits(phone: str) -> bool:
+    if not phone:
+        return True
+    return pdfmetrics.stringWidth(phone, "DejaVuBold", 9) <= (PHONE_WIDTH - 4)
 
 
 def org_card(org, categories, section_id, s):
@@ -432,21 +466,28 @@ def org_card(org, categories, section_id, s):
     if cross:
         title = f"{title} (also shown here)"
     phone = str(org.get("phone") or "").strip()
-    header = Table(
-        [[Paragraph(esc(title), s["org_name"]), Paragraph(esc(phone), s["org_phone"])]],
-        colWidths=[5.3 * inch, 1.9 * inch],
-    )
-    header.setStyle(
-        TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 0),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-            ]
+    if phone and not phone_fits(phone):
+        header = [
+            Paragraph(wrap_text(title), s["org_name"]),
+            Paragraph(wrap_text(phone), s["org_phone_block"]),
+        ]
+    else:
+        header_table = Table(
+            [[Paragraph(wrap_text(title), s["org_name"]), Paragraph(wrap_text(phone), s["org_phone"])]],
+            colWidths=[NAME_WIDTH, PHONE_WIDTH],
         )
-    )
+        header_table.setStyle(
+            TableStyle(
+                [
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                    ("TOPPADDING", (0, 0), (-1, -1), 0),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+                ]
+            )
+        )
+        header = [header_table]
     rows = []
     hide_address = is_dv(org)
     address = str(org.get("address") or "").strip()
@@ -460,15 +501,15 @@ def org_card(org, categories, section_id, s):
         rows.append(field_row("Email", org.get("email"), s))
     if org.get("services"):
         rows.append(field_row("Services", org.get("services"), s))
-    body = [header]
+    body = list(header)
     if rows:
-        fields = Table(rows, colWidths=[0.85 * inch, 6.35 * inch])
+        fields = Table(rows, colWidths=[LABEL_WIDTH, VALUE_WIDTH])
         fields.setStyle(
             TableStyle(
                 [
                     ("VALIGN", (0, 0), (-1, -1), "TOP"),
                     ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                    ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                     ("TOPPADDING", (0, 0), (-1, -1), 1),
                     ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
                 ]
@@ -476,14 +517,14 @@ def org_card(org, categories, section_id, s):
         )
         body.append(fields)
     if org.get("notes"):
-        body.append(Paragraph(esc(org.get("notes")), s["notes"]))
+        body.append(Paragraph(wrap_text(org.get("notes")), s["notes"]))
     pills = []
     if org.get("callFirst"):
         pills.append("Call first")
     pills.extend(insurance_list(org))
     pills.extend([str(tag).strip() for tag in (org.get("tags") or []) if str(tag).strip()])
     if pills:
-        pill_text = "   ".join(esc(pill) for pill in pills)
+        pill_text = "   ".join(wrap_text(pill) for pill in pills)
         body.append(Spacer(1, 3))
         body.append(Paragraph(pill_text, s["pill"]))
     also = []
@@ -494,22 +535,22 @@ def org_card(org, categories, section_id, s):
         if extra != section_id:
             also.append(category_name(categories, extra))
     if also:
-        body.append(Paragraph("Also listed under: " + esc(" · ".join(also)), s["also"]))
-    inner = Table([[body]], colWidths=[7.2 * inch])
+        body.append(Paragraph("Also listed under: " + wrap_text(" · ".join(also)), s["also"]))
+    inner = Table([[body]], colWidths=[CARD_WIDTH])
     inner.setStyle(
         TableStyle(
             [
                 ("BOX", (0, 0), (-1, -1), 0.8, CARD_BORDER),
-                ("LEFTPADDING", (0, 0), (-1, -1), 8),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ("LEFTPADDING", (0, 0), (-1, -1), CARD_PAD_X),
+                ("RIGHTPADDING", (0, 0), (-1, -1), CARD_PAD_X),
+                ("TOPPADDING", (0, 0), (-1, -1), 4),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
                 ("BACKGROUND", (0, 0), (-1, -1), white),
                 ("LINEBEFORE", (0, 0), (0, 0), 3, NAVY),
             ]
         )
     )
-    return KeepTogether([inner, Spacer(1, 7)])
+    return KeepTogether([inner, Spacer(1, 3)])
 
 
 def build_story(data, pages, s):
@@ -546,15 +587,17 @@ def build_story(data, pages, s):
             s["note"],
         ),
         Paragraph("Contents", s["toc_head"]),
-        HRFlowable(width="100%", thickness=1, color=NAVY, spaceAfter=6),
+        HRFlowable(width="100%", thickness=1, color=NAVY, spaceAfter=3),
         toc_table(categories, counts, pages, s),
         NextPageTemplate("body"),
         PageBreak(),
     ]
-    for cat in categories:
+    for index, cat in enumerate(categories):
+        if index > 0:
+            story.append(PageBreak())
         section_orgs = orgs_in_category(orgs, cat["id"])
         banner = section_banner(cat["name"], len(section_orgs), s)
-        block = [banner, Spacer(1, 8)]
+        block = [banner, Spacer(1, 4)]
         if cat["id"] == "dv":
             block.append(
                 Paragraph(
@@ -565,13 +608,11 @@ def build_story(data, pages, s):
             )
         if not section_orgs:
             block.append(Paragraph("No listings are currently filed in this category.", s["empty"]))
-        story.append(CategoryMarker(cat["id"]))
-        story.append(KeepTogether(block))
-        if section_orgs:
-            story.append(org_card(section_orgs[0], categories, cat["id"], s))
-            for org in section_orgs[1:]:
-                story.append(org_card(org, categories, cat["id"], s))
-        story.append(Spacer(1, 6))
+        elif section_orgs:
+            block.append(org_card(section_orgs[0], categories, cat["id"], s))
+        story.append(KeepTogether([CategoryMarker(cat["id"]), *block]))
+        for org in section_orgs[1:]:
+            story.append(org_card(org, categories, cat["id"], s))
     story.append(
         Paragraph(
             f"Adult family homes are listed separately in {AFH_PDF}. "
