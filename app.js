@@ -906,7 +906,7 @@
   }
 
   function pdfDownload() {
-    return '<section class="panel" id="printable-pdfs"><h2>Printable PDFs</h2><p>Download a paper copy of the directory, or the separate Adult Family Homes list.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-18.pdf" download>Download Printable PDF Directory (108 pages)</a><a class="btn" href="./Spokane_Adult_Family_Homes_Directory_2026-12-19.pdf" download>Download Adult Family Homes PDF</a></div></section>';
+    return '<section class="panel" id="printable-pdfs"><h2>Printable PDFs</h2><p>Download a paper copy of the directory, or the separate Adult Family Homes list.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-22.pdf" download>Download Printable PDF Directory (121 pages)</a><a class="btn" href="./Spokane_Adult_Family_Homes_Directory_2026-12-19.pdf" download>Download Adult Family Homes PDF</a></div></section>';
   }
 
   function offlineNoticeEl() {
