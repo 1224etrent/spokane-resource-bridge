@@ -4,6 +4,7 @@
   const WEB_URL = 'https://1224etrent.github.io/spokane-resource-bridge/';
   const TOUR_KEY = 'srb-tour-complete';
   const SOBER_KEY = 'srb-sober-start';
+  const FAV_KEY = 'srb-favorites';
   const DAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const DAY_WORD = 'sunday|monday|tuesday|wednesday|thursday|friday|saturday|thurs|thur|tues|mon|wed|fri|sat|sun|thu|tue';
@@ -18,7 +19,8 @@
     tourOpen: false,
     tourStep: 0,
     returnTo: '#/directory',
-    scrollTo: ''
+    scrollTo: '',
+    favorites: []
   };
 
   const TOUR = [
@@ -59,6 +61,63 @@
 
   function storageRemove(key) {
     try { localStorage.removeItem(key); } catch (error) { /* private mode */ }
+  }
+
+  function parseFavoriteIds(raw) {
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      const ids = [];
+      parsed.forEach(function (id) {
+        const value = String(id || '').trim();
+        if (value && ids.indexOf(value) === -1) ids.push(value);
+      });
+      return ids;
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function loadFavorites() {
+    state.favorites = parseFavoriteIds(storageGet(FAV_KEY));
+  }
+
+  function saveFavorites(ids) {
+    state.favorites = ids.slice();
+    if (!ids.length) storageRemove(FAV_KEY);
+    else storageSet(FAV_KEY, JSON.stringify(ids));
+  }
+
+  function isFavorite(id) {
+    return state.favorites.indexOf(id) !== -1;
+  }
+
+  function favoriteOrgs() {
+    return sortedOrgs(state.favorites.map(orgById).filter(Boolean));
+  }
+
+  function favButton(org) {
+    if (!org || !org.id) return '';
+    const on = isFavorite(org.id);
+    const label = (on ? 'Remove ' : 'Save ') + org.name + (on ? ' from Favorites' : ' to Favorites');
+    return '<button type="button" class="fav-btn" data-action="toggle-fav" data-id="' + esc(org.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(label) + '"><span aria-hidden="true">' + (on ? '★' : '☆') + '</span></button>';
+  }
+
+  function toggleFavorite(id) {
+    const org = orgById(id);
+    if (!org) return;
+    const ids = state.favorites.slice();
+    const index = ids.indexOf(id);
+    if (index === -1) {
+      ids.push(id);
+      announce(org.name + ' saved to Favorites on this device.');
+    } else {
+      ids.splice(index, 1);
+      announce(org.name + ' removed from Favorites.');
+    }
+    saveFavorites(ids);
+    render();
   }
 
   function announce(message) {
@@ -389,6 +448,8 @@
     if (seg[0] === 'guides' && seg[1]) return { name: 'guide', id: decodeURIComponent(seg[1]) };
     if (seg[0] === 'guides') return { name: 'guides' };
     if (seg[0] === 'org' && seg[1]) return { name: 'org', id: decodeURIComponent(seg[1]) };
+    if (seg[0] === 'favorites') return { name: 'favorites' };
+    if (seg[0] === 'meetings') return { name: 'meetings' };
     return { name: 'home' };
   }
 
@@ -469,6 +530,10 @@
     return '<form class="search" id="search-form" role="search"><label for="q">Search organizations</label><div class="search-row"><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Name or service" value="' + esc(state.query) + '"><button class="btn slim" type="submit">Search</button></div></form>';
   }
 
+  function homeSearchForm() {
+    return '<form class="search home-search" id="search-form" role="search"><label class="sr-only" for="q">Search organizations</label><input id="q" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search" value="' + esc(state.query) + '"></form>';
+  }
+
   function extLink(url, label) {
     const href = safeHttp(url);
     if (!href) return esc(label || '');
@@ -478,30 +543,51 @@
   function orgLinkCard(id, blurb) {
     const org = orgById(id);
     if (!org) return '';
-    return '<a class="guide-org" href="#/org/' + esc(id) + '"><span class="kicker">' + esc(categoryName(org.category) || 'In the directory') + '</span><span class="name">' + esc(org.name) + '</span><span class="blurb fine">' + esc(blurb) + '</span></a>';
+    return '<div class="guide-org">' + favButton(org) + '<a class="guide-org-link" href="#/org/' + esc(id) + '"><span class="kicker">' + esc(categoryName(org.category) || 'In the directory') + '</span><span class="name">' + esc(org.name) + '</span><span class="blurb fine">' + esc(blurb) + '</span></a></div>';
   }
 
   function homeView() {
     const updated = formatDate(state.data.updatedAt);
-    const cats = (state.data.categories || []).filter(function (cat) { return cat.id !== 'crisis_resources'; });
-    const cards = cats.map(function (cat) {
-      const count = (state.data.organizations || []).filter(function (org) {
-        return org.category === cat.id || (org.alsoIn || []).indexOf(cat.id) !== -1;
-      }).length;
-      return '<button type="button" class="cat-card" data-action="category" data-id="' + esc(cat.id) + '"><span class="cat-mark" style="background:' + safeColor(cat.color) + '">' + esc((cat.name || '?').charAt(0)) + '</span><strong>' + esc(cat.name) + '</strong><small>' + esc(cat.description || '') + '</small><span class="fine">' + count + (count === 1 ? ' place' : ' places') + '</span></button>';
-    }).join('');
-    const info = state.data.call211 || {};
-    const smsDigits = String(info.smsNumber || '').replace(/\D/g, '');
-    const sms = smsDigits ? 'sms:' + smsDigits + (info.smsBody ? '?body=' + encodeURIComponent(info.smsBody) : '') : '';
-    const smsLabel = info.smsBody === '211WAOD' ? '211WAOD (Washington 211 On-Demand)' : (info.smsBody || '211');
-    const call211 = '<section class="info-card"><h2>Not sure where to start?</h2><p>' + esc(info.detail || 'Call 211 for local resource navigation.') + '</p><div class="stack"><a class="btn primary" href="' + esc(telHref(info.phone || '211')) + '">' + esc(info.label || 'Call 211') + '</a>' + (sms ? '<a class="btn" href="' + esc(sms) + '">Text ' + esc(smsLabel) + '</a>' : '') + '</div></section>';
-    return '<div data-view="home"><h1>Find help in Spokane</h1>' +
-      (updated ? '<p class="updated">Directory updated ' + esc(updated) + '</p>' : '') +
-      '<p class="lead">Shelter, food, treatment, and other local help. Free. No account. Nothing you do here is tracked.</p>' +
-      searchForm() +
-      '<div class="jumps"><a class="jump" href="#/meals"><strong>Meals Today</strong><span>Meal listings by day</span></a><a class="jump" href="#/directory" data-action="show-all"><strong>Resource Directory</strong><span>' + state.data.organizations.length + ' places</span></a></div>' +
-      '<section class="front-tools" aria-label="Paper copy and listing feedback">' + pdfDownload() + suggestBlock() + '</section>' +
-      '<h2>Categories</h2><div class="grid">' + cards + '</div>' + call211 + '</div>';
+    return '<div data-view="home">' +
+      '<div class="home-help" aria-label="Emergency and help lines">' +
+      '<a class="help-btn help-988" href="tel:988">Call 988</a>' +
+      '<a class="help-btn help-988" href="sms:988">Text 988</a>' +
+      '<a class="help-btn help-911" href="tel:911"><strong>911</strong><span>Emergency</span></a>' +
+      '<a class="help-btn help-211" href="tel:211"><strong>211</strong><span>Find help</span></a>' +
+      '</div>' +
+      '<h1>Spokane Resource Bridge</h1>' +
+      '<p class="home-subtitle">Find a place to sleep, food, or treatment. Call ahead when you can.</p>' +
+      (updated ? '<p class="home-updated">Directory updated ' + esc(updated) + '</p>' : '') +
+      homeSearchForm() +
+      '<div class="home-stack">' +
+      '<button type="button" class="home-card" data-action="category" data-id="shelter"><strong>A place to sleep tonight</strong><span>Shelters</span></button>' +
+      '<a class="home-card" href="#/meals"><strong>Food</strong><span>A meal today or a food bank</span></a>' +
+      '<button type="button" class="home-card" data-action="category" data-id="sud"><strong>Detox or treatment</strong><span>Detox, treatment, residential</span></button>' +
+      '<button type="button" class="home-card" data-action="category" data-id="mentalhealth"><strong>Mental health</strong><span>Counseling and crisis care</span></button>' +
+      '</div>' +
+      '<div class="home-outlines">' +
+      '<a class="home-outline" href="#/directory" data-action="show-all">Resource Directory</a>' +
+      '<a class="home-outline" href="#/guides">What Do I Need?</a>' +
+      '</div>' +
+      '<section class="shelterme-card"><h2>ShelterMe Spokane</h2><p>Live open-bed counts for Spokane shelters, including a low-barrier filter. Updated by ShelterMe, not by this app.</p><a class="btn primary shelterme-btn" href="https://sheltermespokane.org" target="_blank" rel="noopener noreferrer">Live bed counts</a></section>' +
+      '<p class="home-links"><a href="#/meetings">AA, NA, and other meetings</a><a href="#/about">About and privacy</a></p>' +
+      '<p class="home-disclaimer">Directory updated from the published file. This app does not guarantee the information is current.</p>' +
+      '</div>';
+  }
+
+  function meetingsView() {
+    const meetings = state.data.meetings || [];
+    const items = meetings.map(function (meeting) {
+      const url = safeHttp(meeting.url || '');
+      const tel = telHref(meeting.phone || '');
+      return '<li><strong>' + esc(meeting.name || '') + '</strong>' +
+        (meeting.description ? '<p>' + esc(meeting.description) + '</p>' : '') +
+        (url ? '<p>' + extLink(url, 'Meeting schedule') + '</p>' : '') +
+        (tel ? '<p><a href="' + esc(tel) + '">' + esc(meeting.phone) + '</a></p>' : '') +
+        (meeting.note ? '<p class="fine">' + esc(meeting.note) + '</p>' : '') +
+        '</li>';
+    }).join('') || '<li>Meeting links are not available right now.</li>';
+    return '<div data-view="meetings"><a class="back" href="#/">Back to Home</a><h1>AA, NA, and other meetings</h1><p>Each link opens the group’s own website for current meeting schedules.</p><ul class="meetings">' + items + '</ul></div>';
   }
 
   function directoryView() {
@@ -523,6 +609,7 @@
     const active = state.query || state.category !== 'all' || state.filters.lowBarrier || state.filters.allDay || state.filters.families || state.filters.weekends;
     const cards = list.map(cardHtml).join('') || '<p class="panel">No listings match. Clear a filter or try a different word.</p>';
     return '<div data-view="directory"><h1>Resource Directory</h1><a class="btn primary guide-entry" href="#/guides">Help Guides &amp; Info</a><p class="fine">Guides for Apple Health, ID, food stamps, Narcan, MAT, legal info, and family support. Available offline. No tracking.</p>' +
+      pdfDownload() +
       searchForm() +
       '<label class="select-label" for="category">Category</label><select id="category">' + options + '</select>' +
       '<div class="filters"><div class="chips" role="group" aria-label="Filters">' + chips + '</div></div>' +
@@ -546,7 +633,16 @@
     const where = policy.show ? '<p class="fine">' + esc(policy.text) + '</p>' : '';
     const services = org.services ? '<p class="clamp">' + esc(explainAcronyms(org.services)) + '</p>' : '';
     const hours = org.hours ? '<p class="fine">' + esc(org.hours) + '</p>' : '';
-    return '<article class="card" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '">' + categoryPill(org) + '<h2><a href="#/org/' + esc(org.id) + '">' + esc(org.name) + '</a></h2>' + badgeHtml(org) + services + hours + where + phone + '</article>';
+    return '<article class="card" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><div class="card-top">' + favButton(org) + categoryPill(org) + '</div><h2><a href="#/org/' + esc(org.id) + '">' + esc(org.name) + '</a></h2>' + badgeHtml(org) + services + hours + where + phone + '</article>';
+  }
+
+  function favoritesView() {
+    const list = favoriteOrgs();
+    const empty = '<p class="panel">Tap the star on any organization to save it here for quick access. Saved only on this device — never sent anywhere.</p>';
+    const cards = list.map(cardHtml).join('') || empty;
+    return '<div data-view="favorites"><h1>Favorites</h1><p class="lead">Saved only on this device. Never sent anywhere.</p>' +
+      (list.length ? '<p id="results-count" data-count="' + list.length + '">' + list.length + (list.length === 1 ? ' saved listing' : ' saved listings') + '</p>' : '') +
+      cards + '</div>';
   }
 
   function mealsView() {
@@ -763,7 +859,7 @@
     }
     const policy = addressPolicy(org);
     const backHref = state.returnTo && state.returnTo.indexOf('#/org/') !== 0 ? state.returnTo : '#/directory';
-    const backLabel = backHref.indexOf('#/guides') === 0 ? 'Back' : 'Back to directory';
+    const backLabel = backHref.indexOf('#/guides') === 0 ? 'Back' : (backHref.indexOf('#/favorites') === 0 ? 'Back to Favorites' : 'Back to directory');
     const tel = telHref(org.phone || '');
     const buttons = [];
     if (tel) buttons.push('<a class="btn primary" href="' + esc(tel) + '">Call</a>');
@@ -792,7 +888,7 @@
     const tags = org.tags || [];
     const checked = org.lastVerified ? '<p class="fine">Listing checked ' + esc(formatDate(org.lastVerified)) + '.</p>' : '';
     const source = safeHttp(org.sourceUrl || '');
-    return '<article data-view="org" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><a class="back" href="' + esc(backHref) + '">' + esc(backLabel) + '</a><p class="kicker">' + esc(categoryName(org.category)) + '</p><h1>' + esc(org.name) + '</h1>' +
+    return '<article data-view="org" data-org-id="' + esc(org.id) + '" data-address-mode="' + policy.mode + '"><a class="back" href="' + esc(backHref) + '">' + esc(backLabel) + '</a><div class="card-top">' + favButton(org) + '<p class="kicker">' + esc(categoryName(org.category)) + '</p></div><h1>' + esc(org.name) + '</h1>' +
       badgeHtml(org) +
       (org.callFirst ? '<p class="call-first">Call before you go.</p>' : '') +
       (tel ? '<p><a href="' + esc(tel) + '">' + esc(org.phone) + '</a></p>' : (org.phone ? '<p>' + esc(org.phone) + '</p>' : '')) +
@@ -810,7 +906,30 @@
   }
 
   function pdfDownload() {
-    return '<section class="panel"><h2>Printable directory</h2><p>A 108-page PDF for caseworkers, libraries, and anyone who wants a paper copy. Download it here, or print it.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-18.pdf" download>Download Printable PDF Directory (108 pages)</a></div></section>';
+    return '<section class="panel" id="printable-pdfs"><h2>Printable PDFs</h2><p>Download a paper copy of the directory, or the separate Adult Family Homes list.</p><div class="stack"><a class="btn primary" href="./Spokane_Resource_Bridge_Directory_2026-12-22.pdf" download>Download Printable PDF Directory (130 pages)</a><a class="btn" href="./Spokane_Adult_Family_Homes_Directory_2026-12-19.pdf" download>Download Adult Family Homes PDF</a></div></section>';
+  }
+
+  function offlineNoticeEl() {
+    let el = document.getElementById('offline-notice');
+    if (el) return el;
+    const chrome = document.querySelector('.chrome-inner');
+    if (!chrome) return null;
+    el = document.createElement('p');
+    el.id = 'offline-notice';
+    el.className = 'offline-notice';
+    el.setAttribute('role', 'status');
+    el.hidden = true;
+    el.textContent = 'You are offline. You are viewing the saved Spokane Resource Bridge directory on this device.';
+    chrome.appendChild(el);
+    return el;
+  }
+
+  function syncOfflineNotice() {
+    const el = offlineNoticeEl();
+    if (!el) return;
+    const offline = navigator.onLine === false;
+    el.hidden = !offline;
+    if (offline) announce('You are offline. You are viewing the saved Spokane Resource Bridge directory on this device.');
   }
 
   function shareCard() {
@@ -823,7 +942,7 @@
       (updated ? '<p class="updated">Directory updated ' + esc(updated) + '</p>' : '') +
       pdfDownload() +
       shareCard() +
-      '<section class="panel"><h2>No data collection</h2><p>This web app does not use analytics, tracking, cookies, or accounts. It does not ask for your location. The organization list is a public file. Two optional items stay in local storage on this device only: whether you have finished the welcome tour, and a Sober Days start date.</p><p>The only message we can receive is an email you choose to send from your own email app.</p><p><a href="./privacy.html">Privacy policy</a></p></section>' +
+      '<section class="panel"><h2>No data collection</h2><p>This web app does not use analytics, tracking, cookies, or accounts. It does not ask for your location. The organization list is a public file. Optional items stay in local storage on this device only: whether you have finished the welcome tour, a Sober Days start date, and saved Favorites.</p><p>The only message we can receive is an email you choose to send from your own email app.</p><p><a href="./privacy.html">Privacy policy</a></p></section>' +
       '<section class="panel"><h2>Install on iPhone</h2><p>In Safari, tap Share, then Add to Home Screen.</p><p class="fine">After that, the icon opens like an app and the directory can still be read offline.</p></section>' +
       '<div class="stack"><a class="btn" href="#/guides">Help Guides &amp; Info</a><a class="btn" href="#/guides" data-action="show-sober">Sober Days counter</a><button type="button" class="btn" data-action="tour-replay">Replay welcome tour</button></div>' +
       suggestBlock() +
@@ -844,6 +963,8 @@
     if (current.name === 'guides') return guidesView();
     if (current.name === 'guide') return guideView(current.id);
     if (current.name === 'org') return orgView(current.id);
+    if (current.name === 'favorites') return favoritesView();
+    if (current.name === 'meetings') return meetingsView();
     if (current.name === 'about') return aboutView();
     return homeView();
   }
@@ -856,6 +977,8 @@
     if (current.name === 'meals') return 'Meals Today — ' + suffix;
     if (current.name === 'guides') return 'Help Guides & Info — ' + suffix;
     if (current.name === 'about') return 'About — ' + suffix;
+    if (current.name === 'favorites') return 'Favorites — ' + suffix;
+    if (current.name === 'meetings') return 'Meetings — ' + suffix;
     if (current.name === 'guide') {
       const found = GUIDE_LIST.filter(function (guide) { return guide[0] === current.id; })[0];
       return (found ? found[1] : 'Guide') + ' — ' + suffix;
@@ -894,10 +1017,12 @@
     const selection = focusId === 'q' ? [focus.selectionStart, focus.selectionEnd] : null;
     const filter = focus && focus.dataset ? focus.dataset.filter : '';
     const meal = focus && focus.dataset ? focus.dataset.day : '';
+    const favId = focus && focus.dataset && focus.dataset.action === 'toggle-fav' ? focus.dataset.id : '';
     document.getElementById('main').innerHTML = viewHtml();
     document.title = titleFor();
     const current = route();
-    const tab = current.name === 'meals' ? 'meals' : (current.name === 'about' ? 'about' : (current.name === 'home' ? 'home' : 'directory'));
+    document.body.classList.toggle('is-home', current.name === 'home');
+    const tab = current.name === 'meals' ? 'meals' : (current.name === 'about' ? 'about' : (current.name === 'favorites' ? 'favorites' : (current.name === 'home' ? 'home' : 'directory')));
     document.querySelectorAll('.tabs a').forEach(function (link) {
       if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -912,6 +1037,9 @@
     } else if (meal) {
       const pill = document.querySelector('[data-action="meal-day"][data-day="' + meal + '"]');
       if (pill) pill.focus();
+    } else if (favId) {
+      const star = document.querySelector('[data-action="toggle-fav"][data-id="' + favId + '"]');
+      if (star) star.focus();
     }
     if (state.scrollTo) {
       const target = document.getElementById(state.scrollTo);
@@ -1058,6 +1186,8 @@
         state.tourStep += 1;
         renderTour();
       }
+    } else if (action === 'toggle-fav') {
+      toggleFavorite(el.dataset.id || '');
     } else if (action === 'retry') {
       load();
     }
@@ -1137,6 +1267,8 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
     document.getElementById('main').focus();
   });
+  window.addEventListener('online', syncOfflineNotice);
+  window.addEventListener('offline', syncOfflineNotice);
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -1144,5 +1276,7 @@
     });
   }
 
+  loadFavorites();
+  syncOfflineNotice();
   load();
 })();
